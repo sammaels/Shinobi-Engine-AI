@@ -114,9 +114,15 @@ const input = document.getElementById("input");
 const send = document.getElementById("send");
 const notice = document.getElementById("notice");
 
-let messages = JSON.parse(
-  localStorage.getItem("shinobi_messages") || "[]"
-);
+let messages = [];
+
+try {
+  const saved = localStorage.getItem("shinobi_messages");
+  const parsed = saved ? JSON.parse(saved) : [];
+  messages = Array.isArray(parsed) ? parsed : [];
+} catch (error) {
+  console.warn("Historique inaccessible :", error);
+}
 
 let selectedModel = null;
 let systemPrompt = "";
