@@ -104,7 +104,9 @@ button {
   <textarea id="input" placeholder="Que fais-tu ?"></textarea>
   <button id="send">Envoyer</button>
 </footer>
+
 <script src="ai.js"></script>
+
 <script>
 
 const chat = document.getElementById("chat");
@@ -220,8 +222,8 @@ input.addEventListener("keydown", event => {
     sendMessage();
   }
 });
-
 initializeAI();
+
 </script>
 
 </body>
