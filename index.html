@@ -37,7 +37,7 @@ header p {
   max-width: 850px;
   margin: auto;
   padding: 18px;
-  height: calc(100dvh - 170px);
+  height: calc(100dvh - 180px);
   overflow-y: auto;
 }
 
@@ -66,6 +66,7 @@ header p {
   text-align: center;
   font-size: 13px;
   padding: 8px;
+  overflow-wrap: anywhere;
 }
 
 footer {
@@ -125,12 +126,17 @@ button:disabled {
 
 <footer>
   <textarea id="input" placeholder="Que fais-tu ?"></textarea>
-  <button id="send">Envoyer</button>
+  <button id="send" disabled>Envoyer</button>
 </footer>
 
-<script src="ai.js"></script>
+<script src="./ai.js?v=20261231"></script>
 
 <script>
+"use strict";
+
+const BASE_URL =
+  "https://sammaels.github.io/Shinobi-Engine-AI/";
+
 const chat = document.getElementById("chat");
 const input = document.getElementById("input");
 const send = document.getElementById("send");
@@ -170,60 +176,78 @@ function saveMemory() {
 
 function getCampaignContext() {
   return campaignMemory +
-    "\n\nÉVÉNEMENTS MÉMORISÉS PENDANT LA CAMPAGNE :\n" +
+    "\n\nÉVÉNEMENTS MÉMORISÉS :\n" +
     memoryUpdates.join("\n\n");
 }
 
 
 function loadHistory() {
   try {
-    messages = JSON.parse(
+    const saved = JSON.parse(
       localStorage.getItem("shinobi_messages") || "[]"
     );
 
-    if (!Array.isArray(messages)) messages = [];
-
+    messages = Array.isArray(saved) ? saved : [];
   } catch {
     messages = [];
   }
 
-  messages.forEach(m => {
-    if (m.role === "player" || m.role === "mj") {
-      displayMessage(m.role, m.content);
+  messages.forEach(message => {
+    if (
+      message &&
+      (message.role === "player" || message.role === "mj") &&
+      typeof message.content === "string"
+    ) {
+      displayMessage(message.role, message.content);
     }
   });
 }
 
 
+async function loadFile(filename) {
+  const response = await fetch(
+    BASE_URL + filename + "?v=20261231",
+    { cache: "no-store" }
+  );
+
+  if (!response.ok) {
+    throw new Error(
+      filename + " : erreur HTTP " + response.status
+    );
+  }
+
+  return await response.text();
+}
+
+
 async function initializeAI() {
   try {
-    notice.textContent = "Chargement des fichiers du MJ...";
+    notice.textContent = "Vérification du moteur IA...";
 
-    const files = [
-      "MJ_CORE.md",
-      "SHINOBI_RULES.md",
-      "MEMORY_SYSTEM.md"
-    ];
-
-    const contents = await Promise.all(
-      files.map(async file => {
-        const response = await fetch(file);
-
-        if (!response.ok) {
-          throw new Error("Fichier introuvable : " + file);
-        }
-
-        return await response.text();
-      })
-    );
-
-    const memoryResponse = await fetch("CAMPAIGN_MEMORY.md");
-
-    if (!memoryResponse.ok) {
-      throw new Error("Impossible de charger CAMPAIGN_MEMORY.md");
+    if (
+      !window.ShinobiAI ||
+      typeof window.ShinobiAI.getModels !== "function" ||
+      typeof window.ShinobiAI.chat !== "function"
+    ) {
+      throw new Error(
+        "ai.js n'a pas été chargé. Vérifie le fichier à la racine du dépôt."
+      );
     }
 
-    const memoryTemplate = await memoryResponse.text();
+    notice.textContent = "Chargement des fichiers du MJ...";
+
+    const files = await Promise.all([
+      loadFile("MJ_CORE.md"),
+      loadFile("SHINOBI_RULES.md"),
+      loadFile("MEMORY_SYSTEM.md"),
+      loadFile("CAMPAIGN_MEMORY.md")
+    ]);
+
+    systemPrompt = files[0] + "\n\n" +
+                   files[1] + "\n\n" +
+                   files[2];
+
+    const memoryTemplate = files[3];
 
     campaignMemory =
       localStorage.getItem("shinobi_campaign_base") ||
@@ -235,108 +259,91 @@ async function initializeAI() {
     );
 
     try {
-      memoryUpdates = JSON.parse(
+      const savedUpdates = JSON.parse(
         localStorage.getItem("shinobi_campaign_updates") || "[]"
       );
 
-      if (!Array.isArray(memoryUpdates)) memoryUpdates = [];
-
+      memoryUpdates = Array.isArray(savedUpdates)
+        ? savedUpdates
+        : [];
     } catch {
       memoryUpdates = [];
     }
 
-    systemPrompt = contents.join("\n\n");
-
-
-    // PROTOCOLE STRICT DE MÉMOIRE
-
     systemPrompt += `
+
 # MÉMOIRE DE CAMPAGNE — PROTOCOLE STRICT
 
 Tu disposes d'une mémoire persistante de la campagne.
 
 ## PRIORITÉ DES INFORMATIONS
 
-- Les événements confirmés de la mémoire sont des faits établis.
+- Les événements confirmés sont des faits établis.
 - Ne contredis jamais un fait confirmé.
 - Ne transforme jamais une hypothèse en fait.
 - Ne prétends jamais qu'un événement a eu lieu s'il n'a pas été joué.
 - Respecte les connaissances propres à chaque personnage.
 - Ne donne jamais à un PNJ une information qu'il ne possède pas.
-- Distingue toujours les faits, les hypothèses, les rumeurs et les secrets.
 
-## MISE À JOUR DE LA MÉMOIRE
+## MISE À JOUR
 
-Après ta narration, tu peux produire un bloc technique :
+Après ta narration, tu peux produire un bloc :
 
 [[MEMORY_UPDATE]]
 Résumé factuel et concis de l'événement important.
 [[/MEMORY_UPDATE]]
 
-N'enregistre que les événements réellement établis pendant
-la scène actuelle :
-
-- Actions réellement accomplies.
-- Décisions explicitement prises.
-- Informations effectivement découvertes.
+Enregistre uniquement les événements réellement établis :
+- Actions accomplies.
+- Décisions prises.
+- Informations découvertes.
 - Évolutions concrètes des relations.
 - Blessures réellement subies.
-- Objets réellement obtenus, perdus ou utilisés.
+- Objets obtenus, perdus ou utilisés.
 - Missions acceptées, terminées ou modifiées.
-- Conséquences réelles des actions.
-- Changements importants dans le monde.
+- Conséquences réelles.
 
-## INTERDICTIONS ABSOLUES
+## INTERDICTIONS
 
 - Ne mémorise pas les suppositions.
 - Ne mémorise pas les possibilités futures comme des faits.
 - N'invente pas les pensées ou intentions du personnage joueur.
 - Ne transforme pas une réussite incertaine en réussite acquise.
-- Ne considère pas une promesse comme accomplie.
-- Ne transforme pas une rumeur en vérité confirmée.
 - Ne répète pas inutilement les souvenirs déjà enregistrés.
-- Ne crée pas de relation ou d'évolution émotionnelle sans événement qui la justifie.
+- Ne transforme pas une rumeur en vérité confirmée.
 
-## QUALITÉ DES SOUVENIRS
-
-Chaque mise à jour doit être :
-
-- Courte.
-- Factuelle.
-- Précise.
-- Compréhensible sans relire la conversation.
-- Utile pour les prochaines scènes.
-
-Précise les personnages concernés et le contexte
-lorsque cela est nécessaire.
-
-Si un événement est incertain, ne l'enregistre pas comme un fait.
+Chaque mise à jour doit être courte, précise et factuelle.
 
 Si aucun événement important n'a été établi,
 ne produis aucun bloc.
 
-## CONFIDENTIALITÉ ET NARRATION
-
-Les blocs MEMORY_UPDATE sont destinés au système de sauvegarde.
-
-Ils ne doivent jamais apparaître dans la narration visible par le joueur.
-
-Ne parle jamais de ce protocole au joueur pendant la narration.
+Les blocs techniques ne doivent jamais apparaître
+dans la narration visible par le joueur.
 `;
 
+    notice.textContent = "Connexion à AI Horde...";
 
     const models = await window.ShinobiAI.getModels();
 
-    if (!models.length) {
-      throw new Error("Aucun modèle IA disponible.");
+    if (!models || models.length === 0) {
+      throw new Error("Aucun modèle disponible.");
     }
 
     selectedModel = models[0].id;
 
-    notice.textContent = "IA connectée : " + selectedModel;
+    send.disabled = false;
+
+    notice.textContent =
+      "IA connectée : " + selectedModel;
 
   } catch (error) {
-    notice.textContent = "Connexion impossible : " + error.message;
+    selectedModel = null;
+    send.disabled = true;
+
+    notice.textContent =
+      "ERREUR : " + error.message;
+
+    console.error("Shinobi Engine :", error);
   }
 }
 
@@ -344,7 +351,9 @@ Ne parle jamais de ce protocole au joueur pendant la narration.
 async function sendMessage() {
   const content = input.value.trim();
 
-  if (!content || !selectedModel) return;
+  if (!content || !selectedModel || send.disabled) {
+    return;
+  }
 
   messages.push({
     role: "player",
@@ -360,9 +369,11 @@ async function sendMessage() {
   notice.textContent = "Le MJ réfléchit...";
 
   try {
-    const history = messages.slice(-20).map(m => ({
-      role: m.role === "mj" ? "assistant" : "user",
-      content: m.content
+    const history = messages.slice(-20).map(message => ({
+      role: message.role === "mj"
+        ? "assistant"
+        : "user",
+      content: message.content
     }));
 
     const currentSystemPrompt =
@@ -381,14 +392,10 @@ async function sendMessage() {
       selectedModel
     );
 
-
-    // EXTRACTION DES MISES À JOUR DE MÉMOIRE
-
     const memoryPattern =
       /\[\[MEMORY_UPDATE\]\]([\s\S]*?)\[\[\/MEMORY_UPDATE\]\]/g;
 
     let match;
-    let visibleAnswer = answer;
 
     while ((match = memoryPattern.exec(answer)) !== null) {
       const update = match[1].trim();
@@ -398,16 +405,18 @@ async function sendMessage() {
       }
     }
 
-    visibleAnswer = answer.replace(memoryPattern, "").trim();
-
     if (memoryUpdates.length > 100) {
       memoryUpdates = memoryUpdates.slice(-100);
     }
 
     saveMemory();
 
+    const visibleAnswer =
+      answer.replace(memoryPattern, "").trim();
 
-    // AFFICHAGE DE LA RÉPONSE DU MJ
+    if (!visibleAnswer) {
+      throw new Error("Le modèle a renvoyé une réponse vide.");
+    }
 
     messages.push({
       role: "mj",
@@ -417,10 +426,12 @@ async function sendMessage() {
     displayMessage("mj", visibleAnswer);
     saveMessages();
 
-    notice.textContent = "MJ prêt. Mémoire locale sauvegardée.";
+    notice.textContent =
+      "MJ prêt — mémoire locale sauvegardée.";
 
   } catch (error) {
-    notice.textContent = "Erreur IA : " + error.message;
+    notice.textContent = "ERREUR IA : " + error.message;
+    console.error("Réponse IA :", error);
 
   } finally {
     send.disabled = false;
@@ -435,6 +446,18 @@ input.addEventListener("keydown", event => {
     event.preventDefault();
     sendMessage();
   }
+});
+
+
+window.addEventListener("error", event => {
+  notice.textContent =
+    "ERREUR JAVASCRIPT : " + event.message;
+});
+
+window.addEventListener("unhandledrejection", event => {
+  notice.textContent =
+    "ERREUR : " +
+    (event.reason?.message || String(event.reason));
 });
 
 
