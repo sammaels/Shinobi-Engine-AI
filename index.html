@@ -1286,10 +1286,14 @@ async function initializeAI() {
     rulesPrompt = files[1];
     memorySystemPrompt = files[2];
 
-    if (!localStorage.getItem("shinobi_campaign_memory")) {
-      campaignMemory = files[3];
-      saveMemory();
-    }
+    // Toujours charger la dernière mémoire officielle depuis GitHub.
+campaignMemory = files[3];
+
+// Mettre à jour la copie locale sans supprimer les événements récents.
+localStorage.setItem("shinobi_campaign_memory", campaignMemory);
+
+// Charger les événements mémorisés séparément.
+loadMemory();
 
     loadMemory();
 
