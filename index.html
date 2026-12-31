@@ -24,7 +24,6 @@ header {
 }
 
 h1 { color: #e5a84b; margin: 0; }
-
 header p { color: #aab1c0; }
 
 #notice {
@@ -32,6 +31,7 @@ header p { color: #aab1c0; }
   text-align: center;
   color: #e5a84b;
   font-size: 13px;
+  overflow-wrap: anywhere;
 }
 
 #chat {
@@ -111,9 +111,9 @@ button:disabled {
 
 <main id="chat">
   <div class="message mj">
-    Bienvenue dans Shinobi Engine AI.
+Bienvenue dans Shinobi Engine AI.
 
-    Le monde shinobi attend ton arrivée.
+Le monde shinobi attend ton arrivée.
   </div>
 </main>
 
@@ -135,6 +135,9 @@ const notice = document.getElementById("notice");
 let messages = [];
 let selectedModel = null;
 let systemPrompt = "";
+
+let modelContext = 8192;
+let modelOutput = 500;
 
 function displayMessage(role, content) {
   const div = document.createElement("div");
@@ -175,21 +178,29 @@ async function getModels() {
 
   const data = await response.json();
 
-  const list = Array.isArray(data)
-    ? data
-    : Array.isArray(data.data)
-      ? data.data
+  const list = Array.isArray(data.data)
+    ? data.data
+    : Array.isArray(data)
+      ? data
       : [];
 
-  return list
-    .map(model => ({
-      id: model.id || model.name
-    }))
-    .filter(model => model.id);
+  return list.map(model => ({
+    id: model.id || model.name,
+    context: Number(
+      model.context_length ||
+      model.top_provider?.context_length ||
+      0
+    ),
+    output: Number(
+      model.top_provider?.max_completion_tokens || 0
+    ),
+    workers: Number(model.x_horde?.workers || 0),
+    queued: Number(model.x_horde?.queued || 0)
+  })).filter(model => model.id);
 }
 
 async function initializeAI() {
-  notice.textContent = "Connexion à AI Horde...";
+  notice.textContent = "Chargement des règles...";
 
   try {
     const files = [
@@ -212,18 +223,43 @@ async function initializeAI() {
 
     systemPrompt = contents.join("\n\n");
 
+    notice.textContent = "Recherche d'un modèle adapté...";
+
     const models = await getModels();
 
-    if (models.length === 0) {
-      throw new Error("Aucun modèle disponible.");
+    const suitableModels = models.filter(model =>
+      model.context >= 8192 &&
+      model.output >= 500 &&
+      model.workers > 0
+    );
+
+    if (suitableModels.length === 0) {
+      throw new Error(
+        "Aucun modèle disponible avec 8192 tokens de contexte minimum."
+      );
     }
 
-    selectedModel = models[0].id;
+    // Priorité à une file d'attente courte,
+    // puis à une grande capacité de contexte.
+    suitableModels.sort((a, b) =>
+      a.queued - b.queued ||
+      b.context - a.context
+    );
 
-    notice.textContent = "IA connectée : " + selectedModel;
+    const chosen = suitableModels[0];
+
+    selectedModel = chosen.id;
+    modelContext = chosen.context;
+    modelOutput = Math.min(chosen.output, 700);
+
+    notice.textContent =
+      "IA connectée : " + selectedModel +
+      " | Contexte : " + modelContext;
 
   } catch (error) {
-    notice.textContent = "Erreur de connexion : " + error.message;
+    notice.textContent =
+      "Erreur de connexion : " + error.message;
+
     console.error(error);
   }
 }
@@ -248,9 +284,10 @@ async function sendMessage() {
   notice.textContent = "Le MJ réfléchit...";
 
   try {
-    const history = messages.slice(-20).map(message => ({
+    // On limite l'historique pour ne pas saturer le contexte.
+    const history = messages.slice(-4).map(message => ({
       role: message.role === "mj" ? "assistant" : "user",
-      content: message.content
+      content: message.content.slice(-1800)
     }));
 
     const response = await fetch(
@@ -271,7 +308,7 @@ async function sendMessage() {
             ...history
           ],
           temperature: 0.8,
-          max_tokens: 500,
+          max_tokens: Math.min(500, modelOutput),
           stream: false
         })
       }
@@ -311,7 +348,6 @@ async function sendMessage() {
   }
 }
 
-// Initialisation protégée
 try {
   messages = loadMessages();
 
@@ -337,11 +373,11 @@ try {
   initializeAI();
 
 } catch (error) {
-  notice.textContent = "Erreur de démarrage : " + error.message;
+  notice.textContent =
+    "Erreur de démarrage : " + error.message;
   console.error(error);
 }
 </script>
 
 </body>
 </html>
-
