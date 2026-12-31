@@ -2,585 +2,445 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Shinobi Engine AI</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shinobi Engine AI</title>
 
-  <style>
-    * { box-sizing: border-box; }
+<style>
+* { box-sizing: border-box; }
 
-    body {
-      margin: 0;
-      background: #10131b;
-      color: #eee;
-      font-family: Arial, sans-serif;
-    }
+body {
+  margin: 0;
+  background: #10131b;
+  color: #eee;
+  font-family: Arial, sans-serif;
+}
 
-    header {
-      padding: 16px;
-      background: #191e2a;
-      border-bottom: 1px solid #303747;
-    }
+header {
+  padding: 18px;
+  background: #191f2c;
+  border-bottom: 1px solid #343b4b;
+  text-align: center;
+}
 
-    h1 {
-      margin: 0 0 8px;
-      font-size: 21px;
-      color: #e6b85c;
-    }
+header h1 {
+  margin: 0;
+  color: #e5a84b;
+}
 
-    #notice {
-      color: #aab4c5;
-      font-size: 13px;
-    }
+header p {
+  margin: 6px 0 0;
+  color: #aab1c0;
+}
 
-    #chat {
-      max-width: 850px;
-      margin: auto;
-      padding: 16px;
-      padding-bottom: 110px;
-    }
+#chat {
+  max-width: 850px;
+  margin: auto;
+  padding: 18px;
+  height: calc(100dvh - 170px);
+  overflow-y: auto;
+}
 
-    .message {
-      white-space: pre-wrap;
-      overflow-wrap: anywhere;
-      line-height: 1.65;
-      padding: 14px;
-      margin: 12px 0;
-      border-radius: 12px;
-    }
+.message {
+  padding: 13px 15px;
+  margin: 12px 0;
+  border-radius: 12px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
 
-    .player {
-      background: #26364d;
-      margin-left: 35px;
-    }
+.player {
+  background: #29364b;
+  margin-left: 35px;
+}
 
-    .mj {
-      background: #202632;
-      border: 1px solid #343e50;
-      margin-right: 15px;
-    }
+.mj {
+  background: #252a35;
+  margin-right: 35px;
+  border-left: 3px solid #e5a84b;
+}
 
-    .sender {
-      display: block;
-      font-weight: bold;
-      color: #e6b85c;
-      margin-bottom: 7px;
-      font-size: 13px;
-    }
+#notice {
+  color: #aab1c0;
+  text-align: center;
+  font-size: 13px;
+  padding: 8px;
+}
 
-    footer {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: #191e2a;
-      border-top: 1px solid #303747;
-      padding: 12px;
-    }
+footer {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  background: #191f2c;
+  padding: 12px;
+  display: flex;
+  gap: 8px;
+}
 
-    .input-area {
-      display: flex;
-      gap: 8px;
-      max-width: 850px;
-      margin: auto;
-    }
+textarea {
+  flex: 1;
+  resize: none;
+  min-height: 48px;
+  max-height: 110px;
+  padding: 13px;
+  border-radius: 9px;
+  border: 1px solid #424b5d;
+  background: #10131b;
+  color: white;
+  font-size: 16px;
+}
 
-    textarea {
-      flex: 1;
-      min-width: 0;
-      resize: vertical;
-      min-height: 48px;
-      max-height: 160px;
-      padding: 12px;
-      border-radius: 9px;
-      border: 1px solid #414b5e;
-      background: #101722;
-      color: white;
-      font-size: 15px;
-    }
+button {
+  background: #bd7d2d;
+  color: white;
+  border: 0;
+  border-radius: 9px;
+  padding: 0 18px;
+  font-weight: bold;
+}
 
-    button {
-      border: 0;
-      border-radius: 9px;
-      padding: 0 18px;
-      background: #bd8737;
-      color: #111;
-      font-weight: bold;
-      cursor: pointer;
-    }
-
-    button:disabled {
-      opacity: 0.5;
-      cursor: wait;
-    }
-
-    .actions {
-      max-width: 850px;
-      margin: 8px auto 0;
-      display: flex;
-      justify-content: flex-end;
-    }
-
-    .secondary {
-      padding: 7px 10px;
-      font-size: 12px;
-      background: #30394a;
-      color: #ddd;
-    }
-  </style>
+button:disabled {
+  opacity: 0.5;
+}
+</style>
 </head>
 
 <body>
 
 <header>
-  <h1>Shinobi Engine AI</h1>
-  <div id="notice">Connexion à l'intelligence artificielle...</div>
+  <h1>SHINOBI ENGINE AI</h1>
+  <p>Ton univers Naruto. Tes choix. Ton histoire.</p>
 </header>
 
-<main id="chat"></main>
+<main id="chat">
+  <div class="message mj">
+    Bienvenue dans Shinobi Engine AI.
+
+    Le monde shinobi attend ton arrivée.
+  </div>
+</main>
+
+<div id="notice">Initialisation du maître du jeu...</div>
 
 <footer>
-  <div class="input-area">
-    <textarea id="messageInput"
-      placeholder="Que fait ton personnage ?"></textarea>
-    <button id="sendButton">Envoyer</button>
-  </div>
-
-  <div class="actions">
-    <button class="secondary" id="clearButton">
-      Nouvelle conversation
-    </button>
-  </div>
+  <textarea id="input" placeholder="Que fais-tu ?"></textarea>
+  <button id="send">Envoyer</button>
 </footer>
 
-<!-- Chargement obligatoire du moteur IA -->
 <script src="ai.js"></script>
 
 <script>
-(function () {
-  const chat = document.getElementById("chat");
-  const input = document.getElementById("messageInput");
-  const sendButton = document.getElementById("sendButton");
-  const notice = document.getElementById("notice");
-  const clearButton = document.getElementById("clearButton");
+const chat = document.getElementById("chat");
+const input = document.getElementById("input");
+const send = document.getElementById("send");
+const notice = document.getElementById("notice");
 
-  const FILES = [
-    "MJ_CORE.md",
-    "SHINOBI_RULES.md",
-    "MEMORY_SYSTEM.md",
-    "CAMPAIGN_MEMORY.md"
-  ];
+let messages = [];
+let selectedModel = null;
+let systemPrompt = "";
+let campaignMemory = "";
+let memoryUpdates = [];
 
-  let messages = [];
-  let model = null;
-  let systemPrompt = "";
-  let campaignBase = "";
-  let memoryUpdates = [];
-  let ready = false;
-  let busy = false;
 
-  function setNotice(text) {
-    notice.textContent = text;
+function displayMessage(role, content) {
+  const div = document.createElement("div");
+  div.className = "message " + role;
+  div.textContent = content;
+  chat.appendChild(div);
+  chat.scrollTop = chat.scrollHeight;
+}
+
+
+function saveMessages() {
+  localStorage.setItem(
+    "shinobi_messages",
+    JSON.stringify(messages)
+  );
+}
+
+
+function saveMemory() {
+  localStorage.setItem(
+    "shinobi_campaign_updates",
+    JSON.stringify(memoryUpdates)
+  );
+}
+
+
+function getCampaignContext() {
+  return campaignMemory +
+    "\n\nÉVÉNEMENTS MÉMORISÉS PENDANT LA CAMPAGNE :\n" +
+    memoryUpdates.join("\n\n");
+}
+
+
+function loadHistory() {
+  try {
+    messages = JSON.parse(
+      localStorage.getItem("shinobi_messages") || "[]"
+    );
+
+    if (!Array.isArray(messages)) messages = [];
+
+  } catch {
+    messages = [];
   }
 
-  function save() {
-    localStorage.setItem(
-      "shinobi_messages",
-      JSON.stringify(messages)
-    );
-
-    localStorage.setItem(
-      "shinobi_campaign_base",
-      campaignBase
-    );
-
-    localStorage.setItem(
-      "shinobi_campaign_updates",
-      JSON.stringify(memoryUpdates)
-    );
-  }
-
-  function loadHistory() {
-    try {
-      const stored = JSON.parse(
-        localStorage.getItem("shinobi_messages") || "[]"
-      );
-
-      if (Array.isArray(stored)) {
-        messages = stored.filter(m =>
-          m &&
-          typeof m.content === "string" &&
-          ["player", "mj"].includes(m.role)
-        );
-      }
-    } catch {
-      messages = [];
+  messages.forEach(m => {
+    if (m.role === "player" || m.role === "mj") {
+      displayMessage(m.role, m.content);
     }
+  });
+}
 
-    try {
-      const storedUpdates = JSON.parse(
-        localStorage.getItem("shinobi_campaign_updates") || "[]"
-      );
 
-      if (Array.isArray(storedUpdates)) {
-        memoryUpdates = storedUpdates
-          .filter(x => typeof x === "string")
-          .slice(-100);
-      }
-    } catch {
-      memoryUpdates = [];
-    }
+async function initializeAI() {
+  try {
+    notice.textContent = "Chargement des fichiers du MJ...";
 
-    campaignBase =
-      localStorage.getItem("shinobi_campaign_base") || "";
-  }
+    const files = [
+      "MJ_CORE.md",
+      "SHINOBI_RULES.md",
+      "MEMORY_SYSTEM.md"
+    ];
 
-  function displayMessage(role, content) {
-    const div = document.createElement("div");
-    div.className = "message " + role;
-
-    const sender = document.createElement("span");
-    sender.className = "sender";
-    sender.textContent =
-      role === "player" ? "TOI" : "MAÎTRE DU JEU";
-
-    const text = document.createElement("div");
-    text.textContent = content;
-
-    div.appendChild(sender);
-    div.appendChild(text);
-    chat.appendChild(div);
-
-    chat.scrollTop = chat.scrollHeight;
-    window.scrollTo(0, document.body.scrollHeight);
-  }
-
-  function renderHistory() {
-    chat.innerHTML = "";
-
-    messages.forEach(message => {
-      displayMessage(message.role, message.content);
-    });
-  }
-
-  async function loadFiles() {
     const contents = await Promise.all(
-      FILES.map(async filename => {
-        const response = await fetch(filename + "?v=1");
+      files.map(async file => {
+        const response = await fetch(file);
 
         if (!response.ok) {
-          throw new Error(
-            "Impossible de charger " + filename
-          );
+          throw new Error("Fichier introuvable : " + file);
         }
 
         return await response.text();
       })
     );
 
-    campaignBase = contents[3];
+    const memoryResponse = await fetch("CAMPAIGN_MEMORY.md");
+
+    if (!memoryResponse.ok) {
+      throw new Error("Impossible de charger CAMPAIGN_MEMORY.md");
+    }
+
+    const memoryTemplate = await memoryResponse.text();
+
+    campaignMemory =
+      localStorage.getItem("shinobi_campaign_base") ||
+      memoryTemplate;
 
     localStorage.setItem(
       "shinobi_campaign_base",
-      campaignBase
+      campaignMemory
     );
 
-    systemPrompt = `
-${contents[0]}
-
-${contents[1]}
-
-${contents[2]}
-
-INSTRUCTIONS SUPPLÉMENTAIRES DU MAÎTRE DU JEU :
-
-Tu es un véritable maître du jeu Naruto.
-Tu ne dois jamais te comporter comme un simple chatbot.
-
-Tu diriges un monde vivant :
-- Les personnages non joueurs ont leurs propres motivations.
-- Les personnages agissent même lorsque le joueur ne les regarde pas.
-- Les événements peuvent évoluer indépendamment du joueur.
-- Les décisions ont des conséquences cohérentes.
-- Les relations évoluent selon les interactions.
-- Les secrets ne sont pas révélés sans raison.
-- Les personnages ne connaissent que ce qu'ils peuvent réellement savoir.
-
-Le joueur contrôle exclusivement son personnage.
-Ne décide jamais de ses pensées, paroles ou actions à sa place.
-Ne réussis jamais automatiquement une action risquée.
-
-N'invente pas les résultats des jets de dés du joueur.
-Laisse-lui effectuer ses propres lancers lorsque les règles le demandent.
-
-N'intègre pas les mécaniques, les jets ou les résultats de dés dans la narration.
-La narration doit rester immersive.
-
-ÉCRITURE ET IMMERSION :
-
-Décris les lieux, les ambiances, les expressions, les attitudes et les réactions.
-Fais parler les personnages de manière naturelle, avec leur personnalité.
-Évite les dialogues génériques et répétitifs.
-Ne résume pas systématiquement les événements.
-Prends le temps de faire vivre les scènes importantes.
-
-Pour les scènes significatives, privilégie plusieurs paragraphes développés.
-Ne cherche pas à raccourcir artificiellement tes réponses.
-Ne remplis cependant pas les réponses de descriptions inutiles.
-
-Le monde doit respecter l'univers Naruto et la chronologie définie dans la mémoire de campagne.
-
-MÉMOIRE :
-
-La mémoire de campagne fournie ci-dessous est la référence pour la continuité.
-Ne contredis pas les événements déjà enregistrés.
-Ne modifie pas arbitrairement les relations, les personnages ou le passé.
-
-Lorsqu'un événement important mérite d'être conservé, ajoute à la fin de ta réponse un bloc :
-
-[[MEMORY_UPDATE]]
-Résumé précis de l'événement à conserver.
-[[/MEMORY_UPDATE]]
-
-N'ajoute pas ce bloc pour les échanges sans importance.
-Ne mets jamais de commentaire autour de ce bloc.
-Le texte du bloc ne doit pas apparaître dans la narration visible au joueur.
-`;
-  }
-
-  function getCampaignContext() {
-    const recentUpdates = memoryUpdates.slice(-30);
-
-    return `
-===== MÉMOIRE INITIALE DE CAMPAGNE =====
-
-${campaignBase}
-
-===== ÉVÉNEMENTS MÉMORISÉS =====
-
-${recentUpdates.join("\n\n")}
-`;
-  }
-
-  function estimateTokens(text) {
-    return Math.ceil(text.length / 3);
-  }
-
-  function buildMessages() {
-    const systemContent =
-      systemPrompt + "\n\n" + getCampaignContext();
-
-    const contextLimit = model.contextLength || 8192;
-    const outputReserve = Math.min(1400, model.maxTokens);
-    const inputLimit = contextLimit - outputReserve - 500;
-
-    if (estimateTokens(systemContent) > inputLimit) {
-      throw new Error(
-        "Les fichiers de règles et la mémoire sont trop volumineux " +
-        "pour le contexte de ce modèle. Il faut réduire leur contenu."
+    try {
+      memoryUpdates = JSON.parse(
+        localStorage.getItem("shinobi_campaign_updates") || "[]"
       );
+
+      if (!Array.isArray(memoryUpdates)) memoryUpdates = [];
+
+    } catch {
+      memoryUpdates = [];
     }
 
-    const result = [
-      {
-        role: "system",
-        content: systemContent
-      }
-    ];
+    systemPrompt = contents.join("\n\n");
 
-    let history = messages.map(m => ({
-      role: m.role === "player" ? "user" : "assistant",
+
+    // PROTOCOLE STRICT DE MÉMOIRE
+
+    systemPrompt += `
+# MÉMOIRE DE CAMPAGNE — PROTOCOLE STRICT
+
+Tu disposes d'une mémoire persistante de la campagne.
+
+## PRIORITÉ DES INFORMATIONS
+
+- Les événements confirmés de la mémoire sont des faits établis.
+- Ne contredis jamais un fait confirmé.
+- Ne transforme jamais une hypothèse en fait.
+- Ne prétends jamais qu'un événement a eu lieu s'il n'a pas été joué.
+- Respecte les connaissances propres à chaque personnage.
+- Ne donne jamais à un PNJ une information qu'il ne possède pas.
+- Distingue toujours les faits, les hypothèses, les rumeurs et les secrets.
+
+## MISE À JOUR DE LA MÉMOIRE
+
+Après ta narration, tu peux produire un bloc technique :
+
+[[MEMORY_UPDATE]]
+Résumé factuel et concis de l'événement important.
+[[/MEMORY_UPDATE]]
+
+N'enregistre que les événements réellement établis pendant
+la scène actuelle :
+
+- Actions réellement accomplies.
+- Décisions explicitement prises.
+- Informations effectivement découvertes.
+- Évolutions concrètes des relations.
+- Blessures réellement subies.
+- Objets réellement obtenus, perdus ou utilisés.
+- Missions acceptées, terminées ou modifiées.
+- Conséquences réelles des actions.
+- Changements importants dans le monde.
+
+## INTERDICTIONS ABSOLUES
+
+- Ne mémorise pas les suppositions.
+- Ne mémorise pas les possibilités futures comme des faits.
+- N'invente pas les pensées ou intentions du personnage joueur.
+- Ne transforme pas une réussite incertaine en réussite acquise.
+- Ne considère pas une promesse comme accomplie.
+- Ne transforme pas une rumeur en vérité confirmée.
+- Ne répète pas inutilement les souvenirs déjà enregistrés.
+- Ne crée pas de relation ou d'évolution émotionnelle sans événement qui la justifie.
+
+## QUALITÉ DES SOUVENIRS
+
+Chaque mise à jour doit être :
+
+- Courte.
+- Factuelle.
+- Précise.
+- Compréhensible sans relire la conversation.
+- Utile pour les prochaines scènes.
+
+Précise les personnages concernés et le contexte
+lorsque cela est nécessaire.
+
+Si un événement est incertain, ne l'enregistre pas comme un fait.
+
+Si aucun événement important n'a été établi,
+ne produis aucun bloc.
+
+## CONFIDENTIALITÉ ET NARRATION
+
+Les blocs MEMORY_UPDATE sont destinés au système de sauvegarde.
+
+Ils ne doivent jamais apparaître dans la narration visible par le joueur.
+
+Ne parle jamais de ce protocole au joueur pendant la narration.
+`;
+
+
+    const models = await window.ShinobiAI.getModels();
+
+    if (!models.length) {
+      throw new Error("Aucun modèle IA disponible.");
+    }
+
+    selectedModel = models[0].id;
+
+    notice.textContent = "IA connectée : " + selectedModel;
+
+  } catch (error) {
+    notice.textContent = "Connexion impossible : " + error.message;
+  }
+}
+
+
+async function sendMessage() {
+  const content = input.value.trim();
+
+  if (!content || !selectedModel) return;
+
+  messages.push({
+    role: "player",
+    content
+  });
+
+  displayMessage("player", content);
+  saveMessages();
+
+  input.value = "";
+  send.disabled = true;
+
+  notice.textContent = "Le MJ réfléchit...";
+
+  try {
+    const history = messages.slice(-20).map(m => ({
+      role: m.role === "mj" ? "assistant" : "user",
       content: m.content
     }));
 
-    while (
-      history.length > 2 &&
-      estimateTokens(
-        systemContent +
-        history.map(m => m.content).join("\n")
-      ) > inputLimit
-    ) {
-      history.splice(0, 2);
-    }
+    const currentSystemPrompt =
+      systemPrompt +
+      "\n\nÉTAT ACTUEL DE LA CAMPAGNE :\n" +
+      getCampaignContext();
 
-    result.push(...history);
-    return result;
-  }
+    const answer = await window.ShinobiAI.chat(
+      [
+        {
+          role: "system",
+          content: currentSystemPrompt
+        },
+        ...history
+      ],
+      selectedModel
+    );
 
-  function extractMemory(answer) {
-    const updates = [];
 
-    const visibleAnswer = answer.replace(
-      /\[\[MEMORY_UPDATE\]\]([\s\S]*?)\[\[\/MEMORY_UPDATE\]\]/g,
-      function (_, content) {
-        const cleaned = content.trim();
+    // EXTRACTION DES MISES À JOUR DE MÉMOIRE
 
-        if (cleaned) {
-          updates.push(cleaned);
-        }
+    const memoryPattern =
+      /\[\[MEMORY_UPDATE\]\]([\s\S]*?)\[\[\/MEMORY_UPDATE\]\]/g;
 
-        return "";
-      }
-    ).trim();
+    let match;
+    let visibleAnswer = answer;
 
-    updates.forEach(update => {
-      if (!memoryUpdates.includes(update)) {
+    while ((match = memoryPattern.exec(answer)) !== null) {
+      const update = match[1].trim();
+
+      if (update && !memoryUpdates.includes(update)) {
         memoryUpdates.push(update);
       }
-    });
+    }
 
-    memoryUpdates = memoryUpdates.slice(-100);
+    visibleAnswer = answer.replace(memoryPattern, "").trim();
 
-    save();
-    return visibleAnswer;
-  }
+    if (memoryUpdates.length > 100) {
+      memoryUpdates = memoryUpdates.slice(-100);
+    }
 
-  async function sendMessage() {
-    if (busy || !ready) return;
+    saveMemory();
 
-    const content = input.value.trim();
 
-    if (!content) return;
-
-    busy = true;
-    sendButton.disabled = true;
-    input.disabled = true;
+    // AFFICHAGE DE LA RÉPONSE DU MJ
 
     messages.push({
-      role: "player",
-      content: content
+      role: "mj",
+      content: visibleAnswer
     });
 
-    displayMessage("player", content);
-    input.value = "";
-    save();
+    displayMessage("mj", visibleAnswer);
+    saveMessages();
 
-    setNotice("Le maître du jeu réfléchit...");
+    notice.textContent = "MJ prêt. Mémoire locale sauvegardée.";
 
-    try {
-      const requestMessages = buildMessages();
+  } catch (error) {
+    notice.textContent = "Erreur IA : " + error.message;
 
-      const answer = await window.ShinobiAI.chat(
-        requestMessages,
-        model.id
-      );
-
-      const visibleAnswer = extractMemory(answer);
-
-      if (!visibleAnswer) {
-        throw new Error(
-          "Le modèle a renvoyé une réponse vide après traitement."
-        );
-      }
-
-      messages.push({
-        role: "mj",
-        content: visibleAnswer
-      });
-
-      displayMessage("mj", visibleAnswer);
-      save();
-
-      setNotice("IA connectée — Modèle : " + model.id);
-
-    } catch (error) {
-      setNotice("Erreur : " + error.message);
-
-      messages.push({
-        role: "mj",
-        content:
-          "Une erreur technique est survenue : " +
-          error.message +
-          "\nTu peux réessayer."
-      });
-
-      displayMessage(
-        "mj",
-        messages[messages.length - 1].content
-      );
-
-      save();
-
-    } finally {
-      busy = false;
-      sendButton.disabled = false;
-      input.disabled = false;
-      input.focus();
-    }
+  } finally {
+    send.disabled = false;
   }
+}
 
-  async function initialize() {
-    loadHistory();
-    renderHistory();
 
-    try {
-      if (!window.ShinobiAI) {
-        throw new Error(
-          "Le fichier ai.js n'a pas été chargé."
-        );
-      }
+send.addEventListener("click", sendMessage);
 
-      setNotice("Chargement des règles et de la mémoire...");
-
-      await loadFiles();
-
-      setNotice("Recherche d'un modèle IA disponible...");
-
-      const models = await window.ShinobiAI.getModels();
-
-      if (!models || models.length === 0) {
-        throw new Error("Aucun modèle disponible.");
-      }
-
-      model = models[0];
-
-      ready = true;
-
-      setNotice(
-        "IA connectée — " +
-        model.id +
-        " | Contexte : " +
-        model.contextLength +
-        " | Génération max : " +
-        model.maxTokens
-      );
-
-    } catch (error) {
-      ready = false;
-      setNotice("Erreur de connexion : " + error.message);
-    }
+input.addEventListener("keydown", event => {
+  if (event.key === "Enter" && !event.shiftKey) {
+    event.preventDefault();
+    sendMessage();
   }
+});
 
-  sendButton.addEventListener("click", sendMessage);
 
-  input.addEventListener("keydown", function (event) {
-    if (
-      event.key === "Enter" &&
-      !event.shiftKey
-    ) {
-      event.preventDefault();
-      sendMessage();
-    }
-  });
+loadHistory();
+initializeAI();
 
-  clearButton.addEventListener("click", function () {
-    if (!confirm(
-      "Effacer la conversation ? La mémoire de campagne sera conservée."
-    )) {
-      return;
-    }
-
-    messages = [];
-    save();
-    renderHistory();
-
-    setNotice(
-      "Conversation effacée. Mémoire de campagne conservée."
-    );
-  });
-
-  initialize();
-})();
 </script>
 
 </body>
