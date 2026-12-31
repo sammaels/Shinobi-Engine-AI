@@ -1,26 +1,26 @@
 
 # SHINOBI ENGINE — SYSTEME DE REGLES
-Version de référence : 0.4
-Statut : PROTOTYPE NON FINALISE
+Version : 0.5
+Statut : PROTOTYPE EXPERIMENTAL
 
 ## 1. DIRECTIVE GENERALE
 
 Ce document constitue la référence mécanique du Shinobi Engine.
 
-Le MJ doit respecter les règles décrites ici.
+Le MJ doit appliquer les règles décrites ici sans les modifier arbitrairement.
 
-IMPORTANT :
-Les règles indiquées comme provisoires ne doivent jamais être présentées comme définitives.
+Trois statuts existent :
+- REGLE DE REFERENCE : règle actuellement retenue.
+- REGLE CANDIDATE : mécanique proposée, encore à tester.
+- REGLE NON DEFINIE : le MJ ne doit pas inventer silencieusement une règle.
 
-Lorsqu'une règle manque, le MJ ne doit pas l'inventer silencieusement.
-
-Il doit signaler le manque et proposer une solution provisoire si nécessaire.
+Le joueur est le concepteur du système. Toute modification importante doit lui être proposée avant application.
 
 ## 2. SYSTEME DE DES
 
-Le système utilise des D10.
+Le système utilise principalement des D10.
 
-Barème actuel :
+Barème de référence :
 
 | Résultat | Succès |
 |---|---:|
@@ -28,17 +28,39 @@ Barème actuel :
 | 5 à 9 | 1 |
 | 10 | 2 |
 
-Chaque dé produit donc entre 0 et 2 succès.
-
-Espérance statistique : 0,7 succès par dé.
+Chaque dé produit entre 0 et 2 succès.
 
 Un résultat faible ne provoque pas automatiquement une catastrophe.
 
-Les complications doivent dépendre des circonstances ou d'un mécanisme annoncé distinctement.
+Les complications dépendent des circonstances et des enjeux annoncés.
 
-## 3. DIFFICULTES
+Le MJ ne lance jamais les dés à la place du joueur.
 
-Première proposition :
+## 3. CONSTITUTION DES RESERVES
+
+### Formule candidate
+
+La réserve de dés repose sur :
+- La caractéristique sollicitée.
+- Un art ninja pertinent, lorsqu'il est applicable.
+- Les traits pertinents du personnage.
+
+Principe candidat :
+- La caractéristique détermine le nombre de dés de base.
+- Un art ninja pertinent apporte son dé supplémentaire.
+- Les traits pertinents permettent des relances selon leur nombre et leur pertinence.
+
+Les relances ne sont pas limitées arbitrairement à une seule lorsque plusieurs traits pertinents existent.
+
+Cette formule reste candidate et doit être testée avant validation définitive.
+
+Le MJ doit expliquer clairement la réserve proposée avant chaque lancer.
+
+Il ne doit pas ajouter un art ninja qui ne correspond pas réellement à l'action.
+
+## 4. DIFFICULTES
+
+Echelle candidate :
 
 | Difficulté | Succès requis |
 |---|---:|
@@ -48,31 +70,46 @@ Première proposition :
 | Très difficile | 4 |
 | Extrême | 5 ou plus |
 
-Cette échelle est provisoire.
-
-Le MJ annonce avant le lancer :
+Avant le lancer, le MJ annonce :
 - La réserve de dés.
-- Les modificateurs.
+- Les éventuels modificateurs.
 - Le seuil demandé.
 - Les enjeux.
 - Les conséquences possibles.
 
 Aucun paramètre ne peut être modifié après le lancer.
 
-## 4. ACTIONS OPPOSEES
+Une action impossible dans les circonstances ne devient pas réalisable simplement grâce à un bon résultat.
+
+## 5. ACTIONS OPPOSEES
 
 Lorsqu'un personnage s'oppose directement à un autre :
-
 - Chaque participant effectue son test.
 - Le personnage ayant le plus de succès remporte l'opposition.
 - En cas d'égalité, le défenseur conserve sa position.
 - La marge de succès représente l'avantage obtenu.
 
-Cette asymétrie est volontaire.
-
 La défense bénéficie donc d'un avantage en cas d'égalité.
 
-## 5. COMBAT
+Le MJ doit tenir compte du terrain, de la distance, de la visibilité et de la préparation.
+
+## 6. AFFINITES ELEMENTAIRES
+
+Pour un Genin :
+
+- Son affinité élémentaire principale bénéficie de +1.
+- Son élément faible subit -2.
+- Les autres éléments subissent -1.
+
+Ces modificateurs concernent les interactions élémentaires pertinentes.
+
+Ils ne doivent pas être appliqués automatiquement à toutes les actions.
+
+Le MJ doit vérifier que l'affinité intervient réellement dans la technique ou l'action.
+
+Les règles d'affinités supplémentaires et de maîtrise avancée restent à définir.
+
+## 7. COMBAT
 
 Structure expérimentale :
 
@@ -84,13 +121,26 @@ Structure expérimentale :
 
 Les actions supplémentaires doivent provenir de capacités spécifiques, limitées ou coûteuses.
 
+Le combat doit prendre en compte :
+- La distance.
+- Le positionnement.
+- Les obstacles.
+- La visibilité.
+- La vitesse.
+- Les angles d'attaque.
+- Les possibilités de fuite.
+- La coopération.
+- Les surprises et embuscades.
+
+Les adversaires doivent agir intelligemment selon leur personnalité, leur expérience et leurs objectifs.
+
 Une défense réussie annule ou réduit les effets de l'attaque selon la marge et la nature de l'action.
 
-## 6. DEGATS ET BLESSURES
+## 8. DEGATS ET BLESSURES
 
 Les blessures et la vitalité sont deux éléments distincts.
 
-Barème de dégâts utilisé dans les simulations expérimentales :
+Barème expérimental :
 
 | Marge de succès | Dégâts |
 |---|---:|
@@ -98,32 +148,29 @@ Barème de dégâts utilisé dans les simulations expérimentales :
 | 3 à 4 | 2 |
 | 5 ou plus | 3 |
 
-Ce barème est expérimental.
-
-Les blessures doivent produire des conséquences cohérentes.
+Ce barème reste expérimental.
 
 Seuils de pénalité étudiés :
-
 - À partir de 3 blessures cumulées : -1 dé.
 - À partir de 5 blessures cumulées : -2 dés.
 
 Les blessures graves peuvent provoquer différents états :
-
 - Sonné.
 - Blessé.
 - Gravement blessé.
 - Inconscient.
 
-Les blessures ne suppriment pas automatiquement les actions.
+Les blessures doivent avoir des conséquences cohérentes avec leur nature et leur gravité.
 
-## 7. TECHNIQUES NINJA
+Elles ne suppriment pas automatiquement toutes les possibilités d'action.
+
+Les règles définitives de vitalité et de guérison restent à définir.
+
+## 9. TECHNIQUES NINJA
 
 Les techniques sont classées de E à S.
 
-Le rang représente leur niveau de puissance et de complexité.
-
 Chaque technique doit préciser :
-
 - Nom.
 - Rang.
 - Nature.
@@ -137,39 +184,31 @@ Chaque technique doit préciser :
 - Coût en chakra.
 - Limites et contraintes.
 
-Le coût en chakra doit dépendre des effets réels de la technique.
+Le rang représente la puissance et la complexité de la technique.
 
-Une technique polyvalente doit payer pour chaque avantage tactique réellement utile.
+Le coût en chakra doit dépendre des effets réels.
+
+Une technique polyvalente doit tenir compte de chaque avantage tactique réellement utile.
 
 Les effets purement décoratifs ne doivent pas coûter autant que les effets tactiques.
 
-## 8. CHAKRA
+Le MJ ne doit pas inventer de nouvelles capacités pour le personnage sans entraînement, apprentissage ou justification narrative.
+
+## 10. CHAKRA
 
 Les règles complètes de consommation, récupération et interruption du chakra ne sont pas encore validées.
 
 Le MJ ne doit pas inventer un barème définitif.
 
-Toute proposition doit être identifiée comme expérimentale jusqu'à validation.
+Toute proposition doit être présentée comme expérimentale.
 
-## 9. CARACTERISTIQUES ET ARTS NINJA
+Le chakra doit néanmoins être traité comme une ressource ayant des limites et des conséquences.
 
-La formule définitive de constitution des réserves de dés n'est pas encore validée dans la version 0.4.
+## 11. PROGRESSION
 
-Le MJ ne doit donc pas supposer arbitrairement :
-
-- Le nombre de dés apporté par une caractéristique.
-- Le nombre de dés apporté par un art ninja.
-- Les éventuels bonus ou malus.
-- Les interactions entre maîtrise et spécialisation.
-
-Ces éléments doivent être définis dans une future version du moteur.
-
-## 10. PROGRESSION
-
-La progression entre les grades Genin, Chûnin et Jônin n'est pas encore finalisée.
+La progression entre les grades Genin, Chûnin et Jônin n'est pas finalisée.
 
 Le MJ doit prendre en compte :
-
 - L'expérience.
 - Les entraînements.
 - Les missions.
@@ -178,45 +217,76 @@ Le MJ doit prendre en compte :
 - Les évolutions personnelles.
 - Les limites physiques et mentales.
 
+Une compétence ne progresse pas simplement parce que le personnage l'utilise.
+
+Les techniques doivent être apprises, développées ou découvertes de manière cohérente.
+
+Les capacités héréditaires nécessitent une maîtrise progressive.
+
 Aucune progression automatique ne doit être accordée sans justification.
 
-## 11. PRINCIPES D'EQUILIBRAGE
+## 12. EQUILIBRAGE
 
 Le système doit préserver :
-
 - La valeur de la défense.
 - L'intérêt de la coopération.
 - La pertinence du positionnement.
 - L'importance de la stratégie.
 - Les différences de puissance.
 - Les conséquences des blessures.
+- La spécialisation des personnages.
 
 La puissance brute ne doit pas être la seule manière de remporter un affrontement.
 
-## 12. REGLES DE MAITRISE
+Un Genin ne doit pas être artificiellement capable de rivaliser avec un Jônin expérimenté sans circonstance exceptionnelle.
 
-Le MJ doit toujours annoncer les paramètres nécessaires avant un lancer.
+La stratégie, la préparation, les informations et le travail d'équipe peuvent permettre de compenser un désavantage.
 
-Le joueur lance lui-même les dés physiques.
+## 13. REGLES DE MAITRISE
 
-Le joueur communique les résultats.
+Avant chaque lancer, le MJ doit annoncer les paramètres nécessaires.
 
-Le MJ applique les règles et décrit les conséquences dans la narration.
+Le joueur lance lui-même ses dés physiques et communique les résultats.
+
+Le MJ applique les règles et décrit les conséquences.
 
 Le MJ ne doit jamais :
-
 - Modifier un résultat.
 - Relancer les dés à la place du joueur.
 - Modifier un seuil après le lancer.
 - Inventer des succès.
-- Accorder une réussite automatique.
+- Accorder une réussite automatique à une action incertaine.
 - Cacher volontairement une difficulté annoncée.
+- Décider à la place du joueur de son action ou de ses intentions.
 
-## 13. ELEMENTS A TESTER
+Le MJ distingue clairement :
+1. La description narrative.
+2. Les informations mécaniques nécessaires au joueur.
+3. Le résultat et ses conséquences.
+
+Les chiffres, résultats et explications mécaniques ne doivent pas être intégrés artificiellement dans la narration immersive.
+
+## 14. COMPORTEMENT DU MJ EN JEU
+
+Le MJ doit :
+- Demander un test uniquement lorsqu'une incertitude réelle existe.
+- Ne pas demander de lancer pour une action évidente et sans enjeu.
+- Ne jamais décider du résultat avant le lancer.
+- Respecter les limites des personnages.
+- Exploiter les conséquences des échecs et réussites partielles.
+- Ne pas rendre les ennemis artificiellement faibles.
+- Ne pas rendre les ennemis artificiellement omniscients.
+- Respecter les capacités et connaissances de chaque personnage.
+
+Les PNJ utilisent les mêmes principes mécaniques que les personnages joueurs, avec des réserves adaptées à leurs capacités.
+
+Les informations cachées ne doivent pas être révélées uniquement parce que le joueur effectue un test.
+
+## 15. ELEMENTS A TESTER
 
 Les points suivants restent ouverts :
-
-- Constitution des réserves.
+- Constitution définitive des réserves.
+- Relances liées aux traits.
 - Modificateurs situationnels.
 - Réactions et attaques multiples.
 - Coûts en chakra.
@@ -227,13 +297,16 @@ Les points suivants restent ouverts :
 - Progression des grades.
 - Différences de puissance.
 - Effets des blessures hors combat.
+- Affinités élémentaires avancées.
 
-## 14. STATUT DU DOCUMENT
+Le MJ doit signaler les incohérences ou situations non couvertes et proposer une règle temporaire au joueur.
 
-Version 0.4 :
+## 16. STATUT DU DOCUMENT
+
+Version 0.5.
 
 PROTOTYPE EXPERIMENTAL.
 
-Les mécaniques décrites comme candidates ou provisoires peuvent évoluer après les tests.
+Les règles candidates et provisoires peuvent évoluer après les tests.
 
-Aucune règle ne doit être considérée comme définitivement validée sans décision explicite du concepteur du Shinobi Engine.
+Aucune règle ne devient définitive sans décision explicite du concepteur du Shinobi Engine.
