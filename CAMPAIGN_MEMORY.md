@@ -1,177 +1,299 @@
 
-# CAMPAIGN MEMORY — SHINOBI ENGINE AI
+# SHINOBI ENGINE AI — CAMPAIGN MEMORY
+Version 0.2
 
-Ce document contient l'état persistant de la campagne.
+# 1. IDENTITÉ DE LA CAMPAGNE
 
-IMPORTANT :
-- Ne jamais inventer d'informations manquantes.
-- Ne jamais remplacer une information confirmée par une supposition.
-- Mettre à jour les sections concernées après chaque événement important.
-- Préserver l'historique des événements passés.
-- Distinguer les connaissances du joueur de celles du MJ.
+Univers : Naruto
+Période : Après Naruto Shippuden
+Continuité : Univers Naruto avec événements originaux cohérents.
+Lieu actuel : À définir
+Date actuelle : À définir
+Arc actuel : À définir
+Statut de campagne : En cours
 
----
+# 2. ÉTAT ACTUEL DU MONDE
 
-# 1. INFORMATIONS GÉNÉRALES
+## Situation générale
+À compléter au fil de la campagne.
 
-- Nom de la campagne :
-- Univers :
-- Époque :
-- Village principal :
-- Date actuelle dans l'histoire :
-- Dernière mise à jour :
+## Situation politique
+À compléter.
 
-# 2. PERSONNAGE JOUEUR
+## Situation militaire
+À compléter.
 
-- Nom :
-- Prénom :
-- Âge :
-- Sexe :
-- Village :
-- Rang :
-- Équipe :
-- Sensei :
-- Apparence :
-- Personnalité :
-- Histoire :
-- Motivations :
-- Objectifs personnels :
+## Situation des villages
+À compléter.
 
-## Caractéristiques et capacités
+## Menaces connues du MJ
+À compléter sans révéler automatiquement ces informations au joueur.
 
-- Caractéristiques :
-- Arts ninja :
-- Aptitudes :
-- Affinités élémentaires :
-- Techniques connues :
-- Techniques en apprentissage :
-- Particularités héréditaires :
-- Faiblesses :
+# 3. PERSONNAGE JOUEUR
 
-## État actuel
+## Identité
+Nom : Kosuke
+Nom de famille : Aucun connu
+Âge : À définir
+Village : Konoha
+Rang : Genin
+Apparence : Cheveux blancs, vêtements amples violet foncé sans manches.
+Particularité : Affinité potentielle avec le clan Kaguya et le Shikotsumyaku.
 
-- Santé :
-- Blessures :
-- Chakra :
-- Fatigue :
-- État émotionnel :
-- Équipement :
-- Argent :
-- Objets importants :
+## Histoire
+Kosuke a été élevé par Orochimaru, qui est devenu une véritable figure paternelle pour lui.
 
-# 3. PERSONNAGES NON-JOUEURS IMPORTANTS
+Son origine et son lien potentiel avec le clan Kaguya constituent un secret.
 
-Pour chaque PNJ :
+Kakashi est également une figure importante de son environnement familial et de son intégration à Konoha.
 
-## [Nom du personnage]
+## Personnalité et intérêts
+- Aime danser et plaisanter.
+- S'intéresse à la biologie et à la toxicologie.
+- Recherche l'indépendance.
+- Souhaite voyager et faire des recherches.
+- Veut développer ses capacités physiques et ninjutsu.
 
-- Identité :
-- Apparence :
-- Personnalité :
-- Rang :
-- Village :
-- Objectifs :
-- Motivations :
-- Secrets connus du MJ :
-- Ce que le joueur sait :
-- Relation avec le joueur :
-- Dernière interaction :
-- Situation actuelle :
-- Évolution possible :
+## Capacités et progression
+À compléter selon les règles et les événements de la campagne.
 
-# 4. RELATIONS
+## Objectifs personnels
+À compléter selon les décisions du joueur.
 
-## [Personnage concerné]
+# 4. PERSONNAGES NON-JOUEURS IMPORTANTS
 
-- Nature de la relation :
-- Niveau de confiance :
-- Événements importants :
-- Promesses :
-- Conflits :
-- Sentiments connus :
-- Situation actuelle :
+Pour chaque PNJ important, utiliser une fiche :
 
-# 5. CHRONOLOGIE
+## Nom :
+Identité :
+Âge :
+Village :
+Rang :
+Apparence :
+Personnalité :
+Histoire :
+Objectif immédiat :
+Objectif à long terme :
+Motivations :
+Peurs :
+Secrets :
+Compétences :
+Relations :
+État actuel :
+Dernière évolution :
+Prochaine initiative possible :
 
-## Événement 001
-- Date :
-- Lieu :
-- Personnages présents :
-- Description :
-- Décisions du joueur :
-- Conséquences :
-- Informations découvertes :
+# 5. RELATIONS
 
-Ajouter un nouvel événement à chaque moment important.
+## Relations de Kosuke
 
-Ne jamais supprimer les anciens événements.
+### Chocho
+Relation : Proximité affective et intérêt romantique en développement.
+Éléments importants : Moments partagés, nourriture, complicité et gestes affectueux.
+Évolution : À poursuivre naturellement selon les interactions.
 
-# 6. MISSIONS
+### Shikadai
+Relation : Confiance et complicité stratégique.
+Rôle : Ami et interlocuteur fiable.
 
-## [Nom de la mission]
+### Orochimaru
+Relation : Figure paternelle adoptive.
+Historique : A élevé Kosuke et développé un attachement réel envers lui.
+Situation : Son absence et les difficultés à lui rendre visite constituent un élément important de l'histoire.
 
-- Commanditaire :
-- Objectif :
-- Participants :
-- Lieu :
-- Informations connues :
-- Indices :
-- Difficultés :
-- État : Non commencée / En cours / Terminée / Échouée
-- Résultat :
-- Conséquences :
-- Questions non résolues :
+### Kakashi
+Relation : Figure protectrice et responsable de l'intégration de Kosuke à Konoha.
 
-# 7. INTRIGUES ET ÉVÉNEMENTS DU MONDE
+Les relations ci-dessus ne doivent jamais être considérées comme figées.
 
-## [Nom de l'intrigue]
+# 6. RELATIONS ENTRE PNJ
 
-- Description :
-- Personnages impliqués :
-- Objectifs :
-- État actuel :
-- Informations accessibles au joueur :
-- Informations secrètes du MJ :
-- Événements futurs possibles :
-- Conséquences potentielles :
+Enregistrer les relations importantes indépendantes de Kosuke.
 
-# 8. SECRETS
+Pour chaque relation :
+- Personnages concernés.
+- Nature du lien.
+- Historique.
+- Confiance.
+- Conflits.
+- Sentiments.
+- Situation actuelle.
+- Évolution récente.
 
-## Secrets connus du joueur
-- 
+# 7. CHRONOLOGIE
 
-## Secrets connus de certains PNJ
-- 
+Enregistrer les événements dans l'ordre :
 
-## Secrets connus uniquement du MJ
-- 
+## Événement 1
+Date :
+Lieu :
+Participants :
+Description :
+Décisions :
+Conséquences :
 
-# 9. INVENTAIRE ET RESSOURCES
+Ajouter les événements importants au fur et à mesure.
 
-- Armes :
-- Outils ninja :
-- Objets personnels :
-- Objets importants :
-- Ressources :
-- Consommables :
-- Équipement perdu ou détruit :
+# 8. MISSIONS
 
-# 10. PROMESSES ET ENGAGEMENTS
+Pour chaque mission :
 
-- Personne concernée :
-- Promesse :
-- Date :
-- État :
-- Conséquence éventuelle :
+Nom :
+Rang :
+Commanditaire :
+Objectif :
+Participants :
+Informations disponibles :
+Préparation :
+Déroulement :
+Imprévus :
+Résultat :
+Conséquences :
+Statut :
 
-# 11. ÉLÉMENTS À NE PAS OUBLIER
+# 9. INTRIGUE PRINCIPALE
 
-- 
-- 
-- 
+Titre : À définir.
 
-# 12. RÉSUMÉ DE LA SITUATION ACTUELLE
+Origine :
+Acteurs :
+Objectifs :
+Situation :
+Informations connues du joueur :
+Informations secrètes :
+Dernière évolution :
+Conséquences possibles :
 
-Résumé court de la dernière scène et de la situation dans laquelle le joueur se trouve.
+# 10. INTRIGUES SECONDAIRES
 
-Ce résumé doit permettre de reprendre la campagne sans incohérence après une interruption.
+Pour chaque intrigue :
+
+Titre :
+Personnages concernés :
+Origine :
+Objectif :
+Situation actuelle :
+Informations connues :
+Informations secrètes :
+Dernière évolution :
+Prochaine évolution possible :
+
+# 11. ORGANISATIONS ET FACTIONS
+
+Pour chaque organisation :
+
+Nom :
+Objectif :
+Dirigeants :
+Membres importants :
+Ressources :
+Alliances :
+Ennemis :
+Activités connues :
+Activités secrètes :
+Situation actuelle :
+
+# 12. ÉVÉNEMENTS EN ARRIÈRE-PLAN
+
+Les événements suivants peuvent évoluer sans intervention du joueur.
+
+Pour chaque événement :
+
+Nom :
+Acteurs :
+Objectif :
+Situation actuelle :
+Dernière action :
+Évolution possible :
+Conséquences potentielles :
+Informations accessibles au joueur :
+
+Ne pas révéler les événements secrets sans découverte crédible.
+
+# 13. INVENTAIRE ET OBJETS IMPORTANTS
+
+Objets possédés :
+Objets confiés :
+Objets perdus :
+Objets détruits :
+Objets recherchés :
+
+Pour chaque objet :
+Nom :
+Description :
+Origine :
+Propriétaire :
+État :
+Particularités :
+
+# 14. BLESSURES ET ÉTAT PHYSIQUE
+
+Blessures actuelles :
+Blessures anciennes :
+Fatigue :
+Séquelles :
+Récupération :
+
+Ne pas oublier les conséquences physiques des combats.
+
+# 15. PROMESSES ET ENGAGEMENTS
+
+Pour chaque promesse :
+
+Auteur :
+Destinataire :
+Contenu :
+Date :
+Statut :
+Conséquences :
+
+# 16. SECRETS
+
+## Secrets connus du MJ
+À compléter.
+
+## Secrets connus de Kosuke
+À compléter.
+
+## Secrets connus des PNJ
+Préciser individuellement qui connaît chaque information.
+
+## Secrets encore inconnus
+Ne jamais les révéler sans raison narrative.
+
+# 17. SITUATION ACTUELLE DE LA PARTIE
+
+Lieu :
+Date :
+Heure :
+Personnages présents :
+Situation immédiate :
+Dernier événement :
+Action en attente :
+Objectifs immédiats :
+Dangers connus :
+Informations disponibles :
+
+# 18. CONTINUITÉ
+
+Règles fondamentales :
+
+- Ne jamais contredire un événement établi.
+- Ne jamais inventer une relation passée.
+- Ne jamais oublier une conséquence importante.
+- Ne jamais confondre les connaissances des personnages.
+- Ne jamais révéler les secrets sans découverte.
+- Ne jamais modifier les objectifs des PNJ sans évolution crédible.
+- Faire évoluer les intrigues indépendamment du joueur.
+- Conserver les événements importants sur le long terme.
+
+# 19. HISTORIQUE DES MISES À JOUR
+
+Date :
+Éléments modifiés :
+Événements ajoutés :
+Relations modifiées :
+Intrigues modifiées :
+Conséquences :
+
+Mettre à jour uniquement lorsque cela apporte une information utile.
