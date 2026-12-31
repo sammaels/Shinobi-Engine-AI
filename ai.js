@@ -1,6 +1,6 @@
 
 (function () {
-  const API_URL = "https://oai.stablehorde.net/v1";
+  const API_URL = "https://oai.aihorde.net/v1";
 
   async function getModels() {
     const response = await fetch(`${API_URL}/models`);
@@ -11,11 +11,11 @@
 
     const data = await response.json();
 
-    return (data.data || [])
-      .map(model => ({
-        id: model.id,
-        name: model.id
-      }));
+    return (data.data || []).map(model => ({
+      id: model.id,
+      workers: model.x_horde?.workers || 0,
+      maxTokens: model.top_provider?.max_completion_tokens || 512
+    }));
   }
 
   async function chat(messages, model) {
@@ -28,13 +28,14 @@
       {
         method: "POST",
         headers: {
-          "Content-Type": "application/json"
+          "Content-Type": "application/json",
+          "X-Title": "Shinobi Engine AI"
         },
         body: JSON.stringify({
-          model: model,
-          messages: messages,
+          model,
+          messages,
           temperature: 0.8,
-          max_tokens: 500,
+          max_tokens: 300,
           stream: false
         })
       }
@@ -51,7 +52,7 @@
     const answer = data.choices?.[0]?.message?.content;
 
     if (!answer) {
-      throw new Error("Le modèle n'a retourné aucune réponse.");
+      throw new Error("Aucune réponse reçue.");
     }
 
     return answer;
@@ -62,4 +63,3 @@
     chat
   };
 })();
-
