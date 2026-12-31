@@ -1,299 +1,140 @@
 
-# SHINOBI ENGINE AI — CAMPAIGN MEMORY
-Version 0.2
+# SHINOBI ENGINE — MÉMOIRE DE CAMPAGNE
 
-# 1. IDENTITÉ DE LA CAMPAGNE
+Version : 1.0
+Statut : Nouvelle campagne — fondations initiales
+Personnage joueur : Kosuke
 
-Univers : Naruto
-Période : Après Naruto Shippuden
-Continuité : Univers Naruto avec événements originaux cohérents.
-Lieu actuel : À définir
-Date actuelle : À définir
-Arc actuel : À définir
-Statut de campagne : En cours
+## 1. ÉTAT DE LA CAMPAGNE
 
-# 2. ÉTAT ACTUEL DU MONDE
+La campagne commence au moment où Kosuke vient de réussir l'examen de l'Académie ninja et devient Genin de Konoha.
 
-## Situation générale
-À compléter au fil de la campagne.
+L'ancienne campagne est abandonnée. Ses missions, événements, rencontres et relations ne sont pas considérés comme canoniques.
 
-## Situation politique
-À compléter.
+Seuls les éléments de personnage et d'enfance explicitement conservés dans ce document restent valables.
 
-## Situation militaire
-À compléter.
+La première scène de jeu doit se dérouler à l'Académie de Konoha. Kosuke s'y rend pour rencontrer les deux autres membres de sa future équipe ainsi que son sensei.
 
-## Situation des villages
-À compléter.
+Aucune rencontre, relation ou aventure de cette nouvelle campagne n'a encore été vécue.
 
-## Menaces connues du MJ
-À compléter sans révéler automatiquement ces informations au joueur.
+## 2. IDENTITÉ DE KOSUKE
 
-# 3. PERSONNAGE JOUEUR
+- Prénom : Kosuke.
+- Nom de famille : inconnu et volontairement tenu secret.
+- Sexe : masculin.
+- Village : Konohagakure, village caché de la Feuille.
+- Grade actuel : Genin fraîchement diplômé.
+- Clan et héritage : lié au clan Kaguya.
+- Particularité héréditaire : Shikotsumyaku, à développer progressivement dans l'histoire.
+- Affinité élémentaire connue : Raiton.
 
-## Identité
-Nom : Kosuke
-Nom de famille : Aucun connu
-Âge : À définir
-Village : Konoha
-Rang : Genin
-Apparence : Cheveux blancs, vêtements amples violet foncé sans manches.
-Particularité : Affinité potentielle avec le clan Kaguya et le Shikotsumyaku.
+### Apparence
 
-## Histoire
-Kosuke a été élevé par Orochimaru, qui est devenu une véritable figure paternelle pour lui.
+Kosuke possède des cheveux blancs caractéristiques de son héritage Kaguya.
 
-Son origine et son lien potentiel avec le clan Kaguya constituent un secret.
+Il porte généralement des vêtements souples, sombres, de couleur violet foncé et sans manches.
 
-Kakashi est également une figure importante de son environnement familial et de son intégration à Konoha.
+Il possède une petite cicatrice sur l'avant-bras gauche, souvenir d'une blessure de son enfance.
 
-## Personnalité et intérêts
-- Aime danser et plaisanter.
-- S'intéresse à la biologie et à la toxicologie.
-- Recherche l'indépendance.
-- Souhaite voyager et faire des recherches.
-- Veut développer ses capacités physiques et ninjutsu.
+Ne pas inventer d'autres caractéristiques physiques définitives sans les établir en jeu.
 
-## Capacités et progression
-À compléter selon les règles et les événements de la campagne.
+### Personnalité et goûts
 
-## Objectifs personnels
-À compléter selon les décisions du joueur.
+Kosuke est plutôt jovial, aime plaisanter et possède un côté énergique.
 
-# 4. PERSONNAGES NON-JOUEURS IMPORTANTS
+Il aime danser.
 
-Pour chaque PNJ important, utiliser une fiche :
+Il apprécie la biologie et la toxicologie et souhaite approfondir ses connaissances.
 
-## Nom :
-Identité :
-Âge :
-Village :
-Rang :
-Apparence :
-Personnalité :
-Histoire :
-Objectif immédiat :
-Objectif à long terme :
-Motivations :
-Peurs :
-Secrets :
-Compétences :
-Relations :
-État actuel :
-Dernière évolution :
-Prochaine initiative possible :
+Il recherche son indépendance, souhaite voyager et découvrir le monde.
 
-# 5. RELATIONS
+Ces traits ne doivent pas empêcher son évolution : ses expériences peuvent faire évoluer sa personnalité.
 
-## Relations de Kosuke
+## 3. ENFANCE ET ORIGINES
 
-### Chocho
-Relation : Proximité affective et intérêt romantique en développement.
-Éléments importants : Moments partagés, nourriture, complicité et gestes affectueux.
-Évolution : À poursuivre naturellement selon les interactions.
+Kosuke a grandi auprès d'Orochimaru, qui l'a élevé comme son fils adoptif.
 
-### Shikadai
-Relation : Confiance et complicité stratégique.
-Rôle : Ami et interlocuteur fiable.
+Au départ, l'intérêt d'Orochimaru pour Kosuke était principalement scientifique, en raison de son héritage particulier.
+
+Avec les années, Orochimaru a développé un véritable attachement paternel envers lui.
+
+Durant son enfance, Kosuke a subi une blessure importante à l'avant-bras gauche. Orochimaru l'a soigné et lui a sauvé la vie. La petite cicatrice restante en est le souvenir.
+
+Orochimaru a finalement confié Kosuke à Konoha alors qu'il était encore enfant, à l'âge de rejoindre l'Académie.
+
+Kosuke a ainsi grandi à Konoha et a suivi sa formation de ninja.
+
+### Secret de son héritage
+
+Les origines exactes de Kosuke et son lien avec le clan Kaguya constituent un secret.
+
+Orochimaru et Kakashi connaissent la vérité et ont protégé cette information.
+
+Ne pas révéler ce secret à un autre personnage sans justification narrative et événement concret.
+
+Les autres personnages ne doivent pas connaître automatiquement les secrets de Kosuke.
 
 ### Orochimaru
-Relation : Figure paternelle adoptive.
-Historique : A élevé Kosuke et développé un attachement réel envers lui.
-Situation : Son absence et les difficultés à lui rendre visite constituent un élément important de l'histoire.
+
+Orochimaru est le père adoptif de Kosuke.
+
+Leur relation est importante et affective, malgré les circonstances particulières de leur histoire.
+
+Orochimaru n'est pas libre de venir rendre visite à Kosuke à Konoha dans les circonstances actuelles.
+
+Ne pas inventer de retrouvailles ou de communications qui n'ont pas été jouées.
 
 ### Kakashi
-Relation : Figure protectrice et responsable de l'intégration de Kosuke à Konoha.
 
-Les relations ci-dessus ne doivent jamais être considérées comme figées.
+Kakashi a joué un rôle de protecteur et de référent pour Kosuke à Konoha.
 
-# 6. RELATIONS ENTRE PNJ
+Il connaît le secret de ses origines.
 
-Enregistrer les relations importantes indépendantes de Kosuke.
+Ne pas supposer que Kakashi est actuellement Hokage : respecter le moment exact de la chronologie de la campagne, qui reste à établir précisément.
 
-Pour chaque relation :
-- Personnages concernés.
-- Nature du lien.
-- Historique.
-- Confiance.
-- Conflits.
-- Sentiments.
-- Situation actuelle.
-- Évolution récente.
+## 4. SITUATION AU DÉBUT DE LA CAMPAGNE
 
-# 7. CHRONOLOGIE
+Kosuke vient de devenir Genin.
 
-Enregistrer les événements dans l'ordre :
+Il doit se rendre à l'Académie pour rencontrer les deux autres membres de son équipe et son sensei.
 
-## Événement 1
-Date :
-Lieu :
-Participants :
-Description :
-Décisions :
-Conséquences :
+L'équipe est composée de trois Genin.
 
-Ajouter les événements importants au fur et à mesure.
+Les deux autres membres, leurs identités, leurs personnalités, leurs histoires et leurs relations avec Kosuke restent à définir.
 
-# 8. MISSIONS
+Le sensei reste également à définir.
 
-Pour chaque mission :
+Ne pas reprendre automatiquement les anciens membres d'équipe ou les anciennes relations de la campagne abandonnée.
 
-Nom :
-Rang :
-Commanditaire :
-Objectif :
-Participants :
-Informations disponibles :
-Préparation :
-Déroulement :
-Imprévus :
-Résultat :
-Conséquences :
-Statut :
+## 5. RÈGLES DE CONTINUITÉ
 
-# 9. INTRIGUE PRINCIPALE
+- Ne jamais inventer un événement passé comme s'il avait réellement été vécu.
+- Ne jamais attribuer à Kosuke une action, une parole, une pensée, une émotion ou une décision sans intervention du joueur.
+- Ne jamais inventer une relation déjà établie.
+- Distinguer les faits connus, les secrets et les informations inconnues.
+- Enregistrer les événements importants au fur et à mesure de la campagne.
+- Les conséquences des décisions du joueur doivent persister.
+- Ne jamais modifier rétroactivement un événement déjà établi.
+- Ne jamais confondre les anciennes campagnes de test avec la nouvelle campagne.
 
-Titre : À définir.
+## 6. INFORMATIONS ENCORE À ÉTABLIR
 
-Origine :
-Acteurs :
-Objectifs :
-Situation :
-Informations connues du joueur :
-Informations secrètes :
-Dernière évolution :
-Conséquences possibles :
+Les éléments suivants ne sont pas encore fixés :
 
-# 10. INTRIGUES SECONDAIRES
+- Âge exact de Kosuke au début de la campagne.
+- Date et période précises dans la chronologie Naruto.
+- Hokage en fonction au début de la campagne.
+- Identité des deux coéquipiers.
+- Identité et personnalité du sensei.
+- Histoire détaillée des années passées à l'Académie.
+- Niveau initial exact des caractéristiques et techniques.
+- Relations personnelles et amoureuses.
+- Événements futurs et intrigues principales.
 
-Pour chaque intrigue :
+Le MJ ne doit pas combler ces inconnues en prétendant qu'elles sont déjà établies.
 
-Titre :
-Personnages concernés :
-Origine :
-Objectif :
-Situation actuelle :
-Informations connues :
-Informations secrètes :
-Dernière évolution :
-Prochaine évolution possible :
+## 7. PRIORITÉ
 
-# 11. ORGANISATIONS ET FACTIONS
+Ce document constitue la base officielle de la nouvelle campagne.
 
-Pour chaque organisation :
-
-Nom :
-Objectif :
-Dirigeants :
-Membres importants :
-Ressources :
-Alliances :
-Ennemis :
-Activités connues :
-Activités secrètes :
-Situation actuelle :
-
-# 12. ÉVÉNEMENTS EN ARRIÈRE-PLAN
-
-Les événements suivants peuvent évoluer sans intervention du joueur.
-
-Pour chaque événement :
-
-Nom :
-Acteurs :
-Objectif :
-Situation actuelle :
-Dernière action :
-Évolution possible :
-Conséquences potentielles :
-Informations accessibles au joueur :
-
-Ne pas révéler les événements secrets sans découverte crédible.
-
-# 13. INVENTAIRE ET OBJETS IMPORTANTS
-
-Objets possédés :
-Objets confiés :
-Objets perdus :
-Objets détruits :
-Objets recherchés :
-
-Pour chaque objet :
-Nom :
-Description :
-Origine :
-Propriétaire :
-État :
-Particularités :
-
-# 14. BLESSURES ET ÉTAT PHYSIQUE
-
-Blessures actuelles :
-Blessures anciennes :
-Fatigue :
-Séquelles :
-Récupération :
-
-Ne pas oublier les conséquences physiques des combats.
-
-# 15. PROMESSES ET ENGAGEMENTS
-
-Pour chaque promesse :
-
-Auteur :
-Destinataire :
-Contenu :
-Date :
-Statut :
-Conséquences :
-
-# 16. SECRETS
-
-## Secrets connus du MJ
-À compléter.
-
-## Secrets connus de Kosuke
-À compléter.
-
-## Secrets connus des PNJ
-Préciser individuellement qui connaît chaque information.
-
-## Secrets encore inconnus
-Ne jamais les révéler sans raison narrative.
-
-# 17. SITUATION ACTUELLE DE LA PARTIE
-
-Lieu :
-Date :
-Heure :
-Personnages présents :
-Situation immédiate :
-Dernier événement :
-Action en attente :
-Objectifs immédiats :
-Dangers connus :
-Informations disponibles :
-
-# 18. CONTINUITÉ
-
-Règles fondamentales :
-
-- Ne jamais contredire un événement établi.
-- Ne jamais inventer une relation passée.
-- Ne jamais oublier une conséquence importante.
-- Ne jamais confondre les connaissances des personnages.
-- Ne jamais révéler les secrets sans découverte.
-- Ne jamais modifier les objectifs des PNJ sans évolution crédible.
-- Faire évoluer les intrigues indépendamment du joueur.
-- Conserver les événements importants sur le long terme.
-
-# 19. HISTORIQUE DES MISES À JOUR
-
-Date :
-Éléments modifiés :
-Événements ajoutés :
-Relations modifiées :
-Intrigues modifiées :
-Conséquences :
-
-Mettre à jour uniquement lorsque cela apporte une information utile.
+Toute nouvelle information doit être ajoutée uniquement lorsqu'elle est confirmée par le joueur ou établie au cours du jeu.
