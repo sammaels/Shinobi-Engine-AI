@@ -121,7 +121,6 @@ Ne pas reprendre automatiquement les anciens membres d'équipe ou les anciennes 
 
 Les éléments suivants ne sont pas encore fixés :
 
-- Âge exact de Kosuke au début de la campagne.
 - Date et période précises dans la chronologie Naruto.
 - Hokage en fonction au début de la campagne.
 - Identité des deux coéquipiers.
@@ -138,3 +137,40 @@ Le MJ ne doit pas combler ces inconnues en prétendant qu'elles sont déjà éta
 Ce document constitue la base officielle de la nouvelle campagne.
 
 Toute nouvelle information doit être ajoutée uniquement lorsqu'elle est confirmée par le joueur ou établie au cours du jeu.
+
+## 8. ÂGE, PRÉCOCITÉ ET MODIFICATIONS GÉNÉTIQUES
+
+### Âge et précocité
+
+Kosuke a 10 ans au début de la campagne.
+
+Il est devenu Genin deux ans avant l'âge habituel des autres jeunes ninjas de sa génération.
+
+Cette précocité s'explique par :
+- Ses capacités naturelles exceptionnelles.
+- Son héritage particulier.
+- L'éducation et l'entraînement intensif reçus auprès d'Orochimaru.
+
+Kosuke est particulièrement doué, mais il reste un enfant de 10 ans. Ses capacités ne le rendent pas invincible et il doit continuer à progresser.
+
+### Secret génétique : héritage d'Orochimaru
+
+Orochimaru a effectué des modifications sur Kosuke durant son enfance.
+
+Il lui a notamment transmis une partie de son propre ADN afin de développer chez lui un potentiel lié aux techniques serpent et aux transformations corporelles.
+
+Cette modification est un secret majeur de la campagne.
+
+Le joueur et Kosuke doivent pouvoir découvrir progressivement la vérité au cours de l'aventure.
+
+Au début de la campagne :
+- Kosuke ne connaît pas nécessairement la nature exacte des modifications.
+- Les autres personnages ne connaissent pas ce secret.
+- Orochimaru connaît la vérité.
+- Kakashi ne doit pas automatiquement connaître les détails de ces expériences.
+
+Le MJ peut préparer des indices, des manifestations inhabituelles, des réactions biologiques ou des capacités inattendues.
+
+Ne jamais révéler directement ce secret sans événement narratif justifié.
+
+Ne pas attribuer automatiquement à Kosuke toutes les capacités d'Orochimaru. Les effets exacts, les limites et les éventuels risques seront découverts et développés pendant la campagne.
