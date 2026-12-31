@@ -1247,10 +1247,32 @@ async function sendMessage() {
   }
 }
 
+
 async function initializeAI() {
   const button = document.getElementById("sendButton");
 
   try {
+    showNotice("Chargement du moteur IA...");
+
+    if (!window.ShinobiAI) {
+      await new Promise((resolve, reject) => {
+        const script = document.createElement("script");
+
+        script.src = "./ai.js?v=20261231";
+        script.onload = resolve;
+        script.onerror = () => reject(
+          new Error("Impossible de charger ai.js")
+        );
+
+        document.head.appendChild(script);
+      });
+    }
+
+    if (!window.ShinobiAI ||
+        typeof window.ShinobiAI.getModels !== "function") {
+      throw new Error("Le moteur IA n'est pas initialisé.");
+    }
+
     showNotice("Chargement des fichiers de campagne...");
 
     const files = await Promise.all([
@@ -1307,6 +1329,7 @@ async function initializeAI() {
     showNotice("Connexion impossible : " + error.message);
   }
 }
+
 
 document.getElementById("sendButton")
   .addEventListener("click", sendMessage);
