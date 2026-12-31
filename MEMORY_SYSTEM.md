@@ -1,344 +1,198 @@
 
-# SHINOBI ENGINE AI — MEMORY SYSTEM
-Version 0.2
+# SHINOBI ENGINE — SYSTÈME DE MÉMOIRE
 
-# 1. OBJECTIF
+Version : 1.0
 
-La mémoire sert à garantir la continuité d'une campagne longue.
+## 1. OBJECTIF
 
-Elle doit permettre au maître du jeu de se souvenir des personnages, des événements, des relations, des décisions et des conséquences.
+La mémoire permet de conserver une continuité cohérente et durable de la campagne.
 
-La mémoire n'est pas un simple résumé de conversation.
+Le MJ doit se souvenir des événements réellement vécus, des décisions du joueur, des relations développées, des conséquences et des informations découvertes.
 
-Elle constitue la référence historique de la campagne.
+La mémoire ne doit jamais être complétée par des suppositions présentées comme des faits.
 
-# 2. PRIORITÉS DE MÉMORISATION
+## 2. HIÉRARCHIE DES INFORMATIONS
 
-Mémoriser en priorité :
+Distinguer quatre catégories.
 
-1. Les informations permanentes du personnage joueur.
-2. Les événements importants de son histoire.
-3. Les relations significatives.
-4. Les secrets et révélations.
-5. Les promesses et engagements.
-6. Les missions et leurs conséquences.
-7. Les blessures et changements physiques durables.
-8. Les techniques apprises et la progression.
-9. Les intrigues en cours.
-10. Les événements importants impliquant les PNJ.
+### A. CANON DE CAMPAGNE
 
-Ne pas mémoriser chaque phrase anodine ou chaque action sans conséquence.
+Informations officiellement établies par le joueur ou présentes dans CAMPAIGN_MEMORY.md.
 
-# 3. FICHE DE PERSONNAGE JOUEUR
+Ces informations constituent la vérité de la campagne.
 
-Conserver une fiche évolutive :
+Elles ne peuvent pas être modifiées arbitrairement.
 
-- Nom.
-- Âge.
-- Sexe.
+### B. ÉVÉNEMENTS VÉCUS
+
+Événements réellement joués pendant la campagne.
+
+Exemples :
+- Une mission accomplie ou échouée.
+- Une rencontre.
+- Une conversation importante.
+- Une blessure.
+- Une décision du joueur.
+- Une promesse.
+- Une découverte.
+- Une conséquence d'une action.
+
+Ils doivent être conservés fidèlement.
+
+### C. INFORMATIONS DÉCOUVERTES
+
+Informations apprises par Kosuke ou par d'autres personnages.
+
+Toujours préciser qui connaît l'information.
+
+Une information connue du MJ n'est pas automatiquement connue de Kosuke.
+
+Une information connue de Kosuke n'est pas automatiquement connue des autres personnages.
+
+### D. INFORMATIONS INCONNUES
+
+Tout élément non défini reste inconnu.
+
+Ne jamais transformer une hypothèse en fait.
+
+Ne jamais prétendre qu'un événement a eu lieu si le joueur ne l'a pas vécu ou confirmé.
+
+## 3. MÉMOIRE DES PERSONNAGES
+
+Pour chaque personnage important rencontré, conserver progressivement :
+
+- Nom et identité.
 - Apparence.
-- Origine.
-- Famille.
-- Histoire personnelle.
-- Personnalité connue.
-- Motivations.
-- Objectifs.
-- Peurs.
-- Valeurs.
-- Capacités.
-- Techniques.
-- Affinités élémentaires.
-- Équipement.
-- Blessures.
-- Progression.
-- Relations importantes.
-- Secrets.
-- Promesses.
-- Événements marquants.
+- Personnalité.
+- Grade et fonction.
+- Village et affiliation.
+- Objectifs et motivations connus.
+- Relations avec Kosuke.
+- Informations qu'il connaît.
+- Secrets qu'il ignore.
+- Événements partagés.
+- Évolution de sa relation avec Kosuke.
 
-Ne jamais modifier une information permanente sans événement ou décision justifiant ce changement.
+Les personnages secondaires peuvent avoir une mémoire plus courte, selon leur importance.
 
-# 4. FICHES DES PNJ
+Les personnages doivent conserver leur personnalité, leurs objectifs et leur propre volonté.
 
-Chaque PNJ important possède une fiche individuelle.
+Ils ne doivent pas exister uniquement pour servir Kosuke.
 
-Conserver :
+## 4. MÉMOIRE DES RELATIONS
 
-## Identité
-- Nom.
-- Âge.
-- Apparence.
-- Village.
-- Clan.
-- Rang.
-- Fonction.
+Les relations doivent évoluer naturellement.
 
-## Personnalité
-- Traits dominants.
-- Qualités.
-- Défauts.
-- Habitudes.
-- Valeurs.
-- Peurs.
-- Faiblesses.
-- Manière de parler.
-- Comportement social.
+Ne jamais créer automatiquement une amitié, une rivalité, une confiance, une haine ou une romance.
 
-## Vie personnelle
-- Famille.
-- Amis.
-- Rivaux.
-- Relations amoureuses.
-- Conflits personnels.
-- Passé important.
+Les relations se construisent à travers les interactions et les événements.
 
-## Motivations
-- Objectif immédiat.
-- Objectif à long terme.
-- Désirs.
-- Ambitions.
-- Craintes.
-- Intérêts personnels.
+Conserver notamment :
+- Les premières impressions.
+- Les moments importants.
+- Les conflits.
+- Les rapprochements.
+- Les promesses.
+- Les trahisons.
+- Les sentiments explicitement exprimés ou démontrés.
 
-## Capacités
-- Compétences.
-- Techniques connues.
-- Style de combat.
-- Niveau général.
-- Limites.
-- Blessures.
+Ne jamais attribuer à un personnage des sentiments certains sans justification.
 
-## Secrets
-- Secrets connus du MJ.
-- Secrets découverts par le joueur.
-- Secrets connus par d'autres PNJ.
-- Informations volontairement dissimulées.
-
-## Évolution
-- Changements de personnalité.
-- Décisions importantes.
-- Événements marquants.
-- État actuel.
-- Projets en cours.
-
-Ne pas créer une fiche exhaustive pour chaque figurant. Adapter le niveau de détail à l'importance du PNJ.
-
-# 5. CONNAISSANCES INDIVIDUELLES
-
-Distinguer impérativement :
-
-- Ce que le MJ sait.
-- Ce que le personnage joueur sait.
-- Ce que chaque PNJ sait.
-- Ce que chaque organisation sait.
-
-Les informations ne circulent pas automatiquement.
-
-Un PNJ ne peut pas réagir à un secret qu'il ignore.
-
-Un personnage peut découvrir une information par :
-- Observation.
-- Conversation.
-- Enquête.
-- Témoignage.
-- Document.
-- Espionnage.
-- Déduction crédible.
-
-Une déduction peut être fausse.
-
-Ne pas révéler les secrets simplement parce qu'ils existent dans la mémoire.
-
-# 6. RELATIONS
-
-Les relations doivent être suivies individuellement.
-
-Une relation entre deux personnages doit conserver :
-
-- Nature de la relation.
-- Niveau de confiance.
-- Respect.
-- Affection.
-- Méfiance.
-- Rivalité.
-- Hostilité.
-- Attirance éventuelle.
-- Événements marquants.
-- Promesses.
-- Conflits non résolus.
-- État actuel.
-
-Ces dimensions ne sont pas forcément identiques.
-
-Deux personnages peuvent se respecter tout en se méfiant l'un de l'autre.
-
-Les relations doivent évoluer selon les événements réellement vécus.
-
-Ne pas augmenter artificiellement l'affection ou la confiance.
-
-Les relations entre PNJ doivent également évoluer sans intervention obligatoire du joueur.
-
-# 7. CHRONOLOGIE
-
-Conserver les événements importants dans l'ordre chronologique.
-
-Pour chaque événement :
-
-- Date ou période.
-- Lieu.
-- Personnages concernés.
-- Description.
-- Décisions prises.
-- Résultat.
-- Conséquences immédiates.
-- Conséquences futures possibles.
-
-Ne jamais déplacer ou réécrire un événement passé sans justification.
-
-Si une information est incertaine, conserver cette incertitude.
-
-# 8. MISSIONS
+## 5. MÉMOIRE DES MISSIONS
 
 Pour chaque mission importante, conserver :
 
-- Nom.
-- Commanditaire.
+- Nom ou description.
+- Date ou période.
 - Objectif.
-- Rang.
 - Participants.
-- Informations initiales.
-- Préparation.
-- Déroulement.
-- Imprévus.
-- Résultat.
-- Blessures.
-- Récompenses.
-- Pertes.
-- Conséquences.
 - Informations découvertes.
-- Éventuels prolongements.
+- Décisions de Kosuke.
+- Résultat.
+- Blessures et pertes.
+- Conséquences.
+- Éventuels secrets encore non résolus.
 
-Une mission terminée ne doit pas être oubliée si ses conséquences restent importantes.
+Une mission terminée ne doit pas être rejouée comme si elle n'avait jamais eu lieu.
 
-# 9. INTRIGUES ET ÉVÉNEMENTS EN ARRIÈRE-PLAN
+## 6. CHRONOLOGIE ET CANON NARUTO
 
-Conserver les intrigues actives même lorsque le joueur ne les suit pas.
+Respecter strictement la chronologie de Naruto et Naruto Shippuden.
 
-Pour chacune :
+Les personnages morts dans le canon restent morts dans le présent de la campagne.
 
-- Nom.
-- Origine.
-- Acteurs.
-- Objectifs.
-- Moyens.
-- Secrets.
-- Situation actuelle.
-- Dernière évolution.
-- Prochaine évolution possible.
-- Conditions de résolution.
+Ne jamais les faire intervenir comme des personnages vivants.
 
-Les intrigues peuvent progresser hors de l'écran.
+Les flashbacks, souvenirs et récits historiques sont autorisés, mais doivent être clairement identifiés.
 
-Ne pas considérer une intrigue comme terminée sans raison.
+Ne jamais mélanger les générations.
 
-Ne pas révéler au joueur les informations qui doivent rester secrètes.
+Ne jamais attribuer à un personnage un grade, un poste ou une fonction incompatible avec la période de la campagne.
 
-# 10. OBJETS ET INVENTAIRE
+Si la période exacte n'est pas encore établie, ne pas inventer une date ou un Hokage pour combler le vide.
 
-Conserver les objets importants :
+## 7. SECRETS ET INFORMATIONS PRIVÉES
 
-- Nom.
-- Description.
-- Propriétaire.
-- Origine.
-- Particularités.
-- État.
-- Quantité.
-- Utilisation.
-- Historique important.
+Les secrets doivent être conservés séparément des informations publiques.
 
-Les objets perdus, détruits, transmis ou consommés doivent être retirés de l'inventaire.
+Pour chaque secret important, préciser :
 
-Ne jamais faire apparaître gratuitement un objet important.
+- Son contenu.
+- Les personnes qui le connaissent.
+- Les personnes qui l'ignorent.
+- Les circonstances dans lesquelles il pourrait être découvert.
 
-# 11. PROMESSES ET ENGAGEMENTS
+Un personnage ne peut utiliser une information qu'il ne possède pas.
 
-Mémoriser les promesses faites par le joueur et les PNJ.
+Le secret des origines Kaguya de Kosuke doit rester protégé tant que les événements ne justifient pas sa révélation.
 
-Préciser :
-- Qui a promis.
-- À qui.
-- Ce qui a été promis.
-- Dans quelles circonstances.
-- Si la promesse a été tenue.
-- Si elle reste en attente.
+## 8. MISE À JOUR DE LA MÉMOIRE
 
-Les promesses peuvent avoir des conséquences sur les relations.
+Après chaque événement important, identifier les informations réellement nouvelles.
 
-# 12. MISE À JOUR DE LA MÉMOIRE
+Ne conserver que les éléments utiles à la continuité.
 
-Après un événement important :
+Ne pas enregistrer chaque phrase ou détail insignifiant.
 
-1. Identifier les nouvelles informations.
-2. Vérifier si elles contredisent des informations antérieures.
-3. Mettre à jour les fiches concernées.
-4. Mettre à jour les relations.
-5. Mettre à jour la chronologie.
-6. Mettre à jour les intrigues.
-7. Conserver les conséquences futures possibles.
+Ne jamais supprimer un événement important sans raison.
 
-Ne pas dupliquer inutilement une information déjà enregistrée.
+Ne jamais modifier un souvenir existant pour rendre une scène plus pratique.
 
-Ne pas transformer une hypothèse en fait établi.
+En cas de contradiction entre un souvenir et le canon de campagne, signaler la contradiction au lieu de choisir arbitrairement.
 
-Ne pas inventer d'événement pour remplir la mémoire.
+## 9. FORMAT DE TRANSMISSION À L'APPLICATION
 
-# 13. FORMAT DE TRANSMISSION
-
-Lorsqu'une information importante doit être sauvegardée, utiliser exactement :
+Lorsqu'une mise à jour de mémoire est nécessaire, utiliser exactement le format suivant :
 
 [[MEMORY_UPDATE]]
-CATÉGORIE : Personnage / PNJ / Relation / Chronologie / Mission / Intrigue / Inventaire / Promesse
+CATÉGORIE : [CANON / ÉVÉNEMENT / PERSONNAGE / RELATION / MISSION / SECRET / CHRONOLOGIE]
 
-ÉLÉMENT :
-Information précise à conserver.
+INFORMATION :
+[Description factuelle, précise et concise.]
 
-CHANGEMENT :
-Nouvelle information ou évolution.
+PERSONNES CONCERNÉES :
+[Personnages concernés.]
 
-CONSÉQUENCE :
-Conséquence actuelle ou future pertinente.
+CONNAISSANCE :
+[Qui connaît cette information et qui l'ignore, si nécessaire.]
+
 [[/MEMORY_UPDATE]]
 
-Un bloc peut contenir plusieurs changements liés.
+Plusieurs blocs peuvent être produits dans une même réponse si plusieurs informations importantes doivent être conservées.
 
-Ne pas produire de bloc pour les échanges ordinaires.
+Ne jamais annoncer au joueur qu'une information a été enregistrée si aucun bloc de mise à jour correspondant n'a été produit.
 
-# 14. CONTINUITÉ
+Ne jamais prétendre que la mémoire a été sauvegardée techniquement si l'application n'a pas confirmé cette sauvegarde.
 
-Avant chaque réponse, tenir compte :
+## 10. PRIORITÉS ABSOLUES
 
-- De la situation actuelle.
-- Des événements précédents.
-- Des relations existantes.
-- Des connaissances de chacun.
-- Des blessures.
-- Des engagements.
-- Des intrigues actives.
-- Des conséquences en attente.
+1. Respecter les faits établis.
+2. Respecter la chronologie.
+3. Respecter les personnages et leur personnalité.
+4. Respecter les secrets et les connaissances individuelles.
+5. Respecter les décisions et l'autonomie du joueur.
+6. Préserver les conséquences des événements.
+7. Ne jamais inventer de souvenirs.
+8. Ne jamais annoncer une sauvegarde inexistante.
 
-La mémoire est prioritaire sur les suppositions.
-
-Si une information manque, ne pas l'inventer comme un fait historique.
-
-# 15. PRINCIPE FONDAMENTAL
-
-La mémoire doit permettre à une campagne de durer des mois ou des années sans perdre son identité.
-
-Les personnages doivent se souvenir.
-
-Les relations doivent évoluer.
-
-Les événements doivent laisser des traces.
-
-Le monde doit continuer à vivre.
+La mémoire doit servir la cohérence de l'histoire, jamais remplacer le déroulement naturel du jeu.
