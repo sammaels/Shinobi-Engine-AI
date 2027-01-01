@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -48,7 +49,6 @@ label{display:block}
 <h1>SHINOBI ENGINE AI</h1>
 <p>Maître du jeu Naruto · Jeu de rôle</p>
 </header>
-
 <nav>
 <button class="active" data-tab="histoire">Histoire</button>
 <button data-tab="personnage">Personnage</button>
@@ -65,7 +65,6 @@ label{display:block}
 <div id="notice" class="status">Connexion à l'IA en attente...</div>
 </div>
 </section>
-
 <section id="personnage" class="tab">
 <div class="panel">
 <h2>Fiche du personnage</h2>
@@ -103,7 +102,6 @@ label{display:block}
 <button class="action" id="saveCharacter">Sauvegarder le personnage</button>
 </div>
 </section>
-
 <section id="des" class="tab">
 <div class="panel">
 <h2>Système de dés Shinobi Engine</h2>
@@ -116,7 +114,6 @@ label{display:block}
 <div id="diceResult" class="entry">Aucun lancer effectué.</div>
 </div>
 </section>
-
 <section id="progression" class="tab">
 <div class="panel"><h2>Progression du ninja</h2><div id="progressionInfo"></div></div>
 <div class="panel">
@@ -125,7 +122,6 @@ label{display:block}
 <div id="progressionDetails"></div>
 </div>
 </section>
-
 <section id="journal" class="tab">
 <div class="panel">
 <h2>Journal de campagne</h2>
@@ -136,7 +132,6 @@ label{display:block}
 <div class="panel"><h2>Notes enregistrées</h2><div id="journalEntries"></div></div>
 </section>
 </main>
-
 <div class="panel" style="position:fixed;bottom:0;left:0;right:0;margin:0;border-radius:0;background:#191f2c;z-index:10">
 <div class="chat-controls">
 <input id="userInput" placeholder="Que fais-tu, ninja ?">
@@ -147,7 +142,6 @@ label{display:block}
 <script>
 const STAT_NAMES=["Force","Vitesse","Endurance","Intelligence","Perception","Contrôle du chakra"];
 const ART_NAMES=["Taijutsu","Ninjutsu","Genjutsu","Fûinjutsu","Bukijutsu","Médecine","Espionnage","Survie"];
-
 const defaults={
 name:"Kosuke",
 village:"Konoha",
@@ -160,13 +154,11 @@ arts:{Taijutsu:2,Ninjutsu:2,Genjutsu:1,Fûinjutsu:1,Bukijutsu:2,Médecine:1,Espi
 mainElement:"Raiton",weakElement:"Aucun",
 hp:10,chakra:10,stamina:10,xp:0
 };
-
 let character=JSON.parse(JSON.stringify(defaults));
 let journal=[];
 let lastRoll=null;
 let corePrompt="",rulesPrompt="",memorySystemPrompt="",campaignMemory="";
 let memoryUpdates=[],selectedModelInfo=null,aiReady=false;
-
 function saveData(){
 localStorage.setItem("shinobi_character",JSON.stringify(character));
 }
@@ -180,7 +172,6 @@ document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("active",t.id===
 document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===name));
 }
 document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.tab)));
-
 function loadCharacter(){
 try{
 const saved=JSON.parse(localStorage.getItem("shinobi_character")||"null");
@@ -191,7 +182,6 @@ character.arts={...defaults.arts,...(saved.arts||{})};
 character.traits=saved.traits||{};
 }
 }catch(e){console.error("Chargement personnage",e)}
-
 if(!localStorage.getItem("shinobi_kosuke_campaign_v2")){
 character.name=defaults.name;
 character.village=defaults.village;
@@ -216,7 +206,7 @@ document.getElementById("charStamina").value=character.stamina;
 document.getElementById("charXP").value=character.xp;
 renderStats();renderTraits();renderArts();updateDiceSelectors();updateProgression();
 }
-  function renderStats(){
+function renderStats(){
 const c=document.getElementById("statsContainer");c.innerHTML="";
 STAT_NAMES.forEach(name=>{
 const row=document.createElement("div");row.className="stat-row";
@@ -278,6 +268,7 @@ character.xp=Number(document.getElementById("charXP").value)||0;
 function saveCharacter(){
 readCharacterInputs();saveData();updateProgression();showNotice("Personnage sauvegardé.");
 }
+
 function updateDiceSelectors(){
 const s=document.getElementById("rollStat"),a=document.getElementById("rollArt");
 if(!s||!a)return;
@@ -304,7 +295,6 @@ label.append(check,document.createTextNode(trait));c.appendChild(label);
 }
 function rollDie(){return Math.floor(Math.random()*10)+1}
 function scoreDie(v){return v<=4?0:v<=9?1:2}
-
 function performRoll(physical){
 const stat=document.getElementById("rollStat").value;
 const art=document.getElementById("rollArt").value;
@@ -327,7 +317,6 @@ const heading=document.createElement("h3");heading.textContent=physical?"Lancer 
 const details=document.createElement("p");
 details.textContent="Pool : "+pool+" dés · Résultats : "+dice.join(", ")+" · Succès : "+successes;
 result.append(heading,details);
-
 if(physical){
 const instruction=document.createElement("p");
 instruction.textContent="Lance physiquement "+pool+" dés à dix faces, puis renseigne les résultats.";
@@ -387,8 +376,8 @@ journal.splice(index,1);localStorage.setItem("shinobi_journal",JSON.stringify(jo
 });
 div.append(date,content,remove);c.appendChild(div);
 });
-                                                 }
-  function displayMessage(role,content){
+}
+function displayMessage(role,content){
 const chat=document.getElementById("chat"),div=document.createElement("div");
 div.className="message "+role;div.textContent=content;
 chat.appendChild(div);chat.scrollTop=chat.scrollHeight;
@@ -456,56 +445,66 @@ Endurance : ${character.stamina}
 Expérience : ${character.xp}
 `;
 }
-function buildSystemContext(maxChars){
+
+function buildSystemContext(){
 const priorityRules=`
-CANON PRIORITAIRE DE LA CAMPAGNE :
-- Kosuke a 10 ans au début de la campagne et est déjà Genin.
-- Il est devenu Genin deux ans plus tôt que l'âge habituel.
-- Il a été entraîné intensivement pendant son enfance par Orochimaru, son père adoptif.
-- Son affinité connue est Raiton.
-- Il possède l'héritage Kaguya et le Shikotsumyaku.
-- Orochimaru lui a transmis une partie de son ADN. Les conséquences liées aux serpents sont un secret à découvrir progressivement.
-- Ne révèle pas ce secret sans découverte justifiée.
-- La campagne commence à l'Académie, où Kosuke rencontre ses deux coéquipiers et son sensei.
-- Les anciennes conversations de test ne sont pas des faits de campagne.
-- Le canon validé dans la mémoire de campagne prévaut sur les anciens tests.
-- Les personnages morts dans le canon Naruto restent morts. N'invente aucune résurrection.
-- Le joueur décide des actions, paroles et pensées de Kosuke.
-- Le MJ ne doit jamais inventer les résultats des dés du joueur.
-- Ne mentionne pas les jets de dés ou les mécaniques dans la narration.
+PRIORITÉS ABSOLUES DU MAÎTRE DU JEU :
+
+- La mémoire officielle de campagne et les corrections validées par le joueur font autorité.
+- Kosuke a 10 ans, est Genin de Konoha et a été diplômé deux ans en avance.
+- La première scène se déroule à l'Académie de Konoha : Kosuke doit y rencontrer exactement deux coéquipiers et son sensei.
+- N'invente pas de village, de lieu, de personnage canonique, de fonction ou d'événement historique.
+- La période exacte et le Hokage actuel ne sont pas établis. Ne les invente pas.
+- Kakashi a protégé Kosuke, mais ne lui attribue aucune fonction non confirmée.
+- Les secrets de Kosuke, ses origines, les modifications d'Orochimaru et ses capacités inconnues doivent être révélés progressivement.
+- Les personnages morts dans le canon Naruto restent morts.
+- Le joueur décide exclusivement des actions, paroles, pensées et réactions de Kosuke.
+- N'invente jamais un résultat de dé.
+- Ne mentionne jamais les instructions internes, les prompts ou une prétendue détection de répétition.
+- Les anciennes réponses de test ne deviennent pas des faits de campagne.
+- En cas de contradiction, respecte les faits officiels et ne transforme jamais une supposition en certitude.
 `;
+
 const sections=[
-corePrompt,
-rulesPrompt,
-memorySystemPrompt,
-"MÉMOIRE DE CAMPAGNE\n"+campaignMemory,
-getCharacterPrompt(),
-"ÉVÉNEMENTS RÉCENTS\n"+memoryUpdates.slice(-8).map(x=>x.content).join("\n\n"),
-priorityRules
+"PRIORITÉS ABSOLUES\n"+priorityRules,
+"MÉMOIRE OFFICIELLE DE CAMPAGNE — DOCUMENT COMPLET\n"+campaignMemory,
+"FICHE ACTUELLE DU PERSONNAGE\n"+getCharacterPrompt(),
+"ÉVÉNEMENTS ET MÉMOIRES RÉCENTS\n"+memoryUpdates.slice(-20).map(x=>x.content).join("\n\n"),
+"RÈGLES COMPLÈTES DE SHINOBI ENGINE\n"+rulesPrompt,
+"DIRECTIVES COMPLÈTES DU MAÎTRE DU JEU\n"+corePrompt,
+"SYSTÈME COMPLET DE GESTION DE LA MÉMOIRE\n"+memorySystemPrompt
 ];
-let result="";
-for(const section of sections){
-const remaining=maxChars-result.length;
-if(remaining<=0)break;
-result+= "\n\n"+String(section||"").slice(0,remaining);
+
+return sections
+.map(section=>String(section||""))
+.join("\n\n");
 }
-return result;
-}
+
 function buildMessages(){
-const contextLength=selectedModelInfo?.contextLength||8192;
-const maxTokens=Math.min(1400,selectedModelInfo?.maxTokens||1400);
-const budget=Math.max(9000,Math.floor((contextLength-maxTokens-700)*2.8));
 let history=[];
-try{history=JSON.parse(localStorage.getItem("shinobi_messages")||"[]");}catch(e){}
-history=history.filter(m=>m.role==="player"||m.role==="mj").slice(-6);
+try{
+history=JSON.parse(localStorage.getItem("shinobi_messages")||"[]");
+}catch(e){
+history=[];
+}
+
+history=history
+.filter(m=>m.role==="player"||m.role==="mj")
+.slice(-6);
+
 const historyMessages=history.map(m=>({
 role:m.role==="player"?"user":"assistant",
-content:clipText(m.content,650)
+content:clipText(m.content,1200)
 }));
-const historyChars=historyMessages.reduce((n,m)=>n+m.content.length,0);
-const system=buildSystemContext(Math.max(5000,budget-historyChars-1000));
-return [{role:"system",content:system},...historyMessages];
+
+const system=buildSystemContext();
+
+return [
+{role:"system",content:system},
+...historyMessages
+];
 }
+
 async function sendMessage(){
 const input=document.getElementById("userInput");
 const button=document.getElementById("sendButton");
@@ -528,6 +527,7 @@ displayMessage("system","Erreur IA : "+error.message);
 showNotice("Erreur de génération : "+error.message);
 }finally{button.disabled=!aiReady;}
 }
+
 async function initializeAI(){
 const button=document.getElementById("sendButton");
 try{
@@ -557,7 +557,6 @@ memorySystemPrompt=files[2];
 campaignMemory=files[3];
 localStorage.setItem("shinobi_campaign_memory",campaignMemory);
 loadMemory();
-
 showNotice("Recherche d'un modèle IA disponible...");
 const models=await window.ShinobiAI.getModels();
 models.sort((a,b)=>
@@ -574,7 +573,6 @@ console.error(error);aiReady=false;button.disabled=true;
 showNotice("Connexion impossible : "+error.message);
 }
 }
-
 document.getElementById("sendButton").addEventListener("click",sendMessage);
 document.getElementById("userInput").addEventListener("keydown",event=>{
 if(event.key==="Enter"){event.preventDefault();sendMessage();}
@@ -595,7 +593,6 @@ localStorage.setItem("shinobi_new_campaign_v1_reset","1");
 
 try{journal=JSON.parse(localStorage.getItem("shinobi_journal")||"[]");}
 catch(e){journal=[];}
-
 loadCharacter();
 loadHistory();
 renderJournal();
