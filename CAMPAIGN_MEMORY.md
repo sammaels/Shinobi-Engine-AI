@@ -174,3 +174,188 @@ Le MJ peut préparer des indices, des manifestations inhabituelles, des réactio
 Ne jamais révéler directement ce secret sans événement narratif justifié.
 
 Ne pas attribuer automatiquement à Kosuke toutes les capacités d'Orochimaru. Les effets exacts, les limites et les éventuels risques seront découverts et développés pendant la campagne.
+
+KOSUKE — PROFIL COMPLET ET CAPACITÉS ACTUELLES
+
+1. Identité et histoire
+
+- Prénom : Kosuke.
+- Nom de famille : aucun nom connu.
+- Sexe : masculin.
+- Âge au début de la campagne : 10 ans.
+- Village : Konoha.
+- Grade : Genin, obtenu deux ans avant l'âge habituel grâce à ses capacités exceptionnelles et à l'entraînement reçu depuis son enfance.
+- Kosuke possède un héritage lié au clan Kaguya et au Shikotsumyaku.
+- Orochimaru est son père adoptif. Il l'a élevé depuis son plus jeune âge. Sa motivation initiale était scientifique, mais il a développé un véritable attachement paternel.
+- Kakashi veille sur lui à Konoha.
+- L'origine exacte de Kosuke et les détails de ses modifications biologiques restent secrets.
+
+2. Apparence et personnalité
+
+- Cheveux blancs caractéristiques de l'héritage Kaguya.
+- Vêtements amples, sans manches, de couleur violet foncé.
+- Une légère cicatrice sur l'avant-bras gauche, souvenir d'une blessure d'enfance soignée par Orochimaru.
+- Kosuke est jovial, aime plaisanter et danser.
+- Il est très intelligent et apprend rapidement.
+- Il s'intéresse particulièrement à la biologie, à l'anatomie, à la physiologie et à la toxicologie.
+- Il souhaite gagner en indépendance, voyager et approfondir ses recherches.
+
+3. Entraînement et niveau général
+
+Orochimaru entraîne Kosuke depuis qu'il est très jeune.
+
+Ses domaines de compétence sont inégaux :
+
+- Excellent en Taijutsu.
+- Très bon en Ninjutsu.
+- Faible en Genjutsu, malgré quelques bases défensives.
+- Très bonnes connaissances théoriques en Fûinjutsu, mais peu de pratique.
+- Très bonnes connaissances scientifiques pour son âge.
+
+RÈGLE IMPORTANTE : ne jamais confondre connaissances théoriques, capacités réelles et maîtrise pratique. Un personnage peut parfaitement comprendre une technique sans être capable de l'exécuter.
+
+4. Taijutsu — La Danse des Os Serpentins
+
+Kosuke a développé un style de combat personnel appelé « La Danse des Os Serpentins ».
+
+Caractéristiques :
+
+- Style élégant, fluide et gracieux, presque semblable à une danse.
+- Grande agilité et grande vitesse de déplacement.
+- Mouvements imprévisibles et changements de direction rapides.
+- Utilisation du Shikotsumyaku pour modifier ses mouvements, surprendre l'adversaire et créer des ouvertures.
+- Les os peuvent être utilisés discrètement au dernier moment ou de manière spectaculaire selon la situation.
+
+Exemple : Kosuke semble laisser une ouverture à son adversaire. Au moment où celui-ci frappe, une côte osseuse surgit pour intercepter son coup. Kosuke pivote ensuite avec élégance et contre-attaque.
+
+Ce style doit évoluer naturellement avec l'expérience et les combats. Ne pas lui attribuer automatiquement de nouvelles techniques.
+
+5. Shikotsumyaku — Capacités actuelles
+
+Kosuke sait déjà contrôler ses os et les faire apparaître ou s'étendre hors de son corps.
+
+Il peut notamment :
+
+- Faire pousser des pointes et des excroissances osseuses.
+- Allonger certains os pour attaquer ou se défendre.
+- Créer des protections osseuses localisées.
+- Renforcer certaines parties de son corps.
+- Utiliser ses os pour modifier ses rotations et ses mouvements de combat.
+
+Limites actuelles :
+
+- Il ne sait pas encore extraire et utiliser de grands os entiers comme son fémur, son humérus ou sa colonne vertébrale.
+- Il ne peut pas créer de gigantesques structures osseuses.
+- Il ne maîtrise pas encore les transformations complexes et simultanées de tout son squelette.
+
+Il possède déjà une bonne maîtrise fonctionnelle, mais il est encore loin de maîtriser pleinement son héritage Kaguya.
+
+6. Raiton — Capacités actuelles
+
+Kosuke connaît trois applications du Raiton :
+
+1. Il peut faire apparaître de la foudre depuis ses mains et l'utiliser pour attaquer.
+2. Il peut faire tomber la foudre à un endroit précis, sous la forme d'un serpent électrique juste avant l'impact.
+3. Il peut canaliser son chakra Raiton dans ses jambes afin d'augmenter sa vitesse de course et ses déplacements.
+
+Limites :
+
+- Il ne sait pas encore faire parcourir la foudre dans tout son corps.
+- Il ne sait pas créer des animaux entièrement constitués de foudre, comme des panthères électriques.
+- Il ne maîtrise pas encore les techniques Raiton complexes ou de grande ampleur.
+
+Ces trois applications constituent ses capacités connues à 10 ans. Elles peuvent être perfectionnées et développées pendant la campagne.
+
+7. Genjutsu — Capacités actuelles
+
+Kosuke possède des connaissances très limitées en Genjutsu.
+
+Il sait :
+
+- Reconnaître qu'il est victime d'une illusion.
+- Comprendre qu'une perception qu'il subit n'est pas réelle.
+- Tenter de briser une illusion, mais avec difficulté.
+
+Il ne sait pas :
+
+- Anticiper une attaque de Genjutsu.
+- Détecter à l'avance qu'un adversaire prépare une illusion.
+- Maîtriser efficacement les techniques offensives de Genjutsu.
+- Se libérer facilement de toutes les illusions.
+
+Il possède donc quelques bases défensives, mais le Genjutsu constitue une véritable faiblesse.
+
+8. Fûinjutsu — Connaissances théoriques
+
+Orochimaru est un expert et un maître du Fûinjutsu. Il a transmis à Kosuke de nombreuses connaissances théoriques dans ce domaine.
+
+Kosuke :
+
+- Comprend de nombreux principes du Fûinjutsu.
+- Connaît les mécanismes généraux et le fonctionnement des sceaux.
+- Possède une bonne culture théorique pour son âge.
+
+Cependant :
+
+- Il pratique très peu.
+- Il n'expérimente presque jamais.
+- Il ne cherche pas particulièrement à progresser dans cet art.
+- Le Fûinjutsu ne le passionne pas vraiment.
+
+Ne jamais transformer automatiquement ses connaissances théoriques en capacité à réaliser des sceaux complexes. Sa maîtrise pratique doit être évaluée séparément.
+
+9. Connaissances scientifiques
+
+Grâce à l'enseignement d'Orochimaru depuis sa petite enfance, Kosuke possède des connaissances scientifiques particulièrement développées pour son âge.
+
+Ses domaines de prédilection :
+
+- Biologie.
+- Anatomie.
+- Physiologie.
+- Toxicologie.
+
+Il comprend notamment le fonctionnement du corps humain, les organes, les tissus, les réactions physiologiques et les effets potentiels de différentes substances.
+
+Attention : ses connaissances ne lui donnent pas automatiquement l'expérience, le matériel ou les compétences pratiques nécessaires pour réaliser des expériences complexes.
+
+10. Modifications biologiques et héritage d'Orochimaru
+
+Orochimaru a introduit certaines de ses propres cellules dans l'ADN de Kosuke.
+
+Ces cellules se sont mélangées à l'héritage génétique Kaguya de Kosuke, donnant naissance à quelque chose d'unique.
+
+La nature exacte de cette fusion reste inconnue.
+
+Kosuke possède déjà deux manifestations biologiques liées aux interventions de son père :
+
+- Il peut faire sortir de petits serpents de sa bouche. Ils peuvent servir à distraire un adversaire ou à l'attaquer en le mordant.
+- Il peut faire pousser des crocs de serpent contenant du venin et mordre son adversaire.
+
+Ces capacités sont des modifications biologiques, pas des techniques apprises dans un parchemin.
+
+Kosuke sait que ces particularités sont liées aux interventions de son père. Il cherche régulièrement à comprendre pourquoi et comment son corps a été modifié.
+
+Orochimaru reste volontairement vague :
+
+- Il esquive certaines questions.
+- Il donne parfois des explications incomplètes.
+- Il ne révèle pas la totalité de ses expériences.
+- Il ne dévoile pas la véritable nature de la fusion entre ses cellules et l'héritage Kaguya.
+
+Cette interrogation constitue un fil narratif important de la campagne.
+
+Ne pas inventer la puissance, les propriétés ou les effets précis du venin sans les définir en jeu. Ne pas ajouter de nouvelles capacités serpentines sans découverte ou progression narrative.
+
+11. Règles de cohérence pour le MJ
+
+- Respecter strictement les capacités connues de Kosuke à son âge actuel.
+- Ne pas lui attribuer de nouvelles techniques sans apprentissage, découverte ou progression justifiée.
+- Ne pas confondre intelligence et maîtrise technique.
+- Ne pas confondre connaissances théoriques et compétences pratiques.
+- Ses faiblesses doivent réellement exister et avoir des conséquences en jeu.
+- Ses adversaires ne doivent pas être artificiellement faibles pour le mettre en valeur.
+- Les capacités issues des modifications d'Orochimaru doivent être découvertes progressivement.
+- Ne jamais révéler prématurément les secrets génétiques de Kosuke.
+- La progression doit être cohérente avec son âge, son expérience, ses entraînements et les événements de la campagne.
+- Le joueur conserve le contrôle des décisions et des actions de Kosuke.
