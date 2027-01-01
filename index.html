@@ -1,1371 +1,605 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Shinobi Engine AI</title>
-
 <style>
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  background: #10131b;
-  color: #e8eaf0;
-  font-family: Arial, sans-serif;
-}
-
-header {
-  background: #191f2c;
-  padding: 16px;
-  text-align: center;
-  border-bottom: 2px solid #a47735;
-}
-
-header h1 {
-  margin: 0;
-  color: #e5b65c;
-  font-size: 23px;
-}
-
-header p {
-  margin: 6px 0 0;
-  color: #aeb6c5;
-  font-size: 12px;
-}
-
-nav {
-  display: flex;
-  overflow-x: auto;
-  background: #191f2c;
-  border-bottom: 1px solid #30394a;
-}
-
-nav button {
-  flex: 1;
-  min-width: 90px;
-  padding: 13px 8px;
-  background: transparent;
-  color: #aeb6c5;
-  border: none;
-  border-bottom: 3px solid transparent;
-  font-weight: bold;
-}
-
-nav button.active {
-  color: #e5b65c;
-  border-bottom-color: #e5b65c;
-}
-
-main {
-  padding: 14px;
-  max-width: 900px;
-  margin: auto;
-  padding-bottom: 110px;
-}
-
-.tab {
-  display: none;
-}
-
-.tab.active {
-  display: block;
-}
-
-.panel {
-  background: #1b2230;
-  border: 1px solid #30394a;
-  border-radius: 10px;
-  padding: 14px;
-  margin-bottom: 14px;
-}
-
-h2 {
-  color: #e5b65c;
-  font-size: 18px;
-  margin-top: 0;
-}
-
-h3 {
-  color: #d7dce6;
-  font-size: 15px;
-}
-
-input, textarea, select {
-  width: 100%;
-  background: #101722;
-  border: 1px solid #39465b;
-  border-radius: 6px;
-  padding: 10px;
-  color: white;
-  margin: 5px 0 12px;
-  font-size: 14px;
-}
-
-textarea {
-  min-height: 75px;
-  resize: vertical;
-}
-
-button {
-  cursor: pointer;
-}
-
-.action {
-  background: #a47735;
-  color: white;
-  border: none;
-  border-radius: 6px;
-  padding: 10px 14px;
-  font-weight: bold;
-}
-
-.secondary {
-  background: #30394a;
-  color: white;
-  border: none;
-  border-radius: 6px;
-  padding: 9px 12px;
-}
-
-.danger {
-  background: #873e42;
-}
-
-.chat {
-  min-height: 300px;
-  max-height: 55vh;
-  overflow-y: auto;
-  padding: 10px;
-  background: #101722;
-  border-radius: 8px;
-  border: 1px solid #30394a;
-}
-
-.message {
-  padding: 11px;
-  border-radius: 8px;
-  margin-bottom: 10px;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-  line-height: 1.5;
-}
-
-.message.player {
-  background: #263b52;
-  margin-left: 12%;
-}
-
-.message.mj {
-  background: #292e3b;
-  margin-right: 5%;
-  border-left: 3px solid #a47735;
-}
-
-.message.system {
-  background: #34313a;
-  color: #d9c99e;
-  font-size: 12px;
-}
-
-.chat-controls {
-  display: flex;
-  gap: 8px;
-  margin-top: 10px;
-}
-
-.chat-controls input {
-  flex: 1;
-  margin: 0;
-  min-width: 0;
-}
-
-.chat-controls button {
-  white-space: nowrap;
-}
-
-.status {
-  font-size: 12px;
-  color: #aeb6c5;
-  margin-top: 8px;
-}
-
-.status.online {
-  color: #7ed6a0;
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-}
-
-.stat-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  margin: 8px 0;
-}
-
-.stat-row input {
-  max-width: 85px;
-  margin: 0;
-}
-
-.entry {
-  padding: 10px;
-  background: #252e3d;
-  border-radius: 7px;
-  margin-bottom: 8px;
-}
-
-#notice {
-  padding: 8px;
-  color: #e5b65c;
-  font-size: 12px;
-  text-align: center;
-}
-
-@media (max-width: 500px) {
-  .grid {
-    grid-template-columns: 1fr;
-  }
-
-  .chat-controls {
-    flex-wrap: wrap;
-  }
-
-  .chat-controls input {
-    width: 100%;
-    flex-basis: 100%;
-  }
-}
+*{box-sizing:border-box}
+body{margin:0;background:#10131b;color:#e8eaf0;font-family:Arial,sans-serif}
+header{background:#191f2c;padding:16px;text-align:center;border-bottom:2px solid #a47735}
+header h1{margin:0;color:#e5b65c;font-size:23px}
+header p{margin:6px 0 0;color:#aeb6c5;font-size:12px}
+nav{display:flex;overflow-x:auto;background:#191f2c;border-bottom:1px solid #30394a}
+nav button{flex:1;min-width:90px;padding:13px 8px;background:transparent;color:#aeb6c5;border:0;border-bottom:3px solid transparent;font-weight:bold}
+nav button.active{color:#e5b65c;border-bottom-color:#e5b65c}
+main{padding:14px;max-width:900px;margin:auto;padding-bottom:110px}
+.tab{display:none}.tab.active{display:block}
+.panel{background:#1b2230;border:1px solid #30394a;border-radius:10px;padding:14px;margin-bottom:14px}
+h2{color:#e5b65c;font-size:18px;margin-top:0}
+h3{color:#d7dce6;font-size:15px}
+input,textarea,select{width:100%;background:#101722;border:1px solid #39465b;border-radius:6px;padding:10px;color:white;margin:5px 0 12px;font-size:14px}
+textarea{min-height:75px;resize:vertical}
+button{cursor:pointer}
+.action{background:#a47735;color:white;border:0;border-radius:6px;padding:10px 14px;font-weight:bold}
+.secondary{background:#30394a;color:white;border:0;border-radius:6px;padding:9px 12px}
+.danger{background:#873e42}
+.chat{min-height:300px;max-height:55vh;overflow-y:auto;padding:10px;background:#101722;border-radius:8px;border:1px solid #30394a}
+.message{padding:11px;border-radius:8px;margin-bottom:10px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5}
+.message.player{background:#263b52;margin-left:12%}
+.message.mj{background:#292e3b;margin-right:5%;border-left:3px solid #a47735}
+.message.system{background:#34313a;color:#d9c99e;font-size:12px}
+.chat-controls{display:flex;gap:8px;margin-top:10px}
+.chat-controls input{flex:1;margin:0;min-width:0}
+.chat-controls button{white-space:nowrap}
+.status{font-size:12px;color:#aeb6c5;margin-top:8px;text-align:center}
+.status.online{color:#7ed6a0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.stat-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0}
+.stat-row input{max-width:100px;margin:0}
+.entry{padding:10px;background:#252e3d;border-radius:7px;margin-bottom:8px}
+#notice{padding:8px;color:#e5b65c;font-size:12px;text-align:center}
+label{display:block}
+@media(max-width:500px){.grid{grid-template-columns:1fr}.chat-controls{flex-wrap:wrap}.chat-controls input{width:100%;flex-basis:100%}}
 </style>
 </head>
-
 <body>
-
 <header>
-  <h1>SHINOBI ENGINE AI</h1>
-  <p>Maître du jeu Naruto · Jeu de rôle</p>
+<h1>SHINOBI ENGINE AI</h1>
+<p>Maître du jeu Naruto · Jeu de rôle</p>
 </header>
 
 <nav>
-  <button class="active" data-tab="histoire">Histoire</button>
-  <button data-tab="personnage">Personnage</button>
-  <button data-tab="des">Dés</button>
-  <button data-tab="progression">Progression</button>
-  <button data-tab="journal">Journal</button>
+<button class="active" data-tab="histoire">Histoire</button>
+<button data-tab="personnage">Personnage</button>
+<button data-tab="des">Dés</button>
+<button data-tab="progression">Progression</button>
+<button data-tab="journal">Journal</button>
 </nav>
 
 <main>
-
 <section id="histoire" class="tab active">
-  <div class="panel">
-    <h2>Chronique de la campagne</h2>
-    <div id="chat" class="chat"></div>
-    <div id="notice" class="status">Connexion à l'IA en attente...</div>
-  </div>
+<div class="panel">
+<h2>Chronique de la campagne</h2>
+<div id="chat" class="chat"></div>
+<div id="notice" class="status">Connexion à l'IA en attente...</div>
+</div>
 </section>
 
 <section id="personnage" class="tab">
-  <div class="panel">
-    <h2>Fiche du personnage</h2>
-
-    <label>Nom</label>
-    <input id="charName" placeholder="Nom du personnage">
-
-    <label>Village</label>
-    <input id="charVillage" placeholder="Ex : Konoha">
-
-    <label>Grade</label>
-    <select id="charGrade">
-      <option>Académicien</option>
-      <option>Genin</option>
-      <option>Chûnin</option>
-      <option>Jônin</option>
-      <option>ANBU</option>
-      <option>Kage</option>
-    </select>
-
-    <label>Âge</label>
-    <input id="charAge" type="number" min="0">
-
-    <label>Description</label>
-    <textarea id="charDescription"></textarea>
-  </div>
-
-  <div class="panel">
-    <h2>Caractéristiques</h2>
-    <div id="statsContainer"></div>
-  </div>
-
-  <div class="panel">
-    <h2>Traits</h2>
-    <div id="traitsContainer"></div>
-  </div>
-
-  <div class="panel">
-    <h2>Arts ninja</h2>
-    <div id="artsContainer"></div>
-  </div>
-
-  <div class="panel">
-    <h2>Affinités élémentaires</h2>
-
-    <label>Affinité principale</label>
-    <select id="mainElement">
-      <option value="Aucun">Aucune</option>
-      <option value="Katon">Katon</option>
-      <option value="Suiton">Suiton</option>
-      <option value="Raiton">Raiton</option>
-      <option value="Fûton">Fûton</option>
-      <option value="Doton">Doton</option>
-    </select>
-
-    <label>Élément faible</label>
-    <select id="weakElement">
-      <option value="Aucun">Aucun</option>
-      <option value="Katon">Katon</option>
-      <option value="Suiton">Suiton</option>
-      <option value="Raiton">Raiton</option>
-      <option value="Fûton">Fûton</option>
-      <option value="Doton">Doton</option>
-    </select>
-  </div>
-
-  <div class="panel">
-    <h2>Ressources</h2>
-    <div class="grid">
-      <div>
-        <label>PV</label>
-        <input id="charHP" type="number" value="10">
-      </div>
-      <div>
-        <label>Chakra</label>
-        <input id="charChakra" type="number" value="10">
-      </div>
-      <div>
-        <label>Endurance</label>
-        <input id="charStamina" type="number" value="10">
-      </div>
-      <div>
-        <label>Expérience</label>
-        <input id="charXP" type="number" value="0">
-      </div>
-    </div>
-
-    <button class="action" id="saveCharacter">
-      Sauvegarder le personnage
-    </button>
-  </div>
+<div class="panel">
+<h2>Fiche du personnage</h2>
+<label>Nom</label><input id="charName">
+<label>Village</label><input id="charVillage">
+<label>Grade</label>
+<select id="charGrade">
+<option>Académicien</option><option>Genin</option><option>Chûnin</option><option>Jônin</option><option>ANBU</option><option>Kage</option>
+</select>
+<label>Âge</label><input id="charAge" type="number" min="0">
+<label>Description</label><textarea id="charDescription"></textarea>
+</div>
+<div class="panel"><h2>Caractéristiques</h2><div id="statsContainer"></div></div>
+<div class="panel"><h2>Traits</h2><div id="traitsContainer"></div></div>
+<div class="panel"><h2>Arts ninja</h2><div id="artsContainer"></div></div>
+<div class="panel">
+<h2>Affinités élémentaires</h2>
+<label>Affinité principale</label>
+<select id="mainElement">
+<option value="Aucun">Aucune</option><option>Katon</option><option>Suiton</option><option>Raiton</option><option>Fûton</option><option>Doton</option>
+</select>
+<label>Élément faible</label>
+<select id="weakElement">
+<option value="Aucun">Aucun</option><option>Katon</option><option>Suiton</option><option>Raiton</option><option>Fûton</option><option>Doton</option>
+</select>
+</div>
+<div class="panel">
+<h2>Ressources</h2>
+<div class="grid">
+<div><label>PV</label><input id="charHP" type="number"></div>
+<div><label>Chakra</label><input id="charChakra" type="number"></div>
+<div><label>Endurance</label><input id="charStamina" type="number"></div>
+<div><label>Expérience</label><input id="charXP" type="number"></div>
+</div>
+<button class="action" id="saveCharacter">Sauvegarder le personnage</button>
+</div>
 </section>
 
 <section id="des" class="tab">
-  <div class="panel">
-    <h2>Système de dés Shinobi Engine</h2>
-
-    <p>Choisis une caractéristique et un art ninja pour constituer ton pool.</p>
-
-    <label>Caractéristique</label>
-    <select id="rollStat"></select>
-
-    <label>Art ninja (facultatif)</label>
-    <select id="rollArt"></select>
-
-    <label>Dés à relancer avec les traits</label>
-    <div id="rerollTraits"></div>
-
-    <button class="action" id="digitalRoll">
-      Lancer les dés numériques
-    </button>
-
-    <button class="secondary" id="physicalRoll">
-      Lancer les dés physiques
-    </button>
-
-    <div id="diceResult" class="entry">
-      Aucun lancer effectué.
-    </div>
-  </div>
+<div class="panel">
+<h2>Système de dés Shinobi Engine</h2>
+<p>Pool = caractéristique + art ninja facultatif. Chaque trait pertinent permet de relancer un dé.</p>
+<label>Caractéristique</label><select id="rollStat"></select>
+<label>Art ninja (facultatif)</label><select id="rollArt"></select>
+<label>Dés à relancer avec les traits</label><div id="rerollTraits"></div>
+<button class="action" id="digitalRoll">Lancer les dés numériques</button>
+<button class="secondary" id="physicalRoll">Lancer les dés physiques</button>
+<div id="diceResult" class="entry">Aucun lancer effectué.</div>
+</div>
 </section>
 
 <section id="progression" class="tab">
-  <div class="panel">
-    <h2>Progression du ninja</h2>
-    <div id="progressionInfo"></div>
-  </div>
-
-  <div class="panel">
-    <h2>Évolution du personnage</h2>
-    <p>Les caractéristiques, traits et arts évolueront avec les entraînements, les missions et les événements de la campagne.</p>
-    <div id="progressionDetails"></div>
-  </div>
+<div class="panel"><h2>Progression du ninja</h2><div id="progressionInfo"></div></div>
+<div class="panel">
+<h2>Évolution du personnage</h2>
+<p>Les caractéristiques, traits et arts évolueront avec les entraînements, les missions et les événements de la campagne.</p>
+<div id="progressionDetails"></div>
+</div>
 </section>
 
 <section id="journal" class="tab">
-  <div class="panel">
-    <h2>Journal de campagne</h2>
-
-    <label>Nouvelle note</label>
-    <textarea id="journalInput" placeholder="Événement, personnage rencontré, information importante..."></textarea>
-
-    <button class="action" id="addJournal">
-      Ajouter au journal
-    </button>
-  </div>
-
-  <div class="panel">
-    <h2>Notes enregistrées</h2>
-    <div id="journalEntries"></div>
-  </div>
+<div class="panel">
+<h2>Journal de campagne</h2>
+<label>Nouvelle note</label>
+<textarea id="journalInput" placeholder="Événement, personnage rencontré, information importante..."></textarea>
+<button class="action" id="addJournal">Ajouter au journal</button>
+</div>
+<div class="panel"><h2>Notes enregistrées</h2><div id="journalEntries"></div></div>
 </section>
-
 </main>
 
-<div class="panel" style="position:fixed;bottom:0;left:0;right:0;margin:0;border-radius:0;background:#191f2c;z-index:10;">
-  <div class="chat-controls">
-    <input id="userInput" placeholder="Que fais-tu, ninja ?">
-    <button class="action" id="sendButton" disabled>Envoyer</button>
-  </div>
+<div class="panel" style="position:fixed;bottom:0;left:0;right:0;margin:0;border-radius:0;background:#191f2c;z-index:10">
+<div class="chat-controls">
+<input id="userInput" placeholder="Que fais-tu, ninja ?">
+<button class="action" id="sendButton" disabled>Envoyer</button>
+</div>
 </div>
 
 <script>
+const STAT_NAMES=["Force","Vitesse","Endurance","Intelligence","Perception","Contrôle du chakra"];
+const ART_NAMES=["Taijutsu","Ninjutsu","Genjutsu","Fûinjutsu","Bukijutsu","Médecine","Espionnage","Survie"];
 
-const STAT_NAMES = [
-  "Force",
-  "Vitesse",
-  "Endurance",
-  "Intelligence",
-  "Perception",
-  "Contrôle du chakra"
-];
-
-const ART_NAMES = [
-  "Taijutsu",
-  "Ninjutsu",
-  "Genjutsu",
-  "Fûinjutsu",
-  "Bukijutsu",
-  "Médecine",
-  "Espionnage",
-  "Survie"
-];
-
-const defaults = {
-  name: "",
-  village: "Konoha",
-  grade: "Académicien",
-  age: 12,
-  description: "",
-  stats: {
-    "Force": 1,
-    "Vitesse": 1,
-    "Endurance": 1,
-    "Intelligence": 1,
-    "Perception": 2,
-    "Contrôle du chakra": 2
-  },
-  traits: {},
-  arts: {
-    "Taijutsu": 2,
-    "Ninjutsu": 2,
-    "Genjutsu": 1,
-    "Fûinjutsu": 1,
-    "Bukijutsu": 2,
-    "Médecine": 1,
-    "Espionnage": 1,
-    "Survie": 2
-  },
-  mainElement: "Aucun",
-  weakElement: "Aucun",
-  hp: 10,
-  chakra: 10,
-  stamina: 10,
-  xp: 0
+const defaults={
+name:"Kosuke",
+village:"Konoha",
+grade:"Genin",
+age:10,
+description:"Jeune prodige de Konoha. Cheveux blancs, vêtements souples violet foncé sans manches, petite cicatrice sur l'avant-bras gauche. A grandi auprès d'Orochimaru, son père adoptif. Héritage Kaguya et Shikotsumyaku à développer progressivement.",
+stats:{Force:1,Vitesse:1,Endurance:1,Intelligence:1,Perception:2,"Contrôle du chakra":2},
+traits:{},
+arts:{Taijutsu:2,Ninjutsu:2,Genjutsu:1,Fûinjutsu:1,Bukijutsu:2,Médecine:1,Espionnage:1,Survie:2},
+mainElement:"Raiton",weakElement:"Aucun",
+hp:10,chakra:10,stamina:10,xp:0
 };
 
-let character = JSON.parse(JSON.stringify(defaults));
-let journal = JSON.parse(localStorage.getItem("shinobi_journal") || "[]");
-let lastRoll = null;
+let character=JSON.parse(JSON.stringify(defaults));
+let journal=[];
+let lastRoll=null;
+let corePrompt="",rulesPrompt="",memorySystemPrompt="",campaignMemory="";
+let memoryUpdates=[],selectedModelInfo=null,aiReady=false;
 
-function saveData() {
-  localStorage.setItem("shinobi_character", JSON.stringify(character));
+function saveData(){
+localStorage.setItem("shinobi_character",JSON.stringify(character));
 }
-
-function loadCharacter() {
-  try {
-    const saved = JSON.parse(localStorage.getItem("shinobi_character") || "null");
-    if (saved) {
-      character = Object.assign(
-        JSON.parse(JSON.stringify(defaults)),
-        saved
-      );
-      character.stats = Object.assign({}, defaults.stats, saved.stats || {});
-      character.arts = Object.assign({}, defaults.arts, saved.arts || {});
-      character.traits = saved.traits || {};
-    }
-  } catch (error) {
-    console.error("Erreur chargement personnage", error);
-  }
-
-  document.getElementById("charName").value = character.name;
-  document.getElementById("charVillage").value = character.village;
-  document.getElementById("charGrade").value = character.grade;
-  document.getElementById("charAge").value = character.age;
-  document.getElementById("charDescription").value = character.description;
-  document.getElementById("mainElement").value = character.mainElement;
-  document.getElementById("weakElement").value = character.weakElement;
-  document.getElementById("charHP").value = character.hp;
-  document.getElementById("charChakra").value = character.chakra;
-  document.getElementById("charStamina").value = character.stamina;
-  document.getElementById("charXP").value = character.xp;
-
-  renderStats();
-  renderTraits();
-  renderArts();
-  updateDiceSelectors();
-  updateProgression();
+function showNotice(message,online=false){
+const n=document.getElementById("notice");
+n.textContent=message;
+n.className=online?"status online":"status";
 }
-
-function renderStats() {
-  const container = document.getElementById("statsContainer");
-  container.innerHTML = "";
-
-  STAT_NAMES.forEach(name => {
-    const row = document.createElement("div");
-    row.className = "stat-row";
-
-    const label = document.createElement("label");
-    label.textContent = name;
-
-    const input = document.createElement("input");
-    input.type = "number";
-    input.min = "0";
-    input.max = "10";
-    input.value = character.stats[name] || 0;
-    input.dataset.stat = name;
-
-    input.addEventListener("change", () => {
-      character.stats[name] = Math.max(0, Math.min(10, Number(input.value) || 0));
-      renderTraits();
-      updateDiceSelectors();
-      saveData();
-    });
-
-    row.append(label, input);
-    container.appendChild(row);
-  });
+function showTab(name){
+document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("active",t.id===name));
+document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===name));
 }
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.tab)));
 
-function renderTraits() {
-  const container = document.getElementById("traitsContainer");
-  container.innerHTML = "";
-
-  STAT_NAMES.forEach(stat => {
-    const count = Number(character.stats[stat]) || 0;
-
-    const section = document.createElement("div");
-    section.className = "entry";
-
-    const title = document.createElement("h3");
-    title.textContent = stat + " : " + count + " trait(s)";
-    section.appendChild(title);
-
-    const previous = character.traits[stat] || [];
-
-    character.traits[stat] = [];
-
-    for (let i = 0; i < count; i++) {
-      const input = document.createElement("input");
-      input.placeholder = "Trait " + (i + 1);
-      input.value = previous[i] || "";
-
-      input.addEventListener("change", () => {
-        character.traits[stat][i] = input.value;
-        saveData();
-        updateDiceSelectors();
-      });
-
-      character.traits[stat][i] = input.value;
-      section.appendChild(input);
-    }
-
-    container.appendChild(section);
-  });
+function loadCharacter(){
+try{
+const saved=JSON.parse(localStorage.getItem("shinobi_character")||"null");
+if(saved){
+character={...defaults,...saved};
+character.stats={...defaults.stats,...(saved.stats||{})};
+character.arts={...defaults.arts,...(saved.arts||{})};
+character.traits=saved.traits||{};
 }
+}catch(e){console.error("Chargement personnage",e)}
 
-function renderArts() {
-  const container = document.getElementById("artsContainer");
-  container.innerHTML = "";
-
-  ART_NAMES.forEach(name => {
-    const row = document.createElement("div");
-    row.className = "stat-row";
-
-    const label = document.createElement("label");
-    label.textContent = name;
-
-    const input = document.createElement("input");
-    input.type = "number";
-    input.min = "0";
-    input.max = "10";
-    input.value = character.arts[name] || 0;
-
-    input.addEventListener("change", () => {
-      character.arts[name] = Math.max(0, Math.min(10, Number(input.value) || 0));
-      updateDiceSelectors();
-      saveData();
-    });
-
-    row.append(label, input);
-    container.appendChild(row);
-  });
+if(!localStorage.getItem("shinobi_kosuke_campaign_v2")){
+character.name=defaults.name;
+character.village=defaults.village;
+character.grade=defaults.grade;
+character.age=defaults.age;
+character.description=defaults.description;
+character.mainElement=defaults.mainElement;
+character.weakElement=defaults.weakElement;
+saveData();
+localStorage.setItem("shinobi_kosuke_campaign_v2","1");
 }
-
-function readCharacterInputs() {
-  character.name = document.getElementById("charName").value;
-  character.village = document.getElementById("charVillage").value;
-  character.grade = document.getElementById("charGrade").value;
-  character.age = Number(document.getElementById("charAge").value) || 0;
-  character.description = document.getElementById("charDescription").value;
-  character.mainElement = document.getElementById("mainElement").value;
-  character.weakElement = document.getElementById("weakElement").value;
-  character.hp = Number(document.getElementById("charHP").value) || 0;
-  character.chakra = Number(document.getElementById("charChakra").value) || 0;
-  character.stamina = Number(document.getElementById("charStamina").value) || 0;
-  character.xp = Number(document.getElementById("charXP").value) || 0;
+document.getElementById("charName").value=character.name;
+document.getElementById("charVillage").value=character.village;
+document.getElementById("charGrade").value=character.grade;
+document.getElementById("charAge").value=character.age;
+document.getElementById("charDescription").value=character.description;
+document.getElementById("mainElement").value=character.mainElement;
+document.getElementById("weakElement").value=character.weakElement;
+document.getElementById("charHP").value=character.hp;
+document.getElementById("charChakra").value=character.chakra;
+document.getElementById("charStamina").value=character.stamina;
+document.getElementById("charXP").value=character.xp;
+renderStats();renderTraits();renderArts();updateDiceSelectors();updateProgression();
 }
-
-function saveCharacter() {
-  readCharacterInputs();
-  saveData();
-  updateProgression();
-  showNotice("Personnage sauvegardé.");
-}
-
-function updateDiceSelectors() {
-  const statSelect = document.getElementById("rollStat");
-  const artSelect = document.getElementById("rollArt");
-
-  if (!statSelect || !artSelect) return;
-
-  statSelect.innerHTML = "";
-  artSelect.innerHTML = "";
-
-  STAT_NAMES.forEach(name => {
-    const option = document.createElement("option");
-    option.value = name;
-    option.textContent = name + " (" + (character.stats[name] || 0) + ")";
-    statSelect.appendChild(option);
-  });
-
-  const none = document.createElement("option");
-  none.value = "";
-  none.textContent = "Aucun art";
-  artSelect.appendChild(none);
-
-  ART_NAMES.forEach(name => {
-    const option = document.createElement("option");
-    option.value = name;
-    option.textContent = name + " (" + (character.arts[name] || 0) + ")";
-    artSelect.appendChild(option);
-  });
-
-  updateRerollTraits();
-}
-
-function updateRerollTraits() {
-  const stat = document.getElementById("rollStat").value;
-  const container = document.getElementById("rerollTraits");
-  container.innerHTML = "";
-
-  const traits = (character.traits[stat] || []).filter(t => t.trim());
-
-  if (!traits.length) {
-    container.textContent = "Aucun trait renseigné pour cette caractéristique.";
-    return;
-  }
-
-  traits.forEach((trait, index) => {
-    const label = document.createElement("label");
-    label.style.display = "block";
-
-    const checkbox = document.createElement("input");
-    checkbox.type = "checkbox";
-    checkbox.value = index;
-    checkbox.style.width = "auto";
-    checkbox.style.marginRight = "8px";
-
-    label.append(checkbox, document.createTextNode(trait));
-    container.appendChild(label);
-  });
-}
-
-function rollDie() {
-  return Math.floor(Math.random() * 10) + 1;
-}
-
-function scoreDie(value) {
-  if (value <= 4) return 0;
-  if (value <= 9) return 1;
-  return 2;
-}
-
-function performRoll(physical) {
-  const stat = document.getElementById("rollStat").value;
-  const art = document.getElementById("rollArt").value;
-
-  const statValue = Number(character.stats[stat]) || 0;
-  const artValue = art ? Number(character.arts[art]) || 0 : 0;
-  const pool = statValue + artValue;
-
-  if (pool <= 0) {
-    document.getElementById("diceResult").textContent =
-      "Ton pool de dés est vide.";
-    return;
-  }
-
-  const traits = (character.traits[stat] || []).filter(t => t.trim());
-  const selected = Array.from(
-    document.querySelectorAll("#rerollTraits input:checked")
-  );
-
-  const rerolls = Math.min(selected.length, pool);
-  let dice = [];
-
-  for (let i = 0; i < pool; i++) {
-    dice.push(rollDie());
-  }
-
-  const firstRoll = dice.slice();
-
-  if (!physical) {
-    for (let i = 0; i < rerolls; i++) {
-      const index = Number(selected[i].value);
-      dice[index] = rollDie();
-    }
-  }
-
-  const successes = dice.reduce((sum, value) => sum + scoreDie(value), 0);
-
-  lastRoll = {
-    stat,
-    art,
-    pool,
-    dice,
-    firstRoll,
-    successes,
-    physical,
-    rerolls
-  };
-
-  const result = document.getElementById("diceResult");
-
-  result.innerHTML = "";
-
-  const heading = document.createElement("h3");
-  heading.textContent = physical ? "Lancer physique" : "Lancer numérique";
-
-  const details = document.createElement("p");
-  details.textContent =
-    "Pool : " + pool +
-    " dés · Résultats : " + dice.join(", ") +
-    " · Succès : " + successes;
-
-  result.append(heading, details);
-
-  if (physical) {
-    const instruction = document.createElement("p");
-    instruction.textContent =
-      "Lance physiquement " + pool +
-      " dés à dix faces. Puis renseigne les résultats ci-dessous.";
-
-    const input = document.createElement("input");
-    input.placeholder = "Résultats séparés par des virgules";
-
-    const validate = document.createElement("button");
-    validate.className = "action";
-    validate.textContent = "Valider mes résultats";
-
-    validate.addEventListener("click", () => {
-      const values = input.value.split(",").map(v => Number(v.trim()));
-
-      if (
-        values.length !== pool ||
-        values.some(v => !Number.isInteger(v) || v < 1 || v > 10)
-      ) {
-        alert("Entre exactement " + pool + " résultats entre 1 et 10.");
-        return;
-      }
-
-      const total = values.reduce((sum, value) => sum + scoreDie(value), 0);
-
-      lastRoll.dice = values;
-      lastRoll.successes = total;
-
-      details.textContent =
-        "Résultats : " + values.join(", ") +
-        " · Succès : " + total;
-
-      instruction.textContent = "Lancer physique validé.";
-    });
-
-    result.append(instruction, input, validate);
-  }
-
-  const send = document.createElement("button");
-  send.className = "secondary";
-  send.textContent = "Transmettre le résultat au MJ";
-
-  send.addEventListener("click", sendRollToMJ);
-  result.appendChild(send);
-}
-
-function sendRollToMJ() {
-  if (!lastRoll) return;
-
-  const message =
-    "Voici le résultat de mon lancer : " +
-    lastRoll.successes + " succès. " +
-    "Caractéristique : " + lastRoll.stat +
-    ". Art : " + (lastRoll.art || "aucun") +
-    ". Pool : " + lastRoll.pool +
-    ". Résultats : " + lastRoll.dice.join(", ") +
-    ". Interprète le résultat selon les règles de Shinobi Engine.";
-
-  showTab("histoire");
-  document.getElementById("userInput").value = message;
-  sendMessage();
-}
-
-function updateProgression() {
-  const container = document.getElementById("progressionInfo");
-
-  if (!container) return;
-
-  container.innerHTML = "";
-
-  const lines = [
-    "Nom : " + (character.name || "Sans nom"),
-    "Grade : " + character.grade,
-    "Expérience : " + character.xp,
-    "PV : " + character.hp,
-    "Chakra : " + character.chakra,
-    "Endurance : " + character.stamina
-  ];
-
-  lines.forEach(line => {
-    const p = document.createElement("p");
-    p.textContent = line;
-    container.appendChild(p);
-  });
-
-  document.getElementById("progressionDetails").textContent =
-    "Les évolutions seront enregistrées dans ta fiche et ton journal.";
-}
-
-function addJournalEntry() {
-  const input = document.getElementById("journalInput");
-  const content = input.value.trim();
-
-  if (!content) return;
-
-  journal.push({
-    date: new Date().toLocaleString("fr-FR"),
-    content
-  });
-
-  localStorage.setItem("shinobi_journal", JSON.stringify(journal));
-  input.value = "";
-  renderJournal();
-}
-
-function renderJournal() {
-  const container = document.getElementById("journalEntries");
-  container.innerHTML = "";
-
-  if (!journal.length) {
-    container.textContent = "Aucune note pour le moment.";
-    return;
-  }
-
-  journal.forEach((entry, index) => {
-    const div = document.createElement("div");
-    div.className = "entry";
-
-    const date = document.createElement("small");
-    date.textContent = entry.date;
-
-    const content = document.createElement("p");
-    content.textContent = entry.content;
-
-    const remove = document.createElement("button");
-    remove.className = "secondary danger";
-    remove.textContent = "Supprimer";
-
-    remove.addEventListener("click", () => {
-      journal.splice(index, 1);
-      localStorage.setItem("shinobi_journal", JSON.stringify(journal));
-      renderJournal();
-    });
-
-    div.append(date, content, remove);
-    container.appendChild(div);
-  });
-}
-
-let corePrompt = "";
-let rulesPrompt = "";
-let memorySystemPrompt = "";
-let campaignMemory = "";
-let memoryUpdates = [];
-let selectedModelInfo = null;
-let aiReady = false;
-
-function showNotice(message, online = false) {
-  const notice = document.getElementById("notice");
-  notice.textContent = message;
-  notice.className = online ? "status online" : "status";
-}
-
-function showTab(tabName) {
-  document.querySelectorAll(".tab").forEach(tab => {
-    tab.classList.toggle("active", tab.id === tabName);
-  });
-
-  document.querySelectorAll("nav button").forEach(button => {
-    button.classList.toggle("active", button.dataset.tab === tabName);
-  });
-}
-
-document.querySelectorAll("nav button").forEach(button => {
-  button.addEventListener("click", () => showTab(button.dataset.tab));
+  function renderStats(){
+const c=document.getElementById("statsContainer");c.innerHTML="";
+STAT_NAMES.forEach(name=>{
+const row=document.createElement("div");row.className="stat-row";
+const label=document.createElement("label");label.textContent=name;
+const input=document.createElement("input");input.type="number";input.min=0;input.max=10;input.value=character.stats[name]||0;
+input.addEventListener("change",()=>{
+character.stats[name]=Math.max(0,Math.min(10,Number(input.value)||0));
+renderTraits();updateDiceSelectors();saveData();
 });
-
-function displayMessage(role, content) {
-  const chat = document.getElementById("chat");
-  const div = document.createElement("div");
-
-  div.className = "message " + role;
-  div.textContent = content;
-
-  chat.appendChild(div);
-  chat.scrollTop = chat.scrollHeight;
+row.append(label,input);c.appendChild(row);
+});
 }
-
-function loadHistory() {
-  try {
-    const messages = JSON.parse(
-      localStorage.getItem("shinobi_messages") || "[]"
-    );
-
-    messages.forEach(message => {
-      displayMessage(message.role, message.content);
-    });
-
-    if (!messages.length) {
-      displayMessage(
-        "system",
-        "Bienvenue dans Shinobi Engine. Ton aventure commence ici."
-      );
-    }
-  } catch (error) {
-    console.error("Erreur historique", error);
-  }
+function renderTraits(){
+const c=document.getElementById("traitsContainer");c.innerHTML="";
+STAT_NAMES.forEach(stat=>{
+const count=Number(character.stats[stat])||0;
+const section=document.createElement("div");section.className="entry";
+const title=document.createElement("h3");title.textContent=stat+" : "+count+" trait(s)";
+section.appendChild(title);
+const previous=character.traits[stat]||[];
+character.traits[stat]=[];
+for(let i=0;i<count;i++){
+const input=document.createElement("input");
+input.placeholder="Trait "+(i+1);input.value=previous[i]||"";
+input.addEventListener("change",()=>{
+character.traits[stat][i]=input.value;saveData();updateDiceSelectors();
+});
+character.traits[stat][i]=input.value;section.appendChild(input);
 }
-
-function saveMessage(role, content) {
-  let messages = [];
-
-  try {
-    messages = JSON.parse(
-      localStorage.getItem("shinobi_messages") || "[]"
-    );
-  } catch (error) {
-    messages = [];
-  }
-
-  messages.push({
-    role,
-    content,
-    date: Date.now()
-  });
-
-  localStorage.setItem("shinobi_messages", JSON.stringify(messages));
+c.appendChild(section);
+});
 }
-
-async function loadMarkdownFile(filename) {
-  const response = await fetch("./" + filename + "?v=20261231", {
-    cache: "no-store"
-  });
-
-  if (!response.ok) {
-    throw new Error("Impossible de charger " + filename);
-  }
-
-  return await response.text();
+function renderArts(){
+const c=document.getElementById("artsContainer");c.innerHTML="";
+ART_NAMES.forEach(name=>{
+const row=document.createElement("div");row.className="stat-row";
+const label=document.createElement("label");label.textContent=name;
+const input=document.createElement("input");input.type="number";input.min=0;input.max=10;input.value=character.arts[name]||0;
+input.addEventListener("change",()=>{
+character.arts[name]=Math.max(0,Math.min(10,Number(input.value)||0));
+updateDiceSelectors();saveData();
+});
+row.append(label,input);c.appendChild(row);
+});
 }
-
-function loadMemory() {
-  campaignMemory = localStorage.getItem("shinobi_campaign_memory") || "";
-
-  try {
-    memoryUpdates = JSON.parse(
-      localStorage.getItem("shinobi_memory_updates") || "[]"
-    );
-  } catch (error) {
-    memoryUpdates = [];
-  }
+function readCharacterInputs(){
+character.name=document.getElementById("charName").value;
+character.village=document.getElementById("charVillage").value;
+character.grade=document.getElementById("charGrade").value;
+character.age=Number(document.getElementById("charAge").value)||0;
+character.description=document.getElementById("charDescription").value;
+character.mainElement=document.getElementById("mainElement").value;
+character.weakElement=document.getElementById("weakElement").value;
+character.hp=Number(document.getElementById("charHP").value)||0;
+character.chakra=Number(document.getElementById("charChakra").value)||0;
+character.stamina=Number(document.getElementById("charStamina").value)||0;
+character.xp=Number(document.getElementById("charXP").value)||0;
 }
-
-function saveMemory() {
-  localStorage.setItem("shinobi_campaign_memory", campaignMemory);
-  localStorage.setItem(
-    "shinobi_memory_updates",
-    JSON.stringify(memoryUpdates)
-  );
+function saveCharacter(){
+readCharacterInputs();saveData();updateProgression();showNotice("Personnage sauvegardé.");
 }
-
-function extractMemory(answer) {
-  const pattern = /\[\[MEMORY_UPDATE\]\]([\s\S]*?)\[\[\/MEMORY_UPDATE\]\]/g;
-
-  let match;
-
-  while ((match = pattern.exec(answer)) !== null) {
-    const update = match[1].trim();
-
-    if (update) {
-      memoryUpdates.push({
-        date: new Date().toLocaleString("fr-FR"),
-        content: update
-      });
-    }
-  }
-
-  if (memoryUpdates.length > 30) {
-    memoryUpdates = memoryUpdates.slice(-30);
-  }
-
-  saveMemory();
-
-  return answer.replace(pattern, "").trim();
+function updateDiceSelectors(){
+const s=document.getElementById("rollStat"),a=document.getElementById("rollArt");
+if(!s||!a)return;
+s.innerHTML="";a.innerHTML="";
+STAT_NAMES.forEach(n=>{
+const o=document.createElement("option");o.value=n;o.textContent=n+" ("+(character.stats[n]||0)+")";s.appendChild(o);
+});
+const none=document.createElement("option");none.value="";none.textContent="Aucun art";a.appendChild(none);
+ART_NAMES.forEach(n=>{
+const o=document.createElement("option");o.value=n;o.textContent=n+" ("+(character.arts[n]||0)+")";a.appendChild(o);
+});
+updateRerollTraits();
 }
-
-function clipText(value, maxLength) {
-  const text = String(value || "");
-
-  if (text.length <= maxLength) return text;
-
-  return text.slice(0, maxLength) +
-    "\n[Contenu raccourci pour respecter la limite du modèle.]";
+function updateRerollTraits(){
+const stat=document.getElementById("rollStat").value;
+const c=document.getElementById("rerollTraits");c.innerHTML="";
+const traits=(character.traits[stat]||[]).filter(t=>t.trim());
+if(!traits.length){c.textContent="Aucun trait renseigné pour cette caractéristique.";return;}
+traits.forEach((trait,index)=>{
+const label=document.createElement("label");label.style.display="block";
+const check=document.createElement("input");check.type="checkbox";check.value=index;check.style.width="auto";check.style.marginRight="8px";
+label.append(check,document.createTextNode(trait));c.appendChild(label);
+});
 }
+function rollDie(){return Math.floor(Math.random()*10)+1}
+function scoreDie(v){return v<=4?0:v<=9?1:2}
 
-function getCharacterPrompt() {
-  readCharacterInputs();
+function performRoll(physical){
+const stat=document.getElementById("rollStat").value;
+const art=document.getElementById("rollArt").value;
+const pool=(Number(character.stats[stat])||0)+(art?(Number(character.arts[art])||0):0);
+if(pool<=0){document.getElementById("diceResult").textContent="Ton pool de dés est vide.";return;}
+const selected=Array.from(document.querySelectorAll("#rerollTraits input:checked"));
+const rerolls=Math.min(selected.length,pool);
+let dice=Array.from({length:pool},rollDie);
+const firstRoll=dice.slice();
+if(!physical){
+selected.forEach(check=>{
+const index=Number(check.value);
+if(index<dice.length)dice[index]=rollDie();
+});
+}
+const successes=dice.reduce((sum,v)=>sum+scoreDie(v),0);
+lastRoll={stat,art,pool,dice,firstRoll,successes,physical,rerolls};
+const result=document.getElementById("diceResult");result.innerHTML="";
+const heading=document.createElement("h3");heading.textContent=physical?"Lancer physique":"Lancer numérique";
+const details=document.createElement("p");
+details.textContent="Pool : "+pool+" dés · Résultats : "+dice.join(", ")+" · Succès : "+successes;
+result.append(heading,details);
 
-  return `
+if(physical){
+const instruction=document.createElement("p");
+instruction.textContent="Lance physiquement "+pool+" dés à dix faces, puis renseigne les résultats.";
+const input=document.createElement("input");input.placeholder="Résultats séparés par des virgules";
+const validate=document.createElement("button");validate.className="action";validate.textContent="Valider mes résultats";
+validate.addEventListener("click",()=>{
+const values=input.value.split(",").map(v=>Number(v.trim()));
+if(values.length!==pool||values.some(v=>!Number.isInteger(v)||v<1||v>10)){
+alert("Entre exactement "+pool+" résultats entre 1 et 10.");return;
+}
+const total=values.reduce((sum,v)=>sum+scoreDie(v),0);
+lastRoll.dice=values;lastRoll.successes=total;
+details.textContent="Résultats : "+values.join(", ")+" · Succès : "+total;
+instruction.textContent="Lancer physique validé.";
+});
+result.append(instruction,input,validate);
+}
+const send=document.createElement("button");send.className="secondary";send.textContent="Transmettre le résultat au MJ";
+send.addEventListener("click",sendRollToMJ);result.appendChild(send);
+}
+function sendRollToMJ(){
+if(!lastRoll)return;
+const r=lastRoll;
+const message="Voici le résultat de mon lancer : "+r.successes+" succès. Caractéristique : "+r.stat+". Art : "+(r.art||"aucun")+". Pool : "+r.pool+". Résultats : "+r.dice.join(", ")+". Interprète le résultat selon les règles de Shinobi Engine.";
+showTab("histoire");document.getElementById("userInput").value=message;sendMessage();
+}
+function updateProgression(){
+const c=document.getElementById("progressionInfo");if(!c)return;c.innerHTML="";
+[
+"Nom : "+(character.name||"Sans nom"),
+"Grade : "+character.grade,
+"Âge : "+character.age,
+"Expérience : "+character.xp,
+"PV : "+character.hp,
+"Chakra : "+character.chakra,
+"Endurance : "+character.stamina
+].forEach(line=>{const p=document.createElement("p");p.textContent=line;c.appendChild(p);});
+document.getElementById("progressionDetails").textContent="Les évolutions seront enregistrées dans ta fiche et ton journal.";
+}
+function addJournalEntry(){
+const input=document.getElementById("journalInput"),content=input.value.trim();
+if(!content)return;
+journal.push({date:new Date().toLocaleString("fr-FR"),content});
+localStorage.setItem("shinobi_journal",JSON.stringify(journal));
+input.value="";renderJournal();
+}
+function renderJournal(){
+const c=document.getElementById("journalEntries");c.innerHTML="";
+if(!journal.length){c.textContent="Aucune note pour le moment.";return;}
+journal.forEach((entry,index)=>{
+const div=document.createElement("div");div.className="entry";
+const date=document.createElement("small");date.textContent=entry.date;
+const content=document.createElement("p");content.textContent=entry.content;
+const remove=document.createElement("button");remove.className="secondary danger";remove.textContent="Supprimer";
+remove.addEventListener("click",()=>{
+journal.splice(index,1);localStorage.setItem("shinobi_journal",JSON.stringify(journal));renderJournal();
+});
+div.append(date,content,remove);c.appendChild(div);
+});
+                                                 }
+  function displayMessage(role,content){
+const chat=document.getElementById("chat"),div=document.createElement("div");
+div.className="message "+role;div.textContent=content;
+chat.appendChild(div);chat.scrollTop=chat.scrollHeight;
+}
+function loadHistory(){
+try{
+const messages=JSON.parse(localStorage.getItem("shinobi_messages")||"[]");
+messages.forEach(m=>displayMessage(m.role,m.content));
+if(!messages.length)displayMessage("system","Bienvenue dans Shinobi Engine. Ton aventure commence ici.");
+}catch(e){console.error("Erreur historique",e);}
+}
+function saveMessage(role,content){
+let messages=[];
+try{messages=JSON.parse(localStorage.getItem("shinobi_messages")||"[]");}catch(e){}
+messages.push({role,content,date:Date.now()});
+if(messages.length>100)messages=messages.slice(-100);
+localStorage.setItem("shinobi_messages",JSON.stringify(messages));
+}
+async function loadMarkdownFile(filename){
+const response=await fetch("./"+filename+"?v=20270101",{cache:"no-store"});
+if(!response.ok)throw new Error("Impossible de charger "+filename);
+return await response.text();
+}
+function loadMemory(){
+try{memoryUpdates=JSON.parse(localStorage.getItem("shinobi_memory_updates")||"[]");}
+catch(e){memoryUpdates=[];}
+}
+function saveMemory(){
+localStorage.setItem("shinobi_campaign_memory",campaignMemory);
+localStorage.setItem("shinobi_memory_updates",JSON.stringify(memoryUpdates));
+}
+function extractMemory(answer){
+const pattern=/\[\[MEMORY_UPDATE\]\]([\s\S]*?)\[\[\/MEMORY_UPDATE\]\]/g;
+let match;
+while((match=pattern.exec(answer))!==null){
+const update=match[1].trim();
+if(update)memoryUpdates.push({date:new Date().toLocaleString("fr-FR"),content:update});
+}
+if(memoryUpdates.length>30)memoryUpdates=memoryUpdates.slice(-30);
+saveMemory();
+return answer.replace(pattern,"").trim();
+}
+function clipText(value,maxLength){
+const text=String(value||"");
+if(text.length<=maxLength)return text;
+return text.slice(0,maxLength)+"\n[Contenu raccourci.]";
+}
+function getCharacterPrompt(){
+readCharacterInputs();
+return `
 FICHE DU PERSONNAGE JOUEUR
-
 Nom : ${character.name}
 Village : ${character.village}
 Grade : ${character.grade}
 Âge : ${character.age}
 Description : ${character.description}
-
-CARACTÉRISTIQUES
-${JSON.stringify(character.stats, null, 2)}
-
-TRAITS
-${JSON.stringify(character.traits, null, 2)}
-
-ARTS NINJA
-${JSON.stringify(character.arts, null, 2)}
-
+CARACTÉRISTIQUES : ${JSON.stringify(character.stats)}
+TRAITS : ${JSON.stringify(character.traits)}
+ARTS NINJA : ${JSON.stringify(character.arts)}
 Affinité principale : ${character.mainElement}
 Élément faible : ${character.weakElement}
-
 PV : ${character.hp}
 Chakra : ${character.chakra}
 Endurance : ${character.stamina}
 Expérience : ${character.xp}
 `;
 }
-
-function buildSystemContext(maxChars) {
-  const coreRules =
-    corePrompt + "\n\n" + rulesPrompt;
-
-  const characterBlock = getCharacterPrompt();
-
-  const memoryInstructions = clipText(
-    memorySystemPrompt,
-    1800
-  );
-
-  const campaign = clipText(
-    campaignMemory,
-    3500
-  );
-
-  const updates = memoryUpdates
-    .slice(-8)
-    .map(item => item.content)
-    .join("\n\n");
-
-  const sections = [
-    coreRules,
-    "\n\n" + characterBlock,
-    "\n\nINSTRUCTIONS DE MÉMOIRE\n" + memoryInstructions,
-    "\n\nMÉMOIRE DE CAMPAGNE\n" + campaign,
-    "\n\nÉVÉNEMENTS RÉCENTS\n" + clipText(updates, 2200)
-  ];
-
-  let result = "";
-
-  for (const section of sections) {
-    const remaining = maxChars - result.length;
-
-    if (remaining <= 0) break;
-
-    result += section.slice(0, remaining);
-  }
-
-  return result;
+function buildSystemContext(maxChars){
+const priorityRules=`
+CANON PRIORITAIRE DE LA CAMPAGNE :
+- Kosuke a 10 ans au début de la campagne et est déjà Genin.
+- Il est devenu Genin deux ans plus tôt que l'âge habituel.
+- Il a été entraîné intensivement pendant son enfance par Orochimaru, son père adoptif.
+- Son affinité connue est Raiton.
+- Il possède l'héritage Kaguya et le Shikotsumyaku.
+- Orochimaru lui a transmis une partie de son ADN. Les conséquences liées aux serpents sont un secret à découvrir progressivement.
+- Ne révèle pas ce secret sans découverte justifiée.
+- La campagne commence à l'Académie, où Kosuke rencontre ses deux coéquipiers et son sensei.
+- Les anciennes conversations de test ne sont pas des faits de campagne.
+- Le canon validé dans la mémoire de campagne prévaut sur les anciens tests.
+- Les personnages morts dans le canon Naruto restent morts. N'invente aucune résurrection.
+- Le joueur décide des actions, paroles et pensées de Kosuke.
+- Le MJ ne doit jamais inventer les résultats des dés du joueur.
+- Ne mentionne pas les jets de dés ou les mécaniques dans la narration.
+`;
+const sections=[
+corePrompt,
+rulesPrompt,
+memorySystemPrompt,
+"MÉMOIRE DE CAMPAGNE\n"+campaignMemory,
+getCharacterPrompt(),
+"ÉVÉNEMENTS RÉCENTS\n"+memoryUpdates.slice(-8).map(x=>x.content).join("\n\n"),
+priorityRules
+];
+let result="";
+for(const section of sections){
+const remaining=maxChars-result.length;
+if(remaining<=0)break;
+result+= "\n\n"+String(section||"").slice(0,remaining);
 }
-
-function buildMessages() {
-  const contextLength = selectedModelInfo?.contextLength || 8192;
-  const maxTokens = Math.min(
-    1400,
-    selectedModelInfo?.maxTokens || 1400
-  );
-
-  const totalCharacterBudget = Math.max(
-    9000,
-    Math.floor((contextLength - maxTokens - 700) * 2.8)
-  );
-
-  let history = [];
-
-  try {
-    history = JSON.parse(
-      localStorage.getItem("shinobi_messages") || "[]"
-    );
-  } catch (error) {
-    history = [];
-  }
-
-  history = history
-    .filter(message =>
-      message.role === "player" || message.role === "mj"
-    )
-    .slice(-6);
-
-  const historyMessages = history.map(message => ({
-    role: message.role === "player" ? "user" : "assistant",
-    content: clipText(message.content, 650)
-  }));
-
-  const historyChars = historyMessages.reduce(
-    (total, message) => total + message.content.length,
-    0
-  );
-
-  const systemBudget = Math.max(
-    5000,
-    totalCharacterBudget - historyChars - 1000
-  );
-
-  const system = buildSystemContext(systemBudget);
-
-  return [
-    {
-      role: "system",
-      content: system
-    },
-    ...historyMessages
-  ];
+return result;
 }
-
-async function sendMessage() {
-  const input = document.getElementById("userInput");
-  const button = document.getElementById("sendButton");
-  const message = input.value.trim();
-
-  if (!message) return;
-
-  if (!aiReady || !selectedModelInfo) {
-    showNotice("L'IA n'est pas encore prête.");
-    return;
-  }
-
-  input.value = "";
-  button.disabled = true;
-
-  displayMessage("player", message);
-  saveMessage("player", message);
-
-  showNotice("Le maître du jeu réfléchit...");
-
-  try {
-    const messages = buildMessages();
-
-    messages.push({
-      role: "user",
-      content: message
-    });
-
-    const answer = await window.ShinobiAI.chat(
-      messages,
-      selectedModelInfo.id
-    );
-
-    const cleanAnswer = extractMemory(answer);
-
-    displayMessage("mj", cleanAnswer);
-    saveMessage("mj", cleanAnswer);
-
-    showNotice("IA CONNECTÉE", true);
-
-  } catch (error) {
-    console.error(error);
-
-    displayMessage(
-      "system",
-      "Erreur IA : " + error.message
-    );
-
-    showNotice("Erreur de génération : " + error.message);
-
-  } finally {
-    button.disabled = !aiReady;
-  }
+function buildMessages(){
+const contextLength=selectedModelInfo?.contextLength||8192;
+const maxTokens=Math.min(1400,selectedModelInfo?.maxTokens||1400);
+const budget=Math.max(9000,Math.floor((contextLength-maxTokens-700)*2.8));
+let history=[];
+try{history=JSON.parse(localStorage.getItem("shinobi_messages")||"[]");}catch(e){}
+history=history.filter(m=>m.role==="player"||m.role==="mj").slice(-6);
+const historyMessages=history.map(m=>({
+role:m.role==="player"?"user":"assistant",
+content:clipText(m.content,650)
+}));
+const historyChars=historyMessages.reduce((n,m)=>n+m.content.length,0);
+const system=buildSystemContext(Math.max(5000,budget-historyChars-1000));
+return [{role:"system",content:system},...historyMessages];
 }
-
-
-async function initializeAI() {
-  const button = document.getElementById("sendButton");
-
-  try {
-    showNotice("Chargement du moteur IA...");
-
-    if (!window.ShinobiAI) {
-      await new Promise((resolve, reject) => {
-        const script = document.createElement("script");
-
-        script.src = "./ai.js?v=20261231";
-        script.onload = resolve;
-        script.onerror = () => reject(
-          new Error("Impossible de charger ai.js")
-        );
-
-        document.head.appendChild(script);
-      });
-    }
-
-    if (!window.ShinobiAI ||
-        typeof window.ShinobiAI.getModels !== "function") {
-      throw new Error("Le moteur IA n'est pas initialisé.");
-    }
-
-    showNotice("Chargement des fichiers de campagne...");
-
-    const files = await Promise.all([
-      loadMarkdownFile("MJ_CORE.md"),
-      loadMarkdownFile("SHINOBI_RULES.md"),
-      loadMarkdownFile("MEMORY_SYSTEM.md"),
-      loadMarkdownFile("CAMPAIGN_MEMORY.md")
-    ]);
-
-    corePrompt = files[0];
-    rulesPrompt = files[1];
-    memorySystemPrompt = files[2];
-
-    // Toujours charger la dernière mémoire officielle depuis GitHub.
-campaignMemory = files[3];
-
-// Mettre à jour la copie locale sans supprimer les événements récents.
-localStorage.setItem("shinobi_campaign_memory", campaignMemory);
-
-// Charger les événements mémorisés séparément.
+async function sendMessage(){
+const input=document.getElementById("userInput");
+const button=document.getElementById("sendButton");
+const message=input.value.trim();
+if(!message)return;
+if(!aiReady||!selectedModelInfo){showNotice("L'IA n'est pas encore prête.");return;}
+input.value="";button.disabled=true;
+displayMessage("player",message);saveMessage("player",message);
+showNotice("Le maître du jeu réfléchit...");
+try{
+const messages=buildMessages();
+messages.push({role:"user",content:message});
+const answer=await window.ShinobiAI.chat(messages,selectedModelInfo.id);
+const cleanAnswer=extractMemory(answer);
+displayMessage("mj",cleanAnswer);saveMessage("mj",cleanAnswer);
+showNotice("IA CONNECTÉE",true);
+}catch(error){
+console.error(error);
+displayMessage("system","Erreur IA : "+error.message);
+showNotice("Erreur de génération : "+error.message);
+}finally{button.disabled=!aiReady;}
+}
+async function initializeAI(){
+const button=document.getElementById("sendButton");
+try{
+showNotice("Chargement du moteur IA...");
+if(!window.ShinobiAI){
+await new Promise((resolve,reject)=>{
+const script=document.createElement("script");
+script.src="./ai.js?v=20261231";
+script.onload=resolve;
+script.onerror=()=>reject(new Error("Impossible de charger ai.js"));
+document.head.appendChild(script);
+});
+}
+if(!window.ShinobiAI||typeof window.ShinobiAI.getModels!=="function"){
+throw new Error("Le moteur IA n'est pas initialisé.");
+}
+showNotice("Chargement des fichiers de campagne...");
+const files=await Promise.all([
+loadMarkdownFile("MJ_CORE.md"),
+loadMarkdownFile("SHINOBI_RULES.md"),
+loadMarkdownFile("MEMORY_SYSTEM.md"),
+loadMarkdownFile("CAMPAIGN_MEMORY.md")
+]);
+corePrompt=files[0];
+rulesPrompt=files[1];
+memorySystemPrompt=files[2];
+campaignMemory=files[3];
+localStorage.setItem("shinobi_campaign_memory",campaignMemory);
 loadMemory();
 
-    loadMemory();
-
-    showNotice("Recherche d'un modèle IA disponible...");
-
-    const models = await window.ShinobiAI.getModels();
-
-    models.sort((a, b) =>
-      (b.contextLength || 0) - (a.contextLength || 0) ||
-      (b.workers || 0) - (a.workers || 0) ||
-      (b.maxTokens || 0) - (a.maxTokens || 0)
-    );
-
-    selectedModelInfo = models[0];
-
-    if (!selectedModelInfo) {
-      throw new Error("Aucun modèle disponible.");
-    }
-
-    aiReady = true;
-    button.disabled = false;
-
-    showNotice(
-      "IA CONNECTÉE · " +
-      selectedModelInfo.id +
-      " · Contexte : " +
-      selectedModelInfo.contextLength +
-      " tokens",
-      true
-    );
-
-  } catch (error) {
-    console.error(error);
-    aiReady = false;
-    button.disabled = true;
-
-    showNotice("Connexion impossible : " + error.message);
-  }
+showNotice("Recherche d'un modèle IA disponible...");
+const models=await window.ShinobiAI.getModels();
+models.sort((a,b)=>
+(b.contextLength||0)-(a.contextLength||0)||
+(b.workers||0)-(a.workers||0)||
+(b.maxTokens||0)-(a.maxTokens||0)
+);
+selectedModelInfo=models[0];
+if(!selectedModelInfo)throw new Error("Aucun modèle disponible.");
+aiReady=true;button.disabled=false;
+showNotice("IA CONNECTÉE · "+selectedModelInfo.id+" · Contexte : "+selectedModelInfo.contextLength+" tokens",true);
+}catch(error){
+console.error(error);aiReady=false;button.disabled=true;
+showNotice("Connexion impossible : "+error.message);
+}
 }
 
+document.getElementById("sendButton").addEventListener("click",sendMessage);
+document.getElementById("userInput").addEventListener("keydown",event=>{
+if(event.key==="Enter"){event.preventDefault();sendMessage();}
+});
+document.getElementById("saveCharacter").addEventListener("click",saveCharacter);
+document.getElementById("rollStat").addEventListener("change",updateRerollTraits);
+document.getElementById("digitalRoll").addEventListener("click",()=>performRoll(false));
+document.getElementById("physicalRoll").addEventListener("click",()=>performRoll(true));
+document.getElementById("addJournal").addEventListener("click",addJournalEntry);
 
-document.getElementById("sendButton")
-  .addEventListener("click", sendMessage);
+// Réinitialisation unique des anciens messages de test.
+// La fiche du personnage et le journal sont conservés.
+if(!localStorage.getItem("shinobi_new_campaign_v1_reset")){
+localStorage.removeItem("shinobi_messages");
+localStorage.removeItem("shinobi_memory_updates");
+localStorage.setItem("shinobi_new_campaign_v1_reset","1");
+}
 
-document.getElementById("userInput")
-  .addEventListener("keydown", event => {
-    if (event.key === "Enter") {
-      event.preventDefault();
-      sendMessage();
-    }
-  });
-
-document.getElementById("saveCharacter")
-  .addEventListener("click", saveCharacter);
-
-document.getElementById("rollStat")
-  .addEventListener("change", updateRerollTraits);
-
-document.getElementById("digitalRoll")
-  .addEventListener("click", () => performRoll(false));
-
-document.getElementById("physicalRoll")
-  .addEventListener("click", () => performRoll(true));
-
-document.getElementById("addJournal")
-  .addEventListener("click", addJournalEntry);
+try{journal=JSON.parse(localStorage.getItem("shinobi_journal")||"[]");}
+catch(e){journal=[];}
 
 loadCharacter();
 loadHistory();
 renderJournal();
 initializeAI();
-
 </script>
 </body>
 </html>
