@@ -359,3 +359,318 @@ Ne pas inventer la puissance, les propriétés ou les effets précis du venin sa
 - Ne jamais révéler prématurément les secrets génétiques de Kosuke.
 - La progression doit être cohérente avec son âge, son expérience, ses entraînements et les événements de la campagne.
 - Le joueur conserve le contrôle des décisions et des actions de Kosuke.
+ÉQUIPE DE KOSUKE — COMPOSITION ET CONCEPTS
+
+1. Principes généraux de l'équipe
+
+Kosuke fait partie d'une équipe de trois jeunes Genin, accompagnés d'un sensei.
+
+Cette équipe n'est pas une équipe ordinaire. Elle a été constituée dans le cadre d'un projet officieux de recrutement et de formation de jeunes ninjas possédant un potentiel exceptionnel.
+
+Le véritable objectif de cette sélection n'est pas connu de Kosuke.
+
+Le sensei a ses propres motivations et a choisi ces trois jeunes pour des raisons qui devront être découvertes progressivement.
+
+RÈGLES POUR LE MJ :
+
+- Les trois membres doivent avoir une importance narrative équivalente.
+- Kosuke n'est pas le personnage principal de tous les événements.
+- Ses coéquipiers possèdent leurs propres ambitions, opinions, relations, problèmes, secrets et évolutions.
+- Ils peuvent prendre des initiatives sans attendre les décisions de Kosuke.
+- Ils peuvent réussir, échouer, se tromper, être blessés et avoir leurs propres moments de gloire.
+- Les relations doivent évoluer naturellement au fil des aventures.
+- Ne pas révéler immédiatement les raisons pour lesquelles ces trois enfants ont été réunis.
+- Le MJ conserve la liberté de créer des surprises cohérentes avec les concepts ci-dessous.
+
+---
+
+2. Le sensei — Un ninja au niveau de Sannin
+
+Identité et statut
+
+Le sensei est un ninja dont le véritable statut est caché.
+
+Officiellement, il occupe un rôle de Jônin ou une fonction comparable dans la hiérarchie de Konoha.
+
+En réalité, son niveau est comparable à celui des Sannin légendaires.
+
+Son véritable grade, son passé et une partie de ses missions sont classifiés.
+
+Il possède une expérience exceptionnelle dans les opérations sensibles et les missions particulièrement dangereuses.
+
+Mission officieuse
+
+Il participe à un projet secret de recrutement et de formation de jeunes ninjas d'élite.
+
+Son objectif est de repérer des profils exceptionnels et de réunir des individus dont les capacités pourraient être complémentaires.
+
+L'existence et les véritables objectifs de ce projet ne sont pas connus publiquement.
+
+Personnalité et passé
+
+Son caractère, son apparence, son identité, ses techniques, ses relations passées et son histoire restent à définir par le MJ.
+
+Il doit posséder une véritable profondeur narrative.
+
+Le MJ peut lui attribuer un passé difficile, des relations avec des personnages historiques, des missions oubliées ou des secrets importants.
+
+Ne pas révéler prématurément son histoire ni ses motivations réelles.
+
+---
+
+3. La coéquipière — L'héritière d'Iwa
+
+Origines
+
+La jeune fille est issue d'un clan originaire d'Iwagakure.
+
+Après la guerre, sa famille a été accueillie à Konoha.
+
+Elle appartient à une famille possédant un Kekkei Genkai particulier appelé provisoirement le Tissage.
+
+Les circonstances exactes de l'arrivée de sa famille à Konoha, son histoire personnelle et les éventuels secrets de son clan restent à découvrir.
+
+Personnalité
+
+Concept de personnalité souhaité :
+
+- Mignonne et plutôt douce au premier abord.
+- Très intelligente et cultivée.
+- Observatrice et réfléchie.
+- Peut être réservée ou discrète selon les situations.
+- Possède une grande capacité d'analyse.
+- Son apparence et son comportement ne doivent pas laisser deviner immédiatement à quel point elle peut être dangereuse en combat.
+
+Le MJ conserve la liberté de construire sa personnalité complète, ses défauts, ses ambitions et ses contradictions.
+
+Kekkei Genkai : Le Tissage
+
+Elle possède une particularité héréditaire lui permettant de produire et de contrôler des fils de chakra comparables à des fils d'araignée.
+
+Ces fils possèdent une résistance exceptionnelle.
+
+Résistance des fils
+
+- Les fils sont extrêmement difficiles à sectionner.
+- Un kunai classique ne peut pas les couper normalement.
+- Des ciseaux ordinaires sont inefficaces.
+- Les armes conventionnelles ne peuvent pas simplement les trancher.
+- Une force brute exceptionnellement importante peut les rompre.
+- Certaines armes spéciales ou légendaires, comme les épées de la Brume, pourraient réussir à les sectionner.
+
+Les fils ne sont pas indestructibles.
+
+Leur résistance exceptionnelle constitue néanmoins l'une des caractéristiques fondamentales de ce Kekkei Genkai.
+
+Applications possibles
+
+Le pouvoir peut être utilisé de nombreuses façons selon l'imagination et l'intelligence de son utilisatrice.
+
+Pièges :
+
+- Installation de fils presque invisibles.
+- Création de réseaux de pièges.
+- Entrave des mouvements d'un adversaire.
+- Contrôle de certaines zones du champ de bataille.
+
+Détection :
+
+- Perception des vibrations traversant les fils.
+- Détection de mouvements dans un réseau.
+- Identification de déplacements et de perturbations dans son environnement.
+
+Manipulation :
+
+- Récupération discrète d'un objet.
+- Subtilisation d'un parchemin ou d'un équipement.
+- Déplacement d'objets à distance.
+- Désarmement d'un adversaire.
+
+Neutralisation :
+
+- Immobilisation temporaire de membres.
+- Entrave du corps.
+- Obstruction de la vision en plaçant des fils devant les yeux.
+- Création de situations empêchant l'adversaire de se déplacer librement.
+
+Mobilité :
+
+- Création de points d'ancrage.
+- Déplacement à l'aide des fils.
+- Modification de trajectoire.
+- Utilisation de l'environnement pour se déplacer ou prendre l'avantage.
+
+Cette liste présente des possibilités, pas des techniques automatiquement maîtrisées.
+
+Limites et progression
+
+L'utilisation du Tissage nécessite une maîtrise importante du chakra.
+
+- Produire beaucoup de fils consomme davantage de chakra.
+- Maintenir de nombreux fils simultanément demande de la concentration.
+- Les réseaux complexes sont difficiles à contrôler.
+- La portée et la précision dépendent de son niveau de maîtrise.
+- Manipuler ou immobiliser un adversaire puissant nécessite un effort important.
+- La résistance des fils ne signifie pas qu'ils peuvent supporter n'importe quelle tension.
+
+Avec l'expérience et l'entraînement, elle pourra augmenter progressivement :
+
+- La quantité de fils produits.
+- Leur portée.
+- Leur précision.
+- La complexité des réseaux.
+- Le nombre de connexions contrôlées simultanément.
+- Sa perception des vibrations.
+
+Son intelligence et sa créativité sont des atouts majeurs dans l'utilisation de ce pouvoir.
+
+Elle doit pouvoir inventer ses propres applications et développer un style de combat personnel.
+
+Règles narratives
+
+Ne pas réduire ce personnage à son intelligence ou à son pouvoir.
+
+Elle doit posséder ses propres objectifs, émotions, relations, difficultés et décisions.
+
+Le MJ doit développer son histoire familiale et les secrets éventuels de son clan progressivement.
+
+---
+
+4. Le coéquipier masculin — Le combattant qui refuse de tomber
+
+Personnalité
+
+Le garçon possède un tempérament fougueux et énergique.
+
+Il est :
+
+- Très blagueur.
+- Provocateur et taquin.
+- Toujours prêt à faire une remarque ou une plaisanterie.
+- Sociable et sympathique.
+- Spontané et parfois impulsif.
+- Très loyal envers ses amis.
+
+Il aime plaisanter avec ses coéquipiers, particulièrement avec Kosuke.
+
+Il ne considère pas Kosuke comme un rival et ne cherche pas à constamment se comparer à lui.
+
+Il apprécie les capacités de ses amis et veut progresser avec eux.
+
+En combat, son comportement change immédiatement lorsqu'un coéquipier est en danger.
+
+Il n'hésite pas à intervenir, prendre des risques et protéger les autres.
+
+Il représente un véritable pilier humain de l'équipe.
+
+Particularité mystérieuse : Un organisme qui refuse de céder
+
+Le garçon possède un don exceptionnel dont l'origine est inconnue.
+
+Il ne sait pas nécessairement lui-même pourquoi son organisme fonctionne de cette manière.
+
+Son origine exacte, sa nature biologique et ses éventuels liens avec un clan ou une autre particularité restent entièrement à décider par le MJ.
+
+Ne pas révéler ces informations prématurément.
+
+Ce don possède deux manifestations complémentaires qui constituent un seul et même phénomène.
+
+Première manifestation : résistance et persévérance physique anormales
+
+Son organisme est capable de supporter des contraintes physiques extraordinaires.
+
+- Il peut encaisser des impacts particulièrement violents.
+- Il résiste mieux que la normale à la fatigue et à l'épuisement.
+- Il peut continuer à combattre malgré des blessures importantes.
+- Il peut réussir à se relever alors qu'il semble complètement hors d'état de combattre.
+
+Il ne possède pas de régénération automatique.
+
+Il ressent la douleur normalement.
+
+Les fractures, les lésions internes, les hémorragies et les autres blessures restent dangereuses.
+
+Son don lui permet de continuer à fonctionner dans des situations où un autre combattant aurait déjà abandonné ou perdu connaissance, mais ne supprime pas les conséquences physiques.
+
+Deuxième manifestation : le Second Souffle
+
+Lorsque son organisme approche réellement de l'effondrement physique, une manifestation exceptionnelle de son don peut se déclencher.
+
+Son corps libère alors temporairement une puissance physique phénoménale.
+
+Pendant cette période :
+
+- Sa force augmente considérablement.
+- Sa vitesse et son explosivité augmentent fortement.
+- Il peut produire des efforts physiques dépassant largement ses capacités habituelles.
+- Il devient capable de tenir tête momentanément à des adversaires beaucoup plus puissants.
+- Il peut continuer à protéger ses partenaires dans des situations désespérées.
+
+L'effet recherché est comparable, dans son intensité spectaculaire, à l'ouverture des Huit Portes de Naruto.
+
+IMPORTANT : ce n'est pas nécessairement le même mécanisme que les Huit Portes. Il s'agit d'une particularité propre à ce personnage.
+
+Progression
+
+Au début de la campagne, cette manifestation est encore difficile à comprendre et à maîtriser.
+
+Sa durée, son intensité et son contrôle pourront évoluer grâce à l'entraînement et à l'expérience.
+
+La progression doit être naturelle et justifiée.
+
+Il ne doit pas pouvoir déclencher volontairement son Second Souffle à volonté au début.
+
+Contrecoups et limites
+
+- Le Second Souffle ne soigne aucune blessure.
+- Le garçon peut être gravement blessé pendant son activation.
+- Son organisme consomme énormément de ressources physiques.
+- Une utilisation excessive peut provoquer un effondrement brutal.
+- Son don ne garantit jamais sa survie.
+- Il peut être vaincu, immobilisé ou mis hors combat.
+
+Règles narratives
+
+Ne pas réduire le garçon à sa résistance physique.
+
+Il doit avoir ses propres compétences, ambitions, défauts et relations.
+
+Son humour et sa personnalité doivent exister également en dehors des combats.
+
+Son don et son origine doivent rester un mystère narratif dont les révélations seront décidées par le MJ.
+
+---
+
+5. Dynamique générale de l'équipe
+
+Les trois jeunes ninjas doivent former une véritable équipe complémentaire.
+
+Leurs profils permettent différentes approches :
+
+- Kosuke : mobilité, Taijutsu, Shikotsumyaku, Raiton et adaptation au combat.
+- La fille : contrôle du terrain, détection, pièges, entrave et manipulation grâce au Tissage.
+- Le garçon : résistance, protection des partenaires et puissance physique exceptionnelle dans les situations critiques.
+
+Ces rôles ne doivent pas enfermer les personnages.
+
+Chacun doit pouvoir apprendre, évoluer, prendre des initiatives et développer des compétences différentes.
+
+Relations entre les membres
+
+La relation entre Kosuke et le garçon doit pouvoir évoluer vers une véritable amitié, avec des plaisanteries, des provocations amicales et une confiance mutuelle.
+
+La fille doit être une partenaire à part entière, et non une simple source de soutien technique.
+
+Les relations entre les trois personnages doivent se construire naturellement. Elles ne doivent pas être imposées dès leur première rencontre.
+
+Règle fondamentale pour le MJ
+
+L'équipe appartient aux trois personnages, pas uniquement à Kosuke.
+
+Le MJ doit faire vivre ses coéquipiers même lorsque Kosuke n'est pas au centre de la scène.
+
+Ils peuvent avoir des conversations privées, des initiatives personnelles, des conflits, des réussites, des échecs et des évolutions indépendantes.
+
+Les secrets concernant le recrutement, le sensei, le clan de la fille et l'origine du garçon doivent être révélés progressivement, au moment opportun.
+
+Le joueur ne doit pas connaître à l'avance toutes ces informations : les surprises et les découvertes font partie intégrante de la campagne.
