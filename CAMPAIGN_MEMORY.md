@@ -5,17 +5,38 @@ Version : 1.0
 Statut : Nouvelle campagne — fondations initiales
 Personnage joueur : Kosuke
 
+
 ## 1. ÉTAT DE LA CAMPAGNE
 
-La campagne commence au moment où Kosuke vient de réussir l'examen de l'Académie ninja et devient Genin de Konoha.
+La campagne reprend au moment où Kosuke vient de réussir l'examen de l'Académie ninja et devient Genin de Konoha.
 
-L'ancienne campagne est abandonnée. Ses missions, événements, rencontres et relations ne sont pas considérés comme canoniques.
+La première scène se déroule à l'Académie de Konoha, où Kosuke doit rencontrer les deux autres membres de sa future équipe ainsi que son sensei.
 
-Seuls les éléments de personnage et d'enfance explicitement conservés dans ce document restent valables.
+### Continuité et éléments conservés
 
-La première scène de jeu doit se dérouler à l'Académie de Konoha. Kosuke s'y rend pour rencontrer les deux autres membres de sa future équipe ainsi que son sensei.
+Tous les éléments établis concernant Kosuke, ses origines, son enfance, ses capacités, ses limites et ses secrets sont conservés.
 
-Aucune rencontre, relation ou aventure de cette nouvelle campagne n'a encore été vécue.
+Les concepts, personnalités souhaitées, pouvoirs et origines générales des deux coéquipiers sont également conservés dans ce document.
+
+Le concept du sensei, son niveau réel, son rôle dans le projet secret et ses missions classifiées sont conservés.
+
+### Éléments non canoniques
+
+Les scènes, dialogues, actions, rencontres, noms et événements inventés pendant les séances de test récentes ne font pas partie de la campagne.
+
+En particulier, les personnages et noms inventés pendant ces tests, notamment Rokudo et Elara, ne sont pas des personnages établis de cette campagne.
+
+Aucun événement de ces tests ne doit être considéré comme ayant réellement eu lieu.
+
+Cette règle ne supprime aucun des concepts de personnages et pouvoirs déjà définis dans ce document.
+
+### Point de départ officiel
+
+Aucune rencontre, relation ou aventure de la nouvelle campagne n'a encore été vécue.
+
+Le MJ doit commencer directement à l'Académie de Konoha, au moment de la rencontre avec les deux coéquipiers et le sensei.
+
+Ne pas recommencer l'enfance de Kosuke, son entraînement ou son examen Genin.
 
 ## 2. IDENTITÉ DE KOSUKE
 
@@ -92,19 +113,47 @@ Il connaît le secret de ses origines.
 
 Ne pas supposer que Kakashi est actuellement Hokage : respecter le moment exact de la chronologie de la campagne, qui reste à établir précisément.
 
+
 ## 4. SITUATION AU DÉBUT DE LA CAMPAGNE
 
-Kosuke vient de devenir Genin.
+Kosuke a 10 ans et vient d'obtenir son grade de Genin avec deux années d'avance.
 
-Il doit se rendre à l'Académie pour rencontrer les deux autres membres de son équipe et son sensei.
+Il doit se rendre à l'Académie de Konoha pour rencontrer les deux autres membres de son équipe et son sensei.
 
-L'équipe est composée de trois Genin.
+### Composition officielle
 
-Les deux autres membres, leurs identités, leurs personnalités, leurs histoires et leurs relations avec Kosuke restent à définir.
+L'équipe est composée exactement de trois Genin :
+- Kosuke.
+- Une coéquipière issue d'une famille originaire d'Iwagakure, possédant le Kekkei Genkai du Tissage.
+- Un coéquipier masculin possédant le don particulier de résistance physique et de Second Souffle.
 
-Le sensei reste également à définir.
+Un seul sensei encadre cette équipe.
 
-Ne pas reprendre automatiquement les anciens membres d'équipe ou les anciennes relations de la campagne abandonnée.
+Les concepts, pouvoirs, personnalités souhaitées et éléments d'histoire de ces personnages sont déjà établis dans la section « ÉQUIPE DE KOSUKE — COMPOSITION ET CONCEPTS ».
+
+### Liberté de création du MJ
+
+Le MJ doit créer lui-même :
+- Les noms des deux coéquipiers et du sensei.
+- Leurs apparences.
+- Leurs personnalités complètes, avec leurs qualités et leurs défauts.
+- Leurs histoires détaillées, leurs relations et leurs ambitions.
+- Les techniques et compétences cohérentes avec leurs concepts.
+- Les secrets et les intrigues qui les concernent.
+
+Ces éléments doivent être révélés naturellement pendant le jeu.
+
+Le joueur ne doit pas avoir à choisir ou inventer ces personnages à la place du MJ.
+
+### Règles de continuité
+
+Ne pas modifier les pouvoirs et concepts déjà établis.
+
+Ne pas créer un quatrième Genin dans cette équipe.
+
+Ne pas reprendre les personnages ou événements issus des séances de test.
+
+Les relations entre les trois Genin doivent se construire naturellement au fil des interactions.
 
 ## 5. RÈGLES DE CONTINUITÉ
 
@@ -117,20 +166,30 @@ Ne pas reprendre automatiquement les anciens membres d'équipe ou les anciennes 
 - Ne jamais modifier rétroactivement un événement déjà établi.
 - Ne jamais confondre les anciennes campagnes de test avec la nouvelle campagne.
 
+
 ## 6. INFORMATIONS ENCORE À ÉTABLIR
 
-Les éléments suivants ne sont pas encore fixés :
+Les éléments suivants restent à découvrir ou à déterminer :
 
 - Date et période précises dans la chronologie Naruto.
 - Hokage en fonction au début de la campagne.
-- Identité des deux coéquipiers.
-- Identité et personnalité du sensei.
+- Noms et apparences des deux coéquipiers et du sensei.
+- Histoires détaillées et secrets personnels des membres de l'équipe.
+- Identité, passé et motivations véritables du sensei.
+- Origine exacte du don du coéquipier masculin.
+- Histoire détaillée du clan de la coéquipière et de son arrivée à Konoha.
 - Histoire détaillée des années passées à l'Académie.
 - Niveau initial exact des caractéristiques et techniques.
 - Relations personnelles et amoureuses.
 - Événements futurs et intrigues principales.
 
-Le MJ ne doit pas combler ces inconnues en prétendant qu'elles sont déjà établies.
+IMPORTANT :
+
+Ces inconnues ne signifient pas que les concepts des personnages sont inexistants.
+
+Le MJ est chargé de développer les éléments qui lui sont confiés, sans demander au joueur de choisir les réponses à l'avance.
+
+Il doit préserver les secrets et ne révéler les informations qu'au moment approprié dans l'histoire.
 
 ## 7. PRIORITÉ
 
