@@ -63,6 +63,15 @@ label{display:block}
 <h2>Chronique de la campagne</h2>
 <div id="chat" class="chat"></div>
 <div id="notice" class="status">Connexion à l'IA en attente...</div>
+  <button class="secondary" id="exportBackup">
+  Télécharger une sauvegarde
+</button>
+
+<button class="secondary" id="importBackupButton">
+  Restaurer une sauvegarde
+</button>
+
+<input type="file" id="backupFile" accept=".json,application/json" style="display:none">
   <button class="secondary danger" id="clearHistory">
   Effacer l'historique des tests
   </button>
@@ -414,6 +423,109 @@ if(!messages.length)displayMessage("system","Bienvenue dans Shinobi Engine. Ton 
 
   showNotice("Historique des tests effacé.");
   }
+  function createCampaignBackup(){
+  const data={};
+  for(let i=0;i<localStorage.length;i++){
+    const key=localStorage.key(i);
+    if(key && key.startsWith("shinobi_")){
+      data[key]=localStorage.getItem(key);
+    }
+  }
+  return {
+    format:"shinobi-engine-backup",
+    version:1,
+    createdAt:new Date().toISOString(),
+    data:data
+  };
+}
+
+function downloadCampaignBackup(backup,suffix=""){
+  const blob=new Blob(
+    [JSON.stringify(backup,null,2)],
+    {type:"application/json"}
+  );
+  const url=URL.createObjectURL(blob);
+  const link=document.createElement("a");
+  link.href=url;
+  link.download="shinobi-engine-campagne"+suffix+"-"+new Date().toISOString().replace(/[:.]/g,"-")+".json";
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1500);
+}
+
+function exportCampaignBackup(){
+  try{
+    readCharacterInputs();
+    saveData();
+    const backup=createCampaignBackup();
+    downloadCampaignBackup(backup);
+    showNotice("Sauvegarde de la campagne téléchargée.");
+  }catch(error){
+    console.error(error);
+    showNotice("Erreur de sauvegarde : "+error.message);
+  }
+}
+
+async function restoreCampaignBackup(file){
+  if(!file)return;
+  try{
+    const backup=JSON.parse(await file.text());
+
+    if(
+      backup.format!=="shinobi-engine-backup" ||
+      backup.version!==1 ||
+      !backup.data ||
+      typeof backup.data!=="object" ||
+      Array.isArray(backup.data)
+    ){
+      throw new Error("Ce fichier n'est pas une sauvegarde Shinobi Engine valide.");
+    }
+
+    if(!backup.data.shinobi_character){
+      throw new Error("La sauvegarde ne contient pas de fiche de personnage.");
+    }
+
+    const characterData=JSON.parse(backup.data.shinobi_character);
+    if(!characterData || typeof characterData!=="object"){
+      throw new Error("La fiche du personnage est invalide.");
+    }
+
+    for(const [key,value] of Object.entries(backup.data)){
+      if(!key.startsWith("shinobi_") || typeof value!=="string"){
+        throw new Error("Le contenu de la sauvegarde est invalide.");
+      }
+    }
+
+    const confirmed=confirm(
+      "Restaurer cette sauvegarde ? Les données actuelles seront remplacées. Une copie de sécurité sera téléchargée avant le remplacement."
+    );
+    if(!confirmed)return;
+
+    readCharacterInputs();
+    saveData();
+    const safetyBackup=createCampaignBackup();
+    downloadCampaignBackup(safetyBackup,"-securite-avant-restauration");
+
+    for(let i=localStorage.length-1;i>=0;i--){
+      const key=localStorage.key(i);
+      if(key && key.startsWith("shinobi_")){
+        localStorage.removeItem(key);
+      }
+    }
+
+    for(const [key,value] of Object.entries(backup.data)){
+      localStorage.setItem(key,value);
+    }
+
+    alert("Sauvegarde restaurée. L'application va redémarrer.");
+    location.reload();
+
+  }catch(error){
+    console.error(error);
+    alert("Impossible de restaurer la sauvegarde : "+error.message);
+  }
+}
 function saveMessage(role,content){
 let messages=[];
 try{messages=JSON.parse(localStorage.getItem("shinobi_messages")||"[]");}catch(e){}
@@ -601,6 +713,16 @@ showNotice("Connexion impossible : "+error.message);
 }
 document.getElementById("sendButton").addEventListener("click",sendMessage);
   document.getElementById("clearHistory").addEventListener("click",clearTestHistory);
+  document.getElementById("exportBackup").addEventListener("click",exportCampaignBackup);
+
+document.getElementById("importBackupButton").addEventListener("click",()=>{
+  document.getElementById("backupFile").click();
+});
+
+document.getElementById("backupFile").addEventListener("change",event=>{
+  restoreCampaignBackup(event.target.files[0]);
+  event.target.value="";
+});
 document.getElementById("userInput").addEventListener("keydown",event=>{
 if(event.key==="Enter"){event.preventDefault();sendMessage();}
 });
