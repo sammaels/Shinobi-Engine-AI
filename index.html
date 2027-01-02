@@ -531,16 +531,46 @@ let messages=[];
 try{messages=JSON.parse(localStorage.getItem("shinobi_messages")||"[]");}catch(e){}
 messages.push({role,content,date:Date.now()});
 if(messages.length>100)messages=messages.slice(-100);
-localStorage.setItem("shinobi_messages",JSON.stringify(messages));
+function normalizeMemory(content){
+  return String(content||"")
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g,"")
+    .replace(/[^a-z0-9\s]/g," ")
+    .replace(/\s+/g," ")
+    .trim();
 }
-async function loadMarkdownFile(filename){
-const response=await fetch("./"+filename+"?v=20270101",{cache:"no-store"});
-if(!response.ok)throw new Error("Impossible de charger "+filename);
-return await response.text();
-}
-function loadMemory(){
-try{memoryUpdates=JSON.parse(localStorage.getItem("shinobi_memory_updates")||"[]");}
-catch(e){memoryUpdates=[];}
+
+function extractMemory(answer){
+  const pattern=/\[\[MEMORY_UPDATE\]\]([\s\S]*?)\[\[\/MEMORY_UPDATE\]\]/g;
+  let match;
+
+  while((match=pattern.exec(answer))!==null){
+    const update=match[1].trim();
+
+    if(!update)continue;
+
+    const normalized=normalizeMemory(update);
+
+    const duplicate=memoryUpdates.some(item=>
+      normalizeMemory(item.content)===normalized
+    );
+
+    if(!duplicate){
+      memoryUpdates.push({
+        date:new Date().toLocaleString("fr-FR"),
+        content:update
+      });
+    }
+  }
+
+  if(memoryUpdates.length>100){
+    memoryUpdates=memoryUpdates.slice(-100);
+  }
+
+  saveMemory();
+
+  return answer.replace(pattern,"").trim();
 }
 function saveMemory(){
 localStorage.setItem("shinobi_campaign_memory",campaignMemory);
