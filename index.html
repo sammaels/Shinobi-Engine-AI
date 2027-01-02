@@ -288,7 +288,7 @@ const o=document.createElement("option");o.value=n;o.textContent=n+" ("+(charact
 });
 updateRerollTraits();
 }
-function updateRerollTraits(){
+  function updateRerollTraits(){
 const stat=document.getElementById("rollStat").value;
 const c=document.getElementById("rerollTraits");c.innerHTML="";
 const traits=(character.traits[stat]||[]).filter(t=>t.trim());
@@ -533,13 +533,41 @@ return String(content||"")
 .trim();
 }
 
+function parseMemoryUpdate(block){
+const fields={};
+const labels={
+"operation":"operation",
+"categorie":"category",
+"cle":"key",
+"information":"information",
+"personnes concernees":"people",
+"connaissance":"knowledge"
+};
+let current="";
+for(const line of String(block||"").split(/\r?\n/)){
+const match=line.match(/^\s*([^:]+)\s*:\s*(.*)$/);
+if(match){
+const label=normalizeMemory(match[1]);
+current=labels[label]||"";
+if(current)fields[current]=match[2].trim();
+}else if(current){
+fields[current]+="\n"+line.trim();
+}
+}
+fields.operation=String(fields.operation||"").trim().toUpperCase().replace(/[ -]/g,"_");
+fields.category=normalizeMemory(fields.category).toUpperCase().replace(/\s+/g,"_");
+fields.key=String(fields.key||"").trim();
+fields.information=String(fields.information||"").trim();
+if(!["AJOUT","MISE_A_JOUR","CONFLIT"].includes(fields.operation))return null;
+if(!fields.category||!fields.key||!fields.information)return null;
+return fields;
+}
+
 function loadMemory(){
 try{
-memoryUpdates=JSON.parse(localStorage.getItem("shinobi_memory_updates")||"[]");
-if(!Array.isArray(memoryUpdates))memoryUpdates=[];
-}catch(e){
-memoryUpdates=[];
-}
+const stored=JSON.parse(localStorage.getItem("shinobi_memory_updates")||"[]");
+memoryUpdates=Array.isArray(stored)?stored:[];
+}catch(e){memoryUpdates=[];}
 }
 
 function saveMemory(){
@@ -547,33 +575,84 @@ localStorage.setItem("shinobi_campaign_memory",campaignMemory);
 localStorage.setItem("shinobi_memory_updates",JSON.stringify(memoryUpdates));
 }
 
+function memoryRecordText(item){
+if(typeof item==="string")return item;
+if(!item||typeof item!=="object")return "";
+if(item.content && !item.key)return item.content;
+return [
+"OPÉRATION : "+(item.operation||"MÉMOIRE"),
+"CATÉGORIE : "+(item.category||"INCONNUE"),
+"CLÉ : "+(item.key||"Sans clé"),
+"INFORMATION : "+(item.information||item.content||""),
+item.people?"PERSONNES CONCERNÉES : "+item.people:"",
+item.knowledge?"CONNAISSANCE : "+item.knowledge:"",
+item.status?"STATUT : "+item.status:""
+].filter(Boolean).join("\n");
+  }
+  function addMemoryConflict(update,reason){
+const alreadyRecorded=memoryUpdates.some(item=>item&&item.operation==="CONFLIT"&&item.sourceKey===update.key&&item.reason===reason);
+if(alreadyRecorded)return;
+const conflict={
+operation:"CONFLIT",
+category:"CONFLIT",
+key:"conflit:"+update.key+":"+Date.now(),
+information:reason+"\nInformation proposée : "+update.information,
+people:update.people||"",
+knowledge:update.knowledge||"",
+date:new Date().toLocaleString("fr-FR"),
+status:"À résoudre",
+sourceKey:update.key,
+reason:reason
+};
+memoryUpdates.push(conflict);
+}
+
 function extractMemory(answer){
 const pattern=/\[\[MEMORY_UPDATE\]\]([\s\S]*?)\[\[\/MEMORY_UPDATE\]\]/g;
 let match;
-
 while((match=pattern.exec(answer))!==null){
-const update=match[1].trim();
+const update=parseMemoryUpdate(match[1]);
 if(!update)continue;
-
-const normalized=normalizeMemory(update);
-if(!normalized)continue;
-
-const duplicate=memoryUpdates.some(item=>
-normalizeMemory(item.content)===normalized
-);
-
+const normalizedInfo=normalizeMemory(update.information);
+if(update.operation==="CONFLIT"){
+const duplicate=memoryUpdates.some(item=>item&&item.operation==="CONFLIT"&&item.key===update.key&&normalizeMemory(item.information)===normalizedInfo);
 if(!duplicate){
-memoryUpdates.push({
-date:new Date().toLocaleString("fr-FR"),
-content:update
-});
+memoryUpdates.push({...update,date:new Date().toLocaleString("fr-FR"),status:"À résoudre"});
+}
+continue;
+}
+const existingIndex=memoryUpdates.findIndex(item=>item&&typeof item==="object"&&item.key===update.key);
+if(update.operation==="AJOUT"){
+if(existingIndex!==-1){
+addMemoryConflict(update,"Une information existe déjà avec cette clé. Aucune donnée n'a été remplacée.");
+continue;
+}
+const duplicate=memoryUpdates.some(item=>normalizeMemory(typeof item==="string"?item:(item.information||item.content||""))===normalizedInfo);
+if(!duplicate){
+memoryUpdates.push({...update,date:new Date().toLocaleString("fr-FR"),history:[]});
+}
+continue;
+}
+if(update.operation==="MISE_A_JOUR"){
+if(existingIndex===-1){
+addMemoryConflict(update,"Mise à jour impossible : aucune information existante ne possède cette clé. Aucune donnée n'a été créée ou remplacée.");
+continue;
+}
+const existing=memoryUpdates[existingIndex];
+const oldCategory=normalizeMemory(existing.category||"").toUpperCase().replace(/\s+/g,"_");
+const oldText=String(existing.information||existing.content||"");
+const completedMission=oldCategory==="MISSION"&&/(mission\s+(terminee|accomplie|achevee|cloturee)|statut\s+(terminee|accomplie|achevee|cloturee))/i.test(normalizeMemory(oldText+" "+(existing.status||"")));
+if(oldCategory==="EVENEMENT"||oldCategory==="CHRONOLOGIE"||completedMission){
+addMemoryConflict(update,"Cette information historique ou cette mission terminée est protégée. Elle ne peut pas être écrasée.");
+continue;
+}
+if(normalizeMemory(oldText)===normalizedInfo)continue;
+const history=Array.isArray(existing.history)?existing.history.slice():[];
+history.push({information:oldText,date:existing.date||"Date inconnue"});
+memoryUpdates[existingIndex]={...existing,...update,date:new Date().toLocaleString("fr-FR"),history};
 }
 }
-
-if(memoryUpdates.length>100){
-memoryUpdates=memoryUpdates.slice(-100);
-}
-
+if(memoryUpdates.length>200)memoryUpdates=memoryUpdates.slice(-200);
 saveMemory();
 return answer.replace(pattern,"").trim();
 }
@@ -603,7 +682,37 @@ Endurance : ${character.stamina}
 Expérience : ${character.xp}
 `;
 }
-function buildSystemContext(){
+function selectRelevantMemories(userMessage=""){
+const query=normalizeMemory(userMessage);
+const terms=[...new Set(query.split(" ").filter(word=>word.length>2))];
+const categoryPriority={CANON:9,ETAT:8,PERSONNAGE:7,RELATION:6,SECRET:5,MISSION:4,CHRONOLOGIE:3,EVENEMENT:2,CONFLIT:10};
+const records=memoryUpdates.map((item,index)=>({item,index,text:memoryRecordText(item)}));
+const scored=records.map(record=>{
+const item=record.item;
+const category=normalizeMemory(item&&item.category||"").toUpperCase().replace(/\s+/g,"_");
+const content=normalizeMemory(record.text);
+let score=categoryPriority[category]||1;
+for(const term of terms){if(content.includes(term))score+=3;}
+if(item&&item.operation==="CONFLIT")score+=12;
+if(item&&item.status==="À résoudre")score+=5;
+score+=record.index/Math.max(1,records.length)*0.5;
+return {...record,score,category};
+});
+const legacy=scored.filter(x=>typeof x.item==="string"||!x.item||!x.item.key);
+const keyed=scored.filter(x=>x.item&&typeof x.item==="object"&&x.item.key);
+const selected=[...keyed.sort((a,b)=>b.score-a.score).slice(0,35),...legacy.slice(-8)];
+const unique=[];
+const seen=new Set();
+for(const record of selected){
+const identity=record.item&&record.item.key?"key:"+record.item.key:"legacy:"+record.index;
+if(seen.has(identity))continue;
+seen.add(identity);
+unique.push(record);
+}
+return unique.sort((a,b)=>a.index-b.index).map(x=>x.text).filter(Boolean);
+}
+
+function buildSystemContext(userMessage=""){
 const priorityRules=`
 PRIORITÉS ABSOLUES DU MAÎTRE DU JEU :
 - La mémoire officielle de campagne et les corrections validées par le joueur font autorité.
@@ -620,21 +729,20 @@ PRIORITÉS ABSOLUES DU MAÎTRE DU JEU :
 - Les anciennes réponses de test ne deviennent pas des faits de campagne.
 - En cas de contradiction, respecte les faits officiels et ne transforme jamais une supposition en certitude.
 `;
+const relevantMemories=selectRelevantMemories(userMessage);
 const sections=[
 "PRIORITÉS ABSOLUES\n"+priorityRules,
 "MÉMOIRE OFFICIELLE DE CAMPAGNE — DOCUMENT COMPLET\n"+campaignMemory,
 "FICHE ACTUELLE DU PERSONNAGE\n"+getCharacterPrompt(),
-"ÉVÉNEMENTS ET MÉMOIRES RÉCENTS\n"+memoryUpdates.slice(-20).map(x=>x.content).join("\n\n"),
+"MÉMOIRES STRUCTURÉES PERTINENTES (les conflits restent non résolus)\n"+relevantMemories.join("\n\n"),
 "RÈGLES COMPLÈTES DE SHINOBI ENGINE\n"+rulesPrompt,
 "DIRECTIVES COMPLÈTES DU MAÎTRE DU JEU\n"+corePrompt,
 "SYSTÈME COMPLET DE GESTION DE LA MÉMOIRE\n"+memorySystemPrompt
 ];
-return sections
-.map(section=>String(section||""))
-.join("\n\n");
+return sections.map(section=>String(section||"")).join("\n\n");
 }
 
-function buildMessages(){
+function buildMessages(userMessage=""){
 let history=[];
 try{
 history=JSON.parse(localStorage.getItem("shinobi_messages")||"[]");
@@ -652,7 +760,7 @@ role:m.role==="player"?"user":"assistant",
 content:clipText(m.content,1200)
 }));
 
-const system=buildSystemContext();
+const system=buildSystemContext(userMessage);
 return [
 {role:"system",content:system},
 ...historyMessages
@@ -668,7 +776,7 @@ input.value="";button.disabled=true;
 displayMessage("player",message);saveMessage("player",message);
 showNotice("Le maître du jeu réfléchit...");
 try{
-const messages=buildMessages();
+const messages=buildMessages(message);
 messages.push({role:"user",content:message});
 const answer=await window.ShinobiAI.chat(messages,selectedModelInfo.id);
 const cleanAnswer=extractMemory(answer);
