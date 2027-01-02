@@ -63,6 +63,9 @@ label{display:block}
 <h2>Chronique de la campagne</h2>
 <div id="chat" class="chat"></div>
 <div id="notice" class="status">Connexion à l'IA en attente...</div>
+  <button class="secondary danger" id="clearHistory">
+  Effacer l'historique des tests
+  </button>
 </div>
 </section>
 <section id="personnage" class="tab">
@@ -389,6 +392,28 @@ messages.forEach(m=>displayMessage(m.role,m.content));
 if(!messages.length)displayMessage("system","Bienvenue dans Shinobi Engine. Ton aventure commence ici.");
 }catch(e){console.error("Erreur historique",e);}
 }
+  function clearTestHistory(){
+  const confirmed=confirm(
+    "Effacer les anciens dialogues et souvenirs automatiques des tests ? Ta fiche, tes caractéristiques, tes ressources, ta progression et ton journal seront conservés."
+  );
+
+  if(!confirmed)return;
+
+  localStorage.removeItem("shinobi_messages");
+  localStorage.removeItem("shinobi_memory_updates");
+
+  memoryUpdates=[];
+
+  const chat=document.getElementById("chat");
+  chat.innerHTML="";
+
+  displayMessage(
+    "system",
+    "Nouvelle campagne prête. Les personnages et la mémoire officielle sont conservés."
+  );
+
+  showNotice("Historique des tests effacé.");
+  }
 function saveMessage(role,content){
 let messages=[];
 try{messages=JSON.parse(localStorage.getItem("shinobi_messages")||"[]");}catch(e){}
@@ -490,6 +515,7 @@ history=[];
 
 history=history
 .filter(m=>m.role==="player"||m.role==="mj")
+.slice(0,-1)
 .slice(-6);
 
 const historyMessages=history.map(m=>({
@@ -574,6 +600,7 @@ showNotice("Connexion impossible : "+error.message);
 }
 }
 document.getElementById("sendButton").addEventListener("click",sendMessage);
+  document.getElementById("clearHistory").addEventListener("click",clearTestHistory);
 document.getElementById("userInput").addEventListener("keydown",event=>{
 if(event.key==="Enter"){event.preventDefault();sendMessage();}
 });
