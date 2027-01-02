@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -56,25 +55,22 @@ label{display:block}
 <button data-tab="progression">Progression</button>
 <button data-tab="journal">Journal</button>
 </nav>
-
 <main>
 <section id="histoire" class="tab active">
 <div class="panel">
 <h2>Chronique de la campagne</h2>
 <div id="chat" class="chat"></div>
 <div id="notice" class="status">Connexion à l'IA en attente...</div>
-  <button class="secondary" id="exportBackup">
-  Télécharger une sauvegarde
+<button class="secondary" id="exportBackup">
+Télécharger une sauvegarde
 </button>
-
 <button class="secondary" id="importBackupButton">
-  Restaurer une sauvegarde
+Restaurer une sauvegarde
 </button>
-
 <input type="file" id="backupFile" accept=".json,application/json" style="display:none">
-  <button class="secondary danger" id="clearHistory">
-  Effacer l'historique des tests
-  </button>
+<button class="secondary danger" id="clearHistory">
+Effacer l'historique des tests
+</button>
 </div>
 </section>
 <section id="personnage" class="tab">
@@ -150,7 +146,6 @@ label{display:block}
 <button class="action" id="sendButton" disabled>Envoyer</button>
 </div>
 </div>
-
 <script>
 const STAT_NAMES=["Force","Vitesse","Endurance","Intelligence","Perception","Contrôle du chakra"];
 const ART_NAMES=["Taijutsu","Ninjutsu","Genjutsu","Fûinjutsu","Bukijutsu","Médecine","Espionnage","Survie"];
@@ -280,8 +275,7 @@ character.xp=Number(document.getElementById("charXP").value)||0;
 function saveCharacter(){
 readCharacterInputs();saveData();updateProgression();showNotice("Personnage sauvegardé.");
 }
-
-function updateDiceSelectors(){
+  function updateDiceSelectors(){
 const s=document.getElementById("rollStat"),a=document.getElementById("rollArt");
 if(!s||!a)return;
 s.innerHTML="";a.innerHTML="";
@@ -401,192 +395,189 @@ messages.forEach(m=>displayMessage(m.role,m.content));
 if(!messages.length)displayMessage("system","Bienvenue dans Shinobi Engine. Ton aventure commence ici.");
 }catch(e){console.error("Erreur historique",e);}
 }
-  function clearTestHistory(){
-  const confirmed=confirm(
-    "Effacer les anciens dialogues et souvenirs automatiques des tests ? Ta fiche, tes caractéristiques, tes ressources, ta progression et ton journal seront conservés."
-  );
+function clearTestHistory(){
+const confirmed=confirm(
+"Effacer les anciens dialogues et souvenirs automatiques des tests ? Ta fiche, tes caractéristiques, tes ressources, ta progression et ton journal seront conservés."
+);
+if(!confirmed)return;
 
-  if(!confirmed)return;
+localStorage.removeItem("shinobi_messages");
+localStorage.removeItem("shinobi_memory_updates");
 
-  localStorage.removeItem("shinobi_messages");
-  localStorage.removeItem("shinobi_memory_updates");
+memoryUpdates=[];
 
-  memoryUpdates=[];
+const chat=document.getElementById("chat");
+chat.innerHTML="";
 
-  const chat=document.getElementById("chat");
-  chat.innerHTML="";
-
-  displayMessage(
-    "system",
-    "Nouvelle campagne prête. Les personnages et la mémoire officielle sont conservés."
-  );
-
-  showNotice("Historique des tests effacé.");
-  }
-  function createCampaignBackup(){
-  const data={};
-  for(let i=0;i<localStorage.length;i++){
-    const key=localStorage.key(i);
-    if(key && key.startsWith("shinobi_")){
-      data[key]=localStorage.getItem(key);
-    }
-  }
-  return {
-    format:"shinobi-engine-backup",
-    version:1,
-    createdAt:new Date().toISOString(),
-    data:data
-  };
+displayMessage(
+"system",
+"Nouvelle campagne prête. Les personnages et la mémoire officielle sont conservés."
+);
+showNotice("Historique des tests effacé.");
 }
-
+function createCampaignBackup(){
+const data={};
+for(let i=0;i<localStorage.length;i++){
+const key=localStorage.key(i);
+if(key && key.startsWith("shinobi_")){
+data[key]=localStorage.getItem(key);
+}
+}
+return {
+format:"shinobi-engine-backup",
+version:1,
+createdAt:new Date().toISOString(),
+data:data
+};
+}
 function downloadCampaignBackup(backup,suffix=""){
-  const blob=new Blob(
-    [JSON.stringify(backup,null,2)],
-    {type:"application/json"}
-  );
-  const url=URL.createObjectURL(blob);
-  const link=document.createElement("a");
-  link.href=url;
-  link.download="shinobi-engine-campagne"+suffix+"-"+new Date().toISOString().replace(/[:.]/g,"-")+".json";
-  document.body.appendChild(link);
-  link.click();
-  link.remove();
-  setTimeout(()=>URL.revokeObjectURL(url),1500);
+const blob=new Blob(
+[JSON.stringify(backup,null,2)],
+{type:"application/json"}
+);
+const url=URL.createObjectURL(blob);
+const link=document.createElement("a");
+link.href=url;
+link.download="shinobi-engine-campagne"+suffix+"-"+new Date().toISOString().replace(/[:.]/g,"-")+".json";
+document.body.appendChild(link);
+link.click();
+link.remove();
+setTimeout(()=>URL.revokeObjectURL(url),1500);
 }
-
 function exportCampaignBackup(){
-  try{
-    readCharacterInputs();
-    saveData();
-    const backup=createCampaignBackup();
-    downloadCampaignBackup(backup);
-    showNotice("Sauvegarde de la campagne téléchargée.");
-  }catch(error){
-    console.error(error);
-    showNotice("Erreur de sauvegarde : "+error.message);
-  }
+try{
+readCharacterInputs();
+saveData();
+const backup=createCampaignBackup();
+downloadCampaignBackup(backup);
+showNotice("Sauvegarde de la campagne téléchargée.");
+}catch(error){
+console.error(error);
+showNotice("Erreur de sauvegarde : "+error.message);
 }
-
+}
 async function restoreCampaignBackup(file){
-  if(!file)return;
-  try{
-    const backup=JSON.parse(await file.text());
-
-    if(
-      backup.format!=="shinobi-engine-backup" ||
-      backup.version!==1 ||
-      !backup.data ||
-      typeof backup.data!=="object" ||
-      Array.isArray(backup.data)
-    ){
-      throw new Error("Ce fichier n'est pas une sauvegarde Shinobi Engine valide.");
-    }
-
-    if(!backup.data.shinobi_character){
-      throw new Error("La sauvegarde ne contient pas de fiche de personnage.");
-    }
-
-    const characterData=JSON.parse(backup.data.shinobi_character);
-    if(!characterData || typeof characterData!=="object"){
-      throw new Error("La fiche du personnage est invalide.");
-    }
-
-    for(const [key,value] of Object.entries(backup.data)){
-      if(!key.startsWith("shinobi_") || typeof value!=="string"){
-        throw new Error("Le contenu de la sauvegarde est invalide.");
-      }
-    }
-
-    const confirmed=confirm(
-      "Restaurer cette sauvegarde ? Les données actuelles seront remplacées. Une copie de sécurité sera téléchargée avant le remplacement."
-    );
-    if(!confirmed)return;
-
-    readCharacterInputs();
-    saveData();
-    const safetyBackup=createCampaignBackup();
-    downloadCampaignBackup(safetyBackup,"-securite-avant-restauration");
-
-    for(let i=localStorage.length-1;i>=0;i--){
-      const key=localStorage.key(i);
-      if(key && key.startsWith("shinobi_")){
-        localStorage.removeItem(key);
-      }
-    }
-
-    for(const [key,value] of Object.entries(backup.data)){
-      localStorage.setItem(key,value);
-    }
-
-    alert("Sauvegarde restaurée. L'application va redémarrer.");
-    location.reload();
-
-  }catch(error){
-    console.error(error);
-    alert("Impossible de restaurer la sauvegarde : "+error.message);
-  }
+if(!file)return;
+try{
+const backup=JSON.parse(await file.text());
+if(
+backup.format!=="shinobi-engine-backup" ||
+backup.version!==1 ||
+!backup.data ||
+typeof backup.data!=="object" ||
+Array.isArray(backup.data)
+){
+throw new Error("Ce fichier n'est pas une sauvegarde Shinobi Engine valide.");
 }
-function saveMessage(role,content){
+
+if(!backup.data.shinobi_character){
+throw new Error("La sauvegarde ne contient pas de fiche de personnage.");
+}
+const characterData=JSON.parse(backup.data.shinobi_character);
+if(!characterData || typeof characterData!=="object"){
+throw new Error("La fiche du personnage est invalide.");
+}
+
+for(const [key,value] of Object.entries(backup.data)){
+if(!key.startsWith("shinobi_") || typeof value!=="string"){
+throw new Error("Le contenu de la sauvegarde est invalide.");
+}
+}
+const confirmed=confirm(
+"Restaurer cette sauvegarde ? Les données actuelles seront remplacées. Une copie de sécurité sera téléchargée avant le remplacement."
+);
+if(!confirmed)return;
+
+readCharacterInputs();
+saveData();
+const safetyBackup=createCampaignBackup();
+downloadCampaignBackup(safetyBackup,"-securite-avant-restauration");
+for(let i=localStorage.length-1;i>=0;i--){
+const key=localStorage.key(i);
+if(key && key.startsWith("shinobi_")){
+localStorage.removeItem(key);
+}
+}
+
+for(const [key,value] of Object.entries(backup.data)){
+localStorage.setItem(key,value);
+}
+
+alert("Sauvegarde restaurée. L'application va redémarrer.");
+location.reload();
+}catch(error){
+console.error(error);
+alert("Impossible de restaurer la sauvegarde : "+error.message);
+}
+  }
+  function saveMessage(role,content){
 let messages=[];
-try{messages=JSON.parse(localStorage.getItem("shinobi_messages")||"[]");}catch(e){}
+try{
+messages=JSON.parse(localStorage.getItem("shinobi_messages")||"[]");
+if(!Array.isArray(messages))messages=[];
+}catch(e){
+messages=[];
+}
 messages.push({role,content,date:Date.now()});
 if(messages.length>100)messages=messages.slice(-100);
+localStorage.setItem("shinobi_messages",JSON.stringify(messages));
+}
+
 function normalizeMemory(content){
-  return String(content||"")
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g,"")
-    .replace(/[^a-z0-9\s]/g," ")
-    .replace(/\s+/g," ")
-    .trim();
+return String(content||"")
+.toLowerCase()
+.normalize("NFD")
+.replace(/[\u0300-\u036f]/g,"")
+.replace(/[^a-z0-9\s]/g," ")
+.replace(/\s+/g," ")
+.trim();
 }
 
-function extractMemory(answer){
-  const pattern=/\[\[MEMORY_UPDATE\]\]([\s\S]*?)\[\[\/MEMORY_UPDATE\]\]/g;
-  let match;
-
-  while((match=pattern.exec(answer))!==null){
-    const update=match[1].trim();
-
-    if(!update)continue;
-
-    const normalized=normalizeMemory(update);
-
-    const duplicate=memoryUpdates.some(item=>
-      normalizeMemory(item.content)===normalized
-    );
-
-    if(!duplicate){
-      memoryUpdates.push({
-        date:new Date().toLocaleString("fr-FR"),
-        content:update
-      });
-    }
-  }
-
-  if(memoryUpdates.length>100){
-    memoryUpdates=memoryUpdates.slice(-100);
-  }
-
-  saveMemory();
-
-  return answer.replace(pattern,"").trim();
+function loadMemory(){
+try{
+memoryUpdates=JSON.parse(localStorage.getItem("shinobi_memory_updates")||"[]");
+if(!Array.isArray(memoryUpdates))memoryUpdates=[];
+}catch(e){
+memoryUpdates=[];
 }
+}
+
 function saveMemory(){
 localStorage.setItem("shinobi_campaign_memory",campaignMemory);
 localStorage.setItem("shinobi_memory_updates",JSON.stringify(memoryUpdates));
 }
+
 function extractMemory(answer){
 const pattern=/\[\[MEMORY_UPDATE\]\]([\s\S]*?)\[\[\/MEMORY_UPDATE\]\]/g;
 let match;
+
 while((match=pattern.exec(answer))!==null){
 const update=match[1].trim();
-if(update)memoryUpdates.push({date:new Date().toLocaleString("fr-FR"),content:update});
+if(!update)continue;
+
+const normalized=normalizeMemory(update);
+if(!normalized)continue;
+
+const duplicate=memoryUpdates.some(item=>
+normalizeMemory(item.content)===normalized
+);
+
+if(!duplicate){
+memoryUpdates.push({
+date:new Date().toLocaleString("fr-FR"),
+content:update
+});
 }
-if(memoryUpdates.length>30)memoryUpdates=memoryUpdates.slice(-30);
+}
+
+if(memoryUpdates.length>100){
+memoryUpdates=memoryUpdates.slice(-100);
+}
+
 saveMemory();
 return answer.replace(pattern,"").trim();
 }
+
 function clipText(value,maxLength){
 const text=String(value||"");
 if(text.length<=maxLength)return text;
@@ -612,11 +603,9 @@ Endurance : ${character.stamina}
 Expérience : ${character.xp}
 `;
 }
-
 function buildSystemContext(){
 const priorityRules=`
 PRIORITÉS ABSOLUES DU MAÎTRE DU JEU :
-
 - La mémoire officielle de campagne et les corrections validées par le joueur font autorité.
 - Kosuke a 10 ans, est Genin de Konoha et a été diplômé deux ans en avance.
 - La première scène se déroule à l'Académie de Konoha : Kosuke doit y rencontrer exactement deux coéquipiers et son sensei.
@@ -631,7 +620,6 @@ PRIORITÉS ABSOLUES DU MAÎTRE DU JEU :
 - Les anciennes réponses de test ne deviennent pas des faits de campagne.
 - En cas de contradiction, respecte les faits officiels et ne transforme jamais une supposition en certitude.
 `;
-
 const sections=[
 "PRIORITÉS ABSOLUES\n"+priorityRules,
 "MÉMOIRE OFFICIELLE DE CAMPAGNE — DOCUMENT COMPLET\n"+campaignMemory,
@@ -641,7 +629,6 @@ const sections=[
 "DIRECTIVES COMPLÈTES DU MAÎTRE DU JEU\n"+corePrompt,
 "SYSTÈME COMPLET DE GESTION DE LA MÉMOIRE\n"+memorySystemPrompt
 ];
-
 return sections
 .map(section=>String(section||""))
 .join("\n\n");
@@ -666,13 +653,11 @@ content:clipText(m.content,1200)
 }));
 
 const system=buildSystemContext();
-
 return [
 {role:"system",content:system},
 ...historyMessages
 ];
 }
-
 async function sendMessage(){
 const input=document.getElementById("userInput");
 const button=document.getElementById("sendButton");
@@ -695,7 +680,6 @@ displayMessage("system","Erreur IA : "+error.message);
 showNotice("Erreur de génération : "+error.message);
 }finally{button.disabled=!aiReady;}
 }
-
 async function initializeAI(){
 const button=document.getElementById("sendButton");
 try{
@@ -742,16 +726,14 @@ showNotice("Connexion impossible : "+error.message);
 }
 }
 document.getElementById("sendButton").addEventListener("click",sendMessage);
-  document.getElementById("clearHistory").addEventListener("click",clearTestHistory);
-  document.getElementById("exportBackup").addEventListener("click",exportCampaignBackup);
-
+document.getElementById("clearHistory").addEventListener("click",clearTestHistory);
+document.getElementById("exportBackup").addEventListener("click",exportCampaignBackup);
 document.getElementById("importBackupButton").addEventListener("click",()=>{
-  document.getElementById("backupFile").click();
+document.getElementById("backupFile").click();
 });
-
 document.getElementById("backupFile").addEventListener("change",event=>{
-  restoreCampaignBackup(event.target.files[0]);
-  event.target.value="";
+restoreCampaignBackup(event.target.files[0]);
+event.target.value="";
 });
 document.getElementById("userInput").addEventListener("keydown",event=>{
 if(event.key==="Enter"){event.preventDefault();sendMessage();}
@@ -761,7 +743,6 @@ document.getElementById("rollStat").addEventListener("change",updateRerollTraits
 document.getElementById("digitalRoll").addEventListener("click",()=>performRoll(false));
 document.getElementById("physicalRoll").addEventListener("click",()=>performRoll(true));
 document.getElementById("addJournal").addEventListener("click",addJournalEntry);
-
 // Réinitialisation unique des anciens messages de test.
 // La fiche du personnage et le journal sont conservés.
 if(!localStorage.getItem("shinobi_new_campaign_v1_reset")){
@@ -769,7 +750,6 @@ localStorage.removeItem("shinobi_messages");
 localStorage.removeItem("shinobi_memory_updates");
 localStorage.setItem("shinobi_new_campaign_v1_reset","1");
 }
-
 try{journal=JSON.parse(localStorage.getItem("shinobi_journal")||"[]");}
 catch(e){journal=[];}
 loadCharacter();
