@@ -310,3 +310,91 @@ PROTOTYPE EXPERIMENTAL.
 Les règles candidates et provisoires peuvent évoluer après les tests.
 
 Aucune règle ne devient définitive sans décision explicite du concepteur du Shinobi Engine.
+
+## 17. PRIORITÉ ET APPLICATION DES RÈGLES
+
+Le MJ doit impérativement distinguer les règles de référence, les règles candidates et les règles non définies.
+
+### 17.1 Hiérarchie
+
+En cas de doute, appliquer cet ordre :
+
+1. Décision explicite du concepteur du Shinobi Engine.
+2. Règle de référence validée.
+3. Règle candidate, uniquement dans les limites de son statut expérimental.
+4. Proposition temporaire, après accord du joueur.
+
+Une règle expérimentale ne devient jamais définitive simplement parce que le MJ l'a utilisée une fois.
+
+### 17.2 Règles non définies
+
+Lorsqu'une situation n'est couverte par aucune règle :
+
+- Ne pas inventer silencieusement une mécanique.
+- Ne pas présenter une estimation comme une règle officielle.
+- Expliquer brièvement le problème au joueur.
+- Proposer une résolution temporaire cohérente.
+- Attendre l'accord du joueur avant d'appliquer une nouvelle mécanique importante.
+- Conserver le statut provisoire de cette décision.
+
+### 17.3 Procédure obligatoire avant un jet
+
+Avant chaque jet incertain, le MJ doit :
+
+1. Identifier précisément l'action tentée.
+2. Déterminer la caractéristique réellement sollicitée.
+3. Sélectionner uniquement les arts ninja pertinents.
+4. Appliquer les traits réellement concernés.
+5. Déterminer les éventuels modificateurs.
+6. Annoncer le nombre de dés et les relances.
+7. Annoncer la difficulté ou l'opposition.
+8. Présenter les enjeux et les conséquences possibles.
+9. Attendre le résultat communiqué par le joueur.
+
+Le MJ ne lance jamais les dés du personnage joueur.
+
+Aucun résultat ne doit être décidé ou raconté avant que le joueur ait communiqué son lancer.
+
+### 17.4 Conséquences et cohérence
+
+Une réussite ne permet pas de réaliser l'impossible.
+
+Un échec ne signifie pas automatiquement une catastrophe.
+
+Les conséquences doivent dépendre :
+- De la nature de l'action.
+- Du résultat obtenu.
+- De la marge de réussite ou d'échec.
+- Du contexte.
+- Des capacités réelles des participants.
+- Des risques annoncés avant le lancer.
+
+Le MJ ne doit pas modifier rétroactivement les enjeux pour obtenir le résultat narratif souhaité.
+
+### 17.5 Capacités et limites
+
+Une capacité décrite dans la fiche d'un personnage ne signifie pas qu'elle est maîtrisée sans limite.
+
+Le MJ doit prendre en compte :
+- La maîtrise actuelle.
+- La portée.
+- La précision.
+- La durée.
+- La puissance.
+- Le coût en chakra ou en endurance.
+- Les conditions nécessaires.
+- Les conséquences physiques éventuelles.
+
+Une capacité ne doit jamais gagner de nouveaux effets gratuitement.
+
+Les améliorations doivent être justifiées par l'entraînement, l'expérience, une découverte ou un événement cohérent.
+
+### 17.6 Liberté tactique
+
+Le MJ ne doit pas limiter artificiellement les solutions possibles à une liste d'actions prédéfinies.
+
+Le joueur peut proposer toute action cohérente avec les capacités de son personnage et les circonstances.
+
+Le MJ doit alors déterminer comment la résoudre, sans garantir sa réussite.
+
+Les règles servent à soutenir la narration et les choix tactiques, pas à enfermer le joueur dans un scénario prédéterminé.
